@@ -167,7 +167,11 @@ for (const file of htmlFiles) {
   }
   for (const node of bookNodes) {
     if (node.author?.["@id"] !== IDS.person) fail(`${rel} book author is not a reference to #person`);
-    if (node.publisher?.["@id"] !== IDS.organization) fail(`${rel} book publisher is not a reference to #organization`);
+    const confirmed = books.find((book) => node.isbn === book.isbn)?.publisherConfirmed === true;
+    if (confirmed && node.publisher?.["@id"] !== IDS.organization) {
+      fail(`${rel} confirmed book publisher is not a reference to #organization`);
+    }
+    if (!confirmed && node.publisher) fail(`${rel} book publisher is set without a confirmed edition`);
     if (typeof node.isbn !== "string") fail(`${rel} isbn is not a string`);
     if (node["@id"] && node.author?.name) fail(`${rel} book duplicates the author object`);
   }

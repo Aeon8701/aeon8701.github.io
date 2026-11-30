@@ -193,7 +193,8 @@ export const concepts = [
     id: "perpetualism",
     name: "Perpetualism",
     role: "Originated by Æon Timæus Crux",
-    functionLabel: "Originated",
+    functionLabel: "Philosophical framework",
+    contributionLabel: "Originated",
     tone: "rose",
     href: `${AUTHOR_PATH}#perpetualism`,
     size: 11,
@@ -209,7 +210,8 @@ export const concepts = [
     id: "phainesis",
     name: "Phainesis",
     role: "Philosophically introduced and developed by Æon Timæus Crux within Perpetualism",
-    functionLabel: "Philosophically introduced and developed within Perpetualism",
+    functionLabel: "Appearing",
+    contributionLabel: "Philosophically introduced and developed within Perpetualism",
     tone: "mauve",
     href: PHAINESIS_PATH,
     size: 12.2,
@@ -225,7 +227,8 @@ export const concepts = [
     id: "open-ontology",
     name: "Open Ontology",
     role: "Developed by Æon Timæus Crux",
-    functionLabel: "Developed",
+    functionLabel: "Ontological articulation",
+    contributionLabel: "Developed",
     tone: "gold",
     href: `${AUTHOR_PATH}#open-ontology`,
     size: 12.6,
@@ -241,7 +244,8 @@ export const concepts = [
     id: "phainology",
     name: "Phainology",
     role: "Research program established by Æon Timæus Crux",
-    functionLabel: "Research program established",
+    functionLabel: "Philosophical research program",
+    contributionLabel: "Research program established",
     tone: "lavender",
     href: "/writing/#phainology",
     size: 12.2,
@@ -257,7 +261,8 @@ export const concepts = [
     id: "externalization-analysis",
     name: "Externalization Analysis",
     role: "Methodology developed by Æon Timæus Crux",
-    functionLabel: "Methodology developed",
+    functionLabel: "Diagnostic methodology",
+    contributionLabel: "Methodology developed",
     tone: "teal",
     href: "/writing/#externalization-analysis",
     size: 11,
@@ -287,6 +292,7 @@ export const books = [
     id: "the-gestalt-shift",
     title: "The Gestalt Shift: From Externalization to Relation",
     isbn: "9798276864570",
+    publisherConfirmed: true,
     datePublished: "2025-12-01",
     amazon: "https://www.amazon.com/dp/B0G4M46M38",
     tone: "rose",
@@ -303,6 +309,7 @@ export const books = [
     id: "the-relational-constant",
     title: "The Relational Constant: Redefining Universality",
     isbn: "9798278470496",
+    publisherConfirmed: true,
     datePublished: "2025-12-12",
     amazon: "https://www.amazon.com/dp/B0G6RW5999",
     tone: "lavender",
@@ -319,6 +326,7 @@ export const books = [
     id: "the-triune-recursion",
     title: "The Triune Recursion: The Irreducible Continuity",
     isbn: "9798241328939",
+    publisherConfirmed: true,
     datePublished: "2025-12-26",
     amazon: "https://www.amazon.com/dp/B0GCNQYM8N",
     tone: "gold",
@@ -335,6 +343,7 @@ export const books = [
     id: "of-isness-and-suchness",
     title: "Of Isness & Suchness: A Performed Aporia",
     isbn: "9798242215559",
+    publisherConfirmed: true,
     datePublished: "2026-01-02",
     amazon: "https://www.amazon.com/dp/B0GDQ81QSP",
     tone: "peach",
@@ -349,8 +358,9 @@ export const books = [
   },
   {
     id: "the-aristotelian-periphery",
-    title: "The Aristotelian Periphery",
+    title: "The Aristotelian Periphery: The Divine & the Determined",
     isbn: "9798340198396",
+    publisherConfirmed: true,
     datePublished: "2024-10-01",
     amazon: "https://www.amazon.com/dp/B0DHXBPKDX",
     tone: "olive",
@@ -452,13 +462,13 @@ function bookNode(book) {
     datePublished: book.datePublished,
     url: absoluteUrl(bookPath(book)),
     author: { "@id": IDS.person },
-    publisher: { "@id": IDS.organization },
+    ...(book.publisherConfirmed ? { publisher: { "@id": IDS.organization } } : {}),
     sameAs: book.amazon,
   };
 }
 
 export const PHAINESIS_DESCRIPTION =
-  "Phainesis is appearing. It names neither a substance nor a process responsible for appearance, and neither presupposes nor produces an already constituted subject or object. It is co-extensive with zero ground without being identical to it. Its derivational priority establishes neither temporal precedence nor metaphysical sovereignty. The binding formulation is Phainesis is appearing. A further jurisdictional qualification from the Third Articulation belongs in the expanded explanation: the inescapability of appearing within articulation does not establish that appearing exhausts reality.";
+  "Phainesis is appearing. It names neither a substance nor a process responsible for appearance, and neither presupposes nor produces an already constituted subject or object. It is co-extensive with zero ground without being identical to it. Its derivational priority establishes neither temporal precedence nor metaphysical sovereignty. The binding formulation is Phainesis is appearing. The inescapability of appearing within articulation does not establish that appearing exhausts reality.";
 
 function conceptNode(concept) {
   const node = {

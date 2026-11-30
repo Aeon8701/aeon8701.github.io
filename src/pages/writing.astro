@@ -7,11 +7,18 @@ import { pages, registry, ESSAY_TITLE, ESSAY_YEAR } from "../data/site.mjs";
 const meta = pages.writing;
 const essays = registry.publications.filter((item) => item.venue === "Substack");
 
+const APHANE_TITLE = "To Aphane is not To Aphane but —";
+const APHANE_URL = "https://aeonthinks.substack.com/p/to-aphane-is-not-to-aphane-but";
+
 function paragraphs(value) {
   return String(value || "")
     .split(/\n\n+/)
     .map((part) => part.trim())
     .filter(Boolean);
+}
+
+function noteSegments(value) {
+  return String(value || "").split(APHANE_TITLE);
 }
 ---
 
@@ -39,20 +46,36 @@ function paragraphs(value) {
               )
             }
             {
-              item.earliestPublication?.date && item.earliestPublication?.title && (
-                <p class="quiet">
-                  Earliest verifiable publication, {item.earliestPublication.date}
-                  {item.earliestPublication.venue ? `, ${item.earliestPublication.venue}` : ""}:{" "}
-                  {
-                    item.earliestPublication.url ? (
-                      <a href={item.earliestPublication.url}>{item.earliestPublication.title}</a>
-                    ) : (
-                      item.earliestPublication.title
-                    )
-                  }
-                  {item.earliestPublication.subtitle ? ` — ${item.earliestPublication.subtitle}` : ""}
-                </p>
-              )
+              item.attestations &&
+                [
+                  ["Earliest documented occurrence", item.attestations.earliestDocumented],
+                  ["Earliest substantive formulation", item.attestations.earliestSubstantive],
+                  ["Earliest verifiable publication", item.attestations.earliestVerifiable],
+                ].map(([label, source]) =>
+                  source?.title ? (
+                    <p class="quiet">
+                      {label}, {source.date}:{" "}
+                      {source.url ? <a href={source.url}>{source.title}</a> : source.title}
+                      {source.detail ? ` — ${source.detail}` : ""}
+                    </p>
+                  ) : null
+                )
+            }
+            {
+              item.governingSources?.length ? (
+                <div class="quiet">
+                  <p>Governing source</p>
+                  <ul class="plain-list">
+                    {item.governingSources.map((source) => (
+                      <li>
+                        <a href={source.url}>{source.title}</a>
+                        {source.locator ? `, ${source.locator}` : ""}
+                        {source.date ? `, ${source.date}` : ""}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ) : null
             }
             {
               item.currentDefinition && (
@@ -67,21 +90,37 @@ function paragraphs(value) {
               )
             }
             {
-              item.originalFormulation && (
+              item.historicalFormulations?.length ? (
                 <div class="quiet">
-                  <p>Original formulation:</p>
-                  {paragraphs(item.originalFormulation).map((part) => (
-                    <p>
-                      <ApprovedBlocks text={part} />
-                    </p>
+                  <p>Documented historical formulation</p>
+                  {item.historicalFormulations.map((quote) => (
+                    <div>
+                      {paragraphs(quote.text).map((part) => (
+                        <p>
+                          <ApprovedBlocks text={part} />
+                        </p>
+                      ))}
+                      <p>
+                        {quote.url ? <a href={quote.url}>{quote.source}</a> : quote.source}
+                        {quote.locator ? `, ${quote.locator}` : ""}
+                        {quote.date ? `, ${quote.date}` : ""}
+                      </p>
+                    </div>
                   ))}
                 </div>
-              )
+              ) : null
             }
             {
               item.note && (
                 <p class="quiet">
-                  <ApprovedBlocks text={item.note} />
+                  {noteSegments(item.note).map((segment, index, all) => (
+                    <>
+                      <ApprovedBlocks text={segment} />
+                      {index < all.length - 1 ? (
+                        <a href={APHANE_URL}>{APHANE_TITLE}</a>
+                      ) : null}
+                    </>
+                  ))}
                 </p>
               )
             }

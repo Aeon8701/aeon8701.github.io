@@ -54,7 +54,7 @@ const [beforeEssay, afterEssay] = BIO_TEXT.split(ESSAY_TITLE);
           concepts.map((concept) => (
             <li id={concept.id}>
               <a href={sitePath(concept.href)}>{concept.name}</a>
-              <span class="concept-role">{concept.functionLabel}</span>
+              <span class="concept-role">{concept.contributionLabel}</span>
             </li>
           ))
         }

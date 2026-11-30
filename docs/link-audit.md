@@ -1,7 +1,8 @@
 # Link audit
 
-Fetched 76 external URLs on 2026-11-27.
-Pages on https://aeon8701.github.io/ are omitted: that host is not deployed yet.
+Fetched 78 external URLs on 2026-11-30.
+Pages is deployed at https://aeon8701.github.io/. This audit checks external URLs only.
+HTTP 403 from PhilArchive or PhilPeople is automated verification blocked, not a broken link.
 A match means the page’s `og:title` or `<title>` is the stated title, or the stated title is the page title with a site suffix removed.
 
 | Stated title | URL | Status | Result | Page title |
@@ -69,13 +70,15 @@ A match means the page’s `og:title` or `<title>` is the stated title, or the s
 | Une Obscurité Singulière | https://aeonthinks.substack.com/p/une-obscurite-singuliere | 200 | match | Une Obscurité Singulière |
 | When Wrong Becomes Correct | https://aeonthinks.substack.com/p/when-wrong-becomes-correct | 200 | match | When Wrong Becomes Correct |
 | ORCID record (0009-0003-1738-0265) | https://orcid.org/0009-0003-1738-0265 | 200 | match | ORCID |
-|  | https://philarchive.org/rec/CRUPCC | 403 | no stated title | Just a moment... |
-| Phainesis in Zero Ground Showing the Work \| On the Dissolution of the Problem of Ontological Grounding | https://philarchive.org/rec/CRUPIZ | 403 | mismatch | Just a moment... |
-|  | https://philarchive.org/rec/CRUPSO-2 | 403 | no stated title | Just a moment... |
-|  | https://philarchive.org/rec/CRUSAQ | 403 | no stated title | Just a moment... |
-|  | https://philarchive.org/rec/CRUTPO-7 | 403 | no stated title | Just a moment... |
-| Æon Timæus Crux | https://philpeople.org/profiles/aeon-timaeus-crux | 403 | mismatch | Just a moment... |
-| The Aristotelian Periphery | https://www.amazon.com/dp/B0DHXBPKDX | 200 | match | The Aristotelian Periphery: The Divine & the Determined: Crux, Aeon Timaeus, Crux, Aeon Timaeus: 9798340198396: Amazon.com: Books |
+|  | https://philarchive.org/rec/CRUPCC | 403 | automated verification blocked | Just a moment... |
+| Phainesis in Zero Ground Showing the Work \| On the Dissolution of the Problem of Ontological Grounding | https://philarchive.org/rec/CRUPIZ | 403 | automated verification blocked | Just a moment... |
+|  | https://philarchive.org/rec/CRUPSH | 403 | automated verification blocked | Just a moment... |
+|  | https://philarchive.org/rec/CRUPSO-2 | 403 | automated verification blocked | Just a moment... |
+|  | https://philarchive.org/rec/CRUSAQ | 403 | automated verification blocked | Just a moment... |
+|  | https://philarchive.org/rec/CRUTPO-7 | 403 | automated verification blocked | Just a moment... |
+|  | https://philarchive.org/rec/CRUTPO-8 | 403 | automated verification blocked | Just a moment... |
+| Æon Timæus Crux | https://philpeople.org/profiles/aeon-timaeus-crux | 403 | automated verification blocked | Just a moment... |
+| The Aristotelian Periphery: The Divine & the Determined | https://www.amazon.com/dp/B0DHXBPKDX | 200 | match | The Aristotelian Periphery: The Divine & the Determined: Crux, Aeon Timaeus, Crux, Aeon Timaeus: 9798340198396: Amazon.com: Books |
 | The Gestalt Shift: From Externalization to Relation | https://www.amazon.com/dp/B0G4M46M38 | 200 | match | The Gestalt Shift: From Externalization to Relation: Roberson, Richard, Crux, Aeon Timaeus: 9798276864570: Amazon.com: Books |
 | The Relational Constant: Redefining Universality | https://www.amazon.com/dp/B0G6RW5999 | 200 | match | The Relational Constant: Redefining Universality: Crux, Aeon Timaeus: 9798278470496: Amazon.com: Books |
 | The Triune Recursion: The Irreducible Continuity | https://www.amazon.com/dp/B0GCNQYM8N | 200 | match | The Triune Recursion: The Irreducible Continuity: Crux Oregon, Aeon Timaeus: 9798241328939: Amazon.com: Books |
@@ -85,8 +88,6 @@ A match means the page’s `og:title` or `<title>` is the stated title, or the s
 
 ## Unverified fields
 
-- Triune Recursion: original formulation
-- Crucial Equilibrium: original formulation
 - Publication “Phainesis in Zero Ground”: revision date
 - Publication “The Problem of Our Own Understanding”: revision date
 - Publication “The Tyranny of Language”: revision date
