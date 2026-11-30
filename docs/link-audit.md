@@ -1,6 +1,6 @@
 # Link audit
 
-Fetched 78 external URLs on 2026-11-30.
+Fetched 88 external URLs on 2026-11-30.
 Pages is deployed at https://aeon8701.github.io/. This audit checks external URLs only.
 HTTP 403 from PhilArchive or PhilPeople is automated verification blocked, not a broken link.
 A match means the page’s `og:title` or `<title>` is the stated title, or the stated title is the page title with a site suffix removed.
@@ -78,6 +78,16 @@ A match means the page’s `og:title` or `<title>` is the stated title, or the s
 |  | https://philarchive.org/rec/CRUTPO-7 | 403 | automated verification blocked | Just a moment... |
 |  | https://philarchive.org/rec/CRUTPO-8 | 403 | automated verification blocked | Just a moment... |
 | Æon Timæus Crux | https://philpeople.org/profiles/aeon-timaeus-crux | 403 | automated verification blocked | Just a moment... |
+|  | https://substack.com/@phainesis/note/c-298791449 | 200 | no stated title | Phainology (@phainesis) |
+|  | https://substack.com/@phainesis/note/c-298950289 | 200 | no stated title | Phainology (@phainesis) |
+|  | https://substack.com/@phainesis/note/c-299111599 | 200 | no stated title | Phainology (@phainesis) |
+|  | https://substack.com/@phainesis/note/c-300754249 | 200 | no stated title | Phainology (@phainesis) |
+|  | https://substack.com/@phainesis/note/c-302076207 | 200 | no stated title | Phainology (@phainesis) |
+|  | https://substack.com/@phainesis/note/c-303924263 | 200 | no stated title | Phainology (@phainesis) |
+|  | https://substack.com/@phainesis/note/c-304176168 | 200 | no stated title | Phainology (@phainesis) |
+|  | https://substack.com/@phainesis/note/c-304216918 | 200 | no stated title | Phainology (@phainesis) |
+|  | https://substack.com/@phainesis/note/c-304328391 | 200 | no stated title | Phainology (@phainesis) |
+|  | https://substack.com/@phainesis/note/c-304396645 | 200 | no stated title | Phainology (@phainesis) |
 | The Aristotelian Periphery: The Divine & the Determined | https://www.amazon.com/dp/B0DHXBPKDX | 200 | match | The Aristotelian Periphery: The Divine & the Determined: Crux, Aeon Timaeus, Crux, Aeon Timaeus: 9798340198396: Amazon.com: Books |
 | The Gestalt Shift: From Externalization to Relation | https://www.amazon.com/dp/B0G4M46M38 | 200 | match | The Gestalt Shift: From Externalization to Relation: Roberson, Richard, Crux, Aeon Timaeus: 9798276864570: Amazon.com: Books |
 | The Relational Constant: Redefining Universality | https://www.amazon.com/dp/B0G6RW5999 | 200 | match | The Relational Constant: Redefining Universality: Crux, Aeon Timaeus: 9798278470496: Amazon.com: Books |

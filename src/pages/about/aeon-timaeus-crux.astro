@@ -1,5 +1,6 @@
 ---
 import Base from "../../layouts/Base.astro";
+import AtlasLinks from "../../components/AtlasLinks.astro";
 import {
   pages,
   BIO_TEXT,
@@ -55,6 +56,7 @@ const [beforeEssay, afterEssay] = BIO_TEXT.split(ESSAY_TITLE);
             <li id={concept.id}>
               <a href={sitePath(concept.href)}>{concept.name}</a>
               <span class="concept-role">{concept.contributionLabel}</span>
+              <AtlasLinks id={concept.id} />
             </li>
           ))
         }

@@ -1,0 +1,139 @@
+---
+import Base from "../../layouts/Base.astro";
+import { prints, atlasPath } from "../../data/atlas.mjs";
+import { sitePath } from "../../data/site.mjs";
+
+export function getStaticPaths() {
+  return prints.map((print) => ({
+    params: { slug: print.slug },
+    props: { print },
+  }));
+}
+
+const { print } = Astro.props;
+const path = atlasPath(print);
+const description = print.publishedAt
+  ? `${print.title}. Published ${print.publishedAt.pt}. Provenance ${print.provenanceStatus}.`
+  : `${print.title}. Publication date unverified.`;
+const image = {
+  name: print.title,
+  description,
+  contentUrl: print.master,
+  thumbnailUrl: print.thumb,
+  width: print.width,
+  height: print.height,
+};
+---
+
+<Base title={`${print.title} — Visual Atlas`} description={description} path={path} kind="atlas" image={image}>
+  <div class="wrap">
+    <header class="page-intro">
+      <p class="eyebrow"><a href={sitePath("/atlas")}>Visual Atlas</a></p>
+      <h1>{print.title}</h1>
+      {print.printedSubtitle && <p class="lede">{print.printedSubtitle}</p>}
+    </header>
+
+    <section class="band" aria-labelledby="artifact-heading">
+      <h2 id="artifact-heading">Original artifact</h2>
+      <figure class="print-figure">
+        <a class="print-open" href={sitePath(print.master)} data-lightbox-open>
+          <img
+            src={sitePath(print.preview)}
+            alt={print.alt}
+            width={print.width}
+            height={print.height}
+          />
+        </a>
+        <figcaption>
+          <p>{print.title}{print.printedSubtitle ? `. ${print.printedSubtitle}` : ""}</p>
+          <p>{print.philosophicalStatus}.</p>
+          <p><a href={sitePath(print.master)}>Full-resolution original</a></p>
+        </figcaption>
+      </figure>
+      <dialog class="print-lightbox" data-lightbox>
+        <button type="button" data-lightbox-close>Close</button>
+        <img src={sitePath(print.master)} alt={print.alt} width={print.width} height={print.height} />
+      </dialog>
+      <script is:inline>
+        const opener = document.querySelector("[data-lightbox-open]");
+        const dialog = document.querySelector("[data-lightbox]");
+        const close = dialog && dialog.querySelector("[data-lightbox-close]");
+        if (opener && dialog) {
+          opener.addEventListener("click", (event) => {
+            event.preventDefault();
+            dialog.showModal();
+          });
+          if (close) close.addEventListener("click", () => dialog.close());
+          if (new URLSearchParams(location.search).has("lightbox")) dialog.showModal();
+        }
+      </script>
+    </section>
+
+    <section class="band" aria-labelledby="provenance-heading">
+      <h2 id="provenance-heading">Historical provenance</h2>
+      <p>Provenance status: {print.provenanceStatus}.</p>
+      {
+        print.publishedAt ? (
+          <p>
+            Published {print.publishedAt.pt} ({print.publishedAt.utc}).
+          </p>
+        ) : (
+          <p>Publication date: Unverified.</p>
+        )
+      }
+      {
+        print.notePermalink ? (
+          <p>
+            Substack Note: <a href={print.notePermalink}>{print.notePermalink}</a>
+          </p>
+        ) : null
+      }
+      {
+        print.noteText ? (
+          <blockquote class="note-text">{print.noteText}</blockquote>
+        ) : (
+          <p>Image only.</p>
+        )
+      }
+      {
+        print.attestedCreation && (
+          <p>
+            Creation: {print.attestedCreation.status}. {print.attestedCreation.statement}.
+          </p>
+        )
+      }
+      {
+        print.relatedEarlier.length > 0 && (
+          <ul class="plain-list">
+            {print.relatedEarlier.map((item) => (
+              <li>
+                <a href={item.url}>{item.label}</a>
+                <span class="concept-role">
+                  Posted {item.postedPt} ({item.postedUtc})
+                  {item.editedPt ? `. Edited ${item.editedPt} (${item.editedUtc})` : ""}
+                  . {item.detail}
+                </span>
+              </li>
+            ))}
+          </ul>
+        )
+      }
+    </section>
+
+    <section class="band" aria-labelledby="transcript-heading">
+      <h2 id="transcript-heading">Transcript</h2>
+      <div class="transcript">
+        {print.transcript.map((line) => <p>{line}</p>)}
+      </div>
+    </section>
+
+    {
+      print.commentary ? (
+        <section class="band commentary" aria-labelledby="commentary-heading">
+          <h2 id="commentary-heading">Commentary</h2>
+          <p>{print.commentary}</p>
+        </section>
+      ) : null
+    }
+  </div>
+</Base>

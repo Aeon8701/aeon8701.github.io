@@ -1,5 +1,6 @@
 import { BASE_PATH, SITE_ORIGIN } from "../../site.config.mjs";
 import registry from "./registry.json" with { type: "json" };
+import atlasPrints from "./atlas.json" with { type: "json" };
 
 export { registry };
 
@@ -85,6 +86,7 @@ export const nav = [
   { href: sitePath("/"), label: "Home" },
   { href: sitePath("/books"), label: "Books" },
   { href: sitePath("/writing"), label: "Writing & Media" },
+  { href: sitePath("/atlas"), label: "Visual Atlas" },
   { href: sitePath(AUTHOR_PATH), label: "About the Founder" },
   { href: sitePath("/contact"), label: "Contact" },
 ];
@@ -105,6 +107,12 @@ export const pages = {
     title: titled("Books"),
     description: "Books by Æon Timæus Crux, published by The Open-Ground Society.",
     kind: "books",
+  },
+  atlas: {
+    path: "/atlas",
+    title: titled("Visual Atlas"),
+    description: "Prints preserved as published, with verified Substack Note dates kept separate from unverified publication dates.",
+    kind: "atlas",
   },
   writing: {
     path: "/writing",
@@ -503,7 +511,7 @@ function mediaNodes() {
     }));
 }
 
-export function buildGraph({ path, title, description, kind = "page", book = null }) {
+export function buildGraph({ path, title, description, kind = "page", book = null, image = null }) {
   const pageUrl = absoluteUrl(path);
   const graph = [
     {
@@ -631,6 +639,21 @@ export function buildGraph({ path, title, description, kind = "page", book = nul
     });
   }
 
+  if (image) {
+    graph.push({
+      "@type": "ImageObject",
+      "@id": `${pageUrl}#image`,
+      name: image.name,
+      description: image.description,
+      contentUrl: absoluteUrl(image.contentUrl),
+      thumbnailUrl: absoluteUrl(image.thumbnailUrl),
+      width: image.width,
+      height: image.height,
+      encodingFormat: "image/png",
+      creator: { "@id": IDS.person },
+    });
+  }
+
   return {
     "@context": "https://schema.org",
     "@graph": graph,
@@ -638,7 +661,11 @@ export function buildGraph({ path, title, description, kind = "page", book = nul
 }
 
 export function indexablePaths() {
-  return [...Object.values(pages).map((page) => page.path), ...books.map((book) => bookPath(book))];
+  return [
+    ...Object.values(pages).map((page) => page.path),
+    ...books.map((book) => bookPath(book)),
+    ...atlasPrints.map((print) => `/atlas/${print.slug}/`),
+  ];
 }
 
 export function jsonLd(graph) {

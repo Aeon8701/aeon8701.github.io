@@ -1,0 +1,21 @@
+---
+import { printsFor, atlasPath } from "../data/atlas.mjs";
+import { sitePath } from "../data/site.mjs";
+
+const { id } = Astro.props;
+const prints = printsFor(id);
+---
+
+{
+  prints.length > 0 && (
+    <p class="quiet">
+      Visual Atlas:{" "}
+      {prints.map((print, index) => (
+        <>
+          {index > 0 ? "; " : ""}
+          <a href={sitePath(atlasPath(print))}>{print.title}</a>
+        </>
+      ))}
+    </p>
+  )
+}
