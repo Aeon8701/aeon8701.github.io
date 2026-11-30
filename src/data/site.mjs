@@ -640,7 +640,7 @@ export function buildGraph({ path, title, description, kind = "page", book = nul
   }
 
   if (image) {
-    graph.push({
+    const imageNode = {
       "@type": "ImageObject",
       "@id": `${pageUrl}#image`,
       name: image.name,
@@ -651,7 +651,14 @@ export function buildGraph({ path, title, description, kind = "page", book = nul
       height: image.height,
       encodingFormat: "image/png",
       creator: { "@id": IDS.person },
-    });
+    };
+    // Atlas date is when this site published the print. The original Note
+    // timestamp, when independently documented, stays on dateCreated.
+    if (image.addedToAtlas) imageNode.datePublished = image.addedToAtlas;
+    if (image.dateCreated) imageNode.dateCreated = image.dateCreated;
+    graph.push(imageNode);
+    const pageNode = graph.find((node) => node["@type"] === "WebPage");
+    if (pageNode && image.addedToAtlas) pageNode.datePublished = image.addedToAtlas;
   }
 
   return {

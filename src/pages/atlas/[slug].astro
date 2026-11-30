@@ -22,6 +22,8 @@ const image = {
   thumbnailUrl: print.thumb,
   width: print.width,
   height: print.height,
+  addedToAtlas: print.addedToAtlas,
+  dateCreated: print.publishedAt ? print.publishedAt.utc : null,
 };
 ---
 
@@ -72,15 +74,18 @@ const image = {
     <section class="band" aria-labelledby="provenance-heading">
       <h2 id="provenance-heading">Historical provenance</h2>
       <p>Provenance status: {print.provenanceStatus}.</p>
+      <p>
+        Independently documented publication:{" "}
+        {print.publishedAt ? `${print.publishedAt.pt} (${print.publishedAt.utc}).` : "Unverified."}
+      </p>
       {
-        print.publishedAt ? (
+        print.attestedCreation && (
           <p>
-            Published {print.publishedAt.pt} ({print.publishedAt.utc}).
+            Author attestation: {print.attestedCreation.status}. {print.attestedCreation.statement}.
           </p>
-        ) : (
-          <p>Publication date: Unverified.</p>
         )
       }
+      <p>Added to the Atlas: {print.addedToAtlas}.</p>
       {
         print.notePermalink ? (
           <p>
@@ -93,13 +98,6 @@ const image = {
           <blockquote class="note-text">{print.noteText}</blockquote>
         ) : (
           <p>Image only.</p>
-        )
-      }
-      {
-        print.attestedCreation && (
-          <p>
-            Creation: {print.attestedCreation.status}. {print.attestedCreation.statement}.
-          </p>
         )
       }
       {
@@ -118,6 +116,19 @@ const image = {
           </ul>
         )
       }
+    </section>
+
+    <section class="band" aria-labelledby="governing-heading">
+      <h2 id="governing-heading">Governing sources</h2>
+      <ul class="plain-list">
+        {
+          print.governingSources.map((source) => (
+            <li>
+              <a href={source.url}>{source.title}</a>
+            </li>
+          ))
+        }
+      </ul>
     </section>
 
     <section class="band" aria-labelledby="transcript-heading">
