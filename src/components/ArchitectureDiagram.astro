@@ -5,8 +5,8 @@ const layout = [
   { id: "phainology", x: 50, y: 14, tint: "lavender" },
   { id: "perpetualism", x: 20, y: 40, tint: "rose" },
   { id: "open-ontology", x: 80, y: 40, tint: "gold" },
-  { id: "phainesis", x: 24, y: 74, tint: "lilac" },
-  { id: "externalization-analysis", x: 76, y: 74, tint: "mint" },
+  { id: "phainesis", x: 24, y: 74, tint: "mauve" },
+  { id: "externalization-analysis", x: 76, y: 74, tint: "teal" },
 ];
 
 const nodes = layout.map((node) => {
@@ -15,6 +15,8 @@ const nodes = layout.map((node) => {
     ...node,
     name: concept.name,
     role: concept.functionLabel,
+    delay: concept.delay,
+    duration: concept.dur,
     href: sitePath(concept.href),
   };
 });
@@ -56,7 +58,7 @@ for (let i = 0; i < nodes.length; i += 1) {
   </svg>
   {
     nodes.map((node) => (
-      <a class="pentagon-node" style={`left:${node.x}%;top:${node.y}%`} href={node.href}>
+      <a class="pentagon-node" style={`left:${node.x}%;top:${node.y}%;--node-delay:${node.delay};--node-duration:${node.duration}`} href={node.href}>
         <span class={`sphere tone-${node.tint}`} aria-hidden="true"></span>
         <span class="pentagon-label">
           <span class="pentagon-name">{node.name}</span>

@@ -65,7 +65,7 @@ const [beforeEssay, afterEssay] = BIO_TEXT.split(ESSAY_TITLE);
 
     <section class="band" aria-labelledby="about-books">
       <h2 id="about-books">Books</h2>
-      <p class="band-note">Published by {PUBLISHER}.</p>
+      {/* Publisher is documented on individual editions only. */}
       <ul class="plain-list">
         {
           books.map((book) => (

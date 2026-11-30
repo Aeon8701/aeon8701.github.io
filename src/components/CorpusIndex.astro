@@ -35,18 +35,21 @@ const previewIds = HOMEPAGE_CORPUS_TITLES.map((title) => entries.find((entry) =>
       </span>
     </label>
     <div class="corpus-filters" role="group" aria-label="Domain">
+      <p class="filter-heading" aria-hidden="true">Domain</p>
       <button type="button" class="chip" data-corpus-domain="All" aria-pressed="true">All</button>
       {DOMAIN_FILTERS.map((filter) => (
         <button type="button" class="chip" data-corpus-domain={filter} aria-pressed="false">{filter}</button>
       ))}
     </div>
     <div class="corpus-filters" role="group" aria-label="Publication type">
+      <p class="filter-heading" aria-hidden="true">Publication type</p>
       <button type="button" class="chip" data-corpus-type="All" aria-pressed="true">All types</button>
       {TYPE_FILTERS.map((filter) => (
         <button type="button" class="chip" data-corpus-type={filter} aria-pressed="false">{filter}</button>
       ))}
     </div>
     <div class="corpus-filters" role="group" aria-label="Research field, framework, and theme">
+      <p class="filter-heading" aria-hidden="true">Research field / framework / theme</p>
       <button type="button" class="chip" data-corpus-affiliation="All" aria-pressed="true">All affiliations</button>
       {AFFILIATION_FILTERS.map((filter) => (
         <button type="button" class="chip" data-corpus-affiliation={filter} aria-pressed="false">{filter}</button>
@@ -55,6 +58,7 @@ const previewIds = HOMEPAGE_CORPUS_TITLES.map((title) => entries.find((entry) =>
     {
       !preview && (
         <div class="corpus-filters" role="group" aria-label="Sort by original publication date">
+      <p class="filter-heading" aria-hidden="true">Publication date</p>
           <button type="button" class="chip" data-corpus-sort="oldest" aria-pressed="true">Chronological</button>
           <button type="button" class="chip" data-corpus-sort="newest" aria-pressed="false">Newest first</button>
         </div>

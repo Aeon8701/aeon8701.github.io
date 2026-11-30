@@ -1577,3 +1577,158 @@ body[data-atmosphere="corpus"] .page-intro h1 { letter-spacing: -0.035em; }
   .site-header { position: static; background: #fff; }
   a { color: #111; }
 }
+
+
+/* Open-Ground Society: final editorial atmosphere refinements */
+:root {
+  --rose: #dfb5be;
+  --mauve: #d6b9d2;
+  --lavender: #beb2df;
+  --mint: #b5d5c9;
+  --accent: var(--gold);
+  --accent-secondary: var(--mauve);
+  --hall-ink: #eeeae2;
+  --reading-width: 68ch;
+}
+body[data-atmosphere="philosophy"], .section-philosophy, .section-architecture, .section-start {
+  --accent: #e4cea7;
+  --accent-secondary: #d6b9d2;
+}
+.section-research, body[data-atmosphere="research"] {
+  --surface: #101014;
+  --accent: #b5d5c9;
+  --accent-secondary: #beb2df;
+}
+body[data-atmosphere="corpus"], .section-corpus {
+  --surface: #0c0c10;
+  --accent: #beb2df;
+  --accent-secondary: #e4cea7;
+}
+body[data-atmosphere="atlas"], .section-atlas {
+  --surface: #0c0c0c;
+  --accent: #f2f2f2;
+  --accent-secondary: #d0d0d0;
+  --muted: #b6b6b6;
+  --ink: #f2f2f2;
+  --ink-soft: #c5c5c5;
+  --line: #393939;
+  --line-soft: #393939;
+  --border: #858585;
+}
+body[data-atmosphere="books"], .section-books {
+  --surface: #100d10;
+  --accent: #dfb5be;
+  --accent-secondary: #e4cea7;
+}
+body[data-atmosphere="corpus"] { --hall-ink: #beb2df; }
+body[data-atmosphere="books"] { --hall-ink: #e4cea7; }
+body[data-atmosphere="atlas"] { --hall-ink: #b6b6b6; }
+.hall .ink { stroke: var(--hall-ink); }
+.frame { z-index: 1; border-color: rgba(238,234,226,.12); }
+.eyebrow, h2.eyebrow, .section-philosophy .eyebrow, .section-architecture .eyebrow,
+.section-corpus .eyebrow, .section-atlas .eyebrow { color: var(--accent); }
+.hero-lines .ground { color: var(--lavender); }
+.hero-lines .society { color: var(--gold); }
+.hero-dek { max-width: 60ch; }
+.hero-actions .mint-button { background: var(--mint); color: #102019; }
+.lavender-link, .card-link { color: var(--accent-secondary); border-color: var(--accent-secondary); }
+.hero-actions .lavender-link, .card-link, .atlas-enter, .corpus-more a {
+  display: inline-flex; align-items: center; min-height: 44px;
+}
+.split-label { color: var(--accent); }
+.split-label p { margin: 0; }
+.split-aside, .lavender-title { color: var(--accent-secondary); }
+.research-card { background: linear-gradient(120deg, #101014, #0c0c10 75%); border-color: #77717f; padding: clamp(22px, 3vw, 38px); }
+.research-card > p:last-child { margin-bottom: 0; }
+.research-card hr { border-color: var(--line); }
+.card-kicker { color: var(--muted); }
+.feature-copy { font-size: clamp(20px, 2vw, 23px); }
+.section-start .hero-dek { margin-top: .5rem; }
+.section-start .corpus-number { color: var(--gold); }
+.start-list a:hover .index-title, .start-list a:focus-visible .index-title { color: var(--gold); }
+.prose { max-width: var(--reading-width); font-size: clamp(19px, 1.6vw, 22px); line-height: 1.6; }
+body[data-atmosphere="books"] .page-intro .eyebrow { color: var(--rose); }
+body[data-atmosphere="books"] .book h2 .sub { color: var(--gold); }
+body[data-atmosphere="books"] .book-pub { color: var(--ink-soft); }
+body[data-atmosphere="books"] .book { border-bottom-color: #49383d; }
+body[data-atmosphere="atlas"] .hall { opacity: .35; }
+body[data-atmosphere="atlas"] .frame { display: none; }
+body[data-atmosphere="atlas"] .page-intro a, body[data-atmosphere="atlas"] main a,
+.section-atlas .atlas-enter { color: var(--accent); }
+.atlas-grid a, .atlas-tiles a { display: block; height: 100%; background: var(--surface); border: 1px solid var(--line); padding: 12px; }
+.atlas-grid a:hover, .atlas-tiles a:hover { border-color: var(--accent-secondary); }
+.atlas-grid .concept-role, .atlas-tiles .corpus-meta { display: block; margin-top: .4rem; font: 400 13px/1.5 var(--mono); color: var(--muted); }
+.print-figure { max-width: 70rem; margin-inline: auto; }
+.print-figure figcaption { padding: 16px 0 0; }
+.print-figure figcaption p { margin: .45rem 0; }
+.print-lightbox button { min-height: 44px; border-color: var(--border); cursor: pointer; }
+body[data-atmosphere="atlas"] .transcript, body[data-atmosphere="atlas"] .commentary { max-width: var(--reading-width); }
+body[data-atmosphere="atlas"] .note-text { margin-inline: 0; padding-inline-start: 1.25rem; border-inline-start: 1px solid var(--border); max-width: var(--reading-width); }
+body[data-atmosphere="atlas"] .commentary { background: var(--surface); }
+.section-corpus .search-field { background: var(--surface); border-color: var(--border); }
+.search-field input::placeholder { color: var(--muted); opacity: 1; }
+.search-field svg { stroke: var(--lavender); }
+.corpus-filters { align-items: center; }
+.filter-heading { flex-basis: 100%; font: 400 13px/1.4 var(--mono); color: var(--muted); margin: 0 0 2px; }
+.chip { color: var(--chip-accent, var(--ink)); border-color: var(--chip-accent, var(--border)); }
+.chip[data-corpus-domain="Ontology"] { --chip-accent: var(--gold); }
+.chip[data-corpus-domain="Epistemology"] { --chip-accent: var(--lavender); }
+.chip[data-corpus-domain="Physics"] { --chip-accent: #b7cbe8; }
+.chip[data-corpus-domain="Consciousness"] { --chip-accent: var(--mauve); }
+.chip[data-corpus-domain="Ethics"], .chip[data-corpus-affiliation="Human Orientation"] { --chip-accent: var(--rose); }
+.chip[data-corpus-domain="Language"] { --chip-accent: var(--lavender); }
+.chip[data-corpus-domain="Social Philosophy"], .chip[data-corpus-affiliation="Race"] { --chip-accent: var(--rose); }
+.chip[data-corpus-domain="Religion"] { --chip-accent: var(--gold); }
+.chip[data-corpus-domain="Political Economy"], .chip[data-corpus-affiliation="Methodology"] { --chip-accent: var(--mint); }
+.chip[data-corpus-affiliation="Phainology"] { --chip-accent: var(--lavender); }
+.chip[data-corpus-affiliation="Perpetualism"] { --chip-accent: var(--rose); }
+.chip[aria-pressed="true"] { background: var(--chip-accent, var(--ink)); color: #101015; border-color: var(--chip-accent, var(--ink)); }
+.chip:hover:not([aria-pressed="true"]) { background: var(--surface); }
+.corpus-row .descriptor { color: var(--ink-soft); }
+.corpus-row .publication-type { color: var(--lavender); }
+.corpus-row summary:hover .index-title, .corpus-row summary:focus-visible .index-title { color: var(--accent-secondary); }
+.corpus-panel a { color: var(--accent-secondary); }
+.section-books .index-list a:hover .index-title { color: var(--rose); }
+.site-footer { background: var(--bg); }
+.footer-line a { color: var(--ink-soft); }
+.pentagon { --node-size: 4.6rem; margin-top: 2.5rem; }
+.pentagon-svg { color: #aaa2b1; }
+.pentagon-svg path, .pentagon-svg line { fill: none; stroke: currentColor; stroke-width: 1; vector-effect: non-scaling-stroke; }
+.pentagon-svg path { stroke-dasharray: 3 7; opacity: .48; }
+.pentagon-svg line { opacity: .55; }
+.pentagon-node { transform: translate(-50%, calc(var(--node-size) / -2)); width: min(12rem, 28%); min-height: 44px; padding-bottom: .3rem; }
+.pentagon-node .sphere { position: static; width: var(--node-size); height: var(--node-size); transform: none; margin: 0 auto; animation: drift var(--node-duration, 12s) ease-in-out infinite; animation-delay: var(--node-delay, 0s); }
+.pentagon-label { margin-top: .65rem; background: radial-gradient(ellipse, var(--bg) 65%, transparent 100%); font-size: 18px; font-weight: 500; }
+.pentagon-role { font-size: 14px; color: var(--ink-soft); }
+.pentagon-node:hover .pentagon-name, .pentagon-node:focus-visible .pentagon-name { text-decoration: underline; text-underline-offset: .2em; }
+.pentagon-node:focus-visible { outline-offset: 5px; }
+.tone-mauve, .tone-lilac { --lit: #f3e4ef; --mid: #d6b9d2; --shade: #a684a4; }
+.tone-teal, .tone-mint { --lit: #e5f3ee; --mid: #b5d5c9; --shade: #7eaa9c; }
+@media (min-width: 768px) {
+  .hero::before { background: linear-gradient(90deg, rgba(8,8,9,.95) 0%, rgba(8,8,9,.66) 49%, rgba(8,8,9,.10) 85%); }
+  .hero-dek { font-size: 24px; }
+}
+@media (max-width: 767px) {
+  .hero { padding-top: 48px; }
+  .hero-dek { font-size: 21px; }
+  .hero-actions { gap: .6rem 1rem; }
+  .section-corpus h2 { max-width: none; }
+  .pentagon { --node-size: 3.5rem; height: 32rem; margin-top: 1.5rem; }
+  .pentagon-node { width: min(10rem, 41%); }
+  .pentagon-label { font-size: 16px; padding-inline: .15rem; }
+  .pentagon-role { font-size: 14px; overflow-wrap: anywhere; }
+  .atlas-grid, .atlas-tiles { grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); }
+}
+@media (max-width: 360px) {
+  .wordmark { font-size: 11px; gap: .4rem; }
+  .wordmark .mark { width: 1.9rem; }
+  .pentagon { --node-size: 3rem; }
+  .pentagon-label { font-size: 15px; }
+}
+@media (prefers-reduced-motion: reduce) { .pentagon-node .sphere { animation: none; } }
+@media (prefers-contrast: more) { .hall .ink { opacity: .04; } .pentagon-svg line, .pentagon-svg path { opacity: 1; } }
+@media print {
+  .research-card, .atlas-grid a, .atlas-tiles a, .pentagon-label { background: white; color: #111; }
+  .pentagon-node, .pentagon-role, .eyebrow, .corpus-meta, .descriptor { color: #111 !important; }
+  .pentagon-node .sphere { animation: none; }
+}

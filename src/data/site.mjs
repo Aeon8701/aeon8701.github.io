@@ -105,13 +105,13 @@ export const pages = {
   books: {
     path: "/books",
     title: titled("Books"),
-    description: "Books by Æon Timæus Crux, published by The Open-Ground Society.",
+    description: "Books by Æon Timæus Crux.",
     kind: "books",
   },
   atlas: {
     path: "/atlas",
     title: titled("Visual Atlas"),
-    description: "Prints preserved as published, with verified Substack Note dates kept separate from unverified publication dates.",
+    description: "Original prints, with verified Substack Note dates kept separate from unverified publication dates.",
     kind: "atlas",
   },
   writing: {
