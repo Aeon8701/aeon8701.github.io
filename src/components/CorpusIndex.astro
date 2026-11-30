@@ -1,5 +1,5 @@
 ---
-import { corpusEntries, DOMAIN_FILTERS, TYPE_FILTERS, HOMEPAGE_CORPUS_TITLES } from "../data/corpus.mjs";
+import { corpusEntries, DOMAIN_FILTERS, TYPE_FILTERS, AFFILIATION_FILTERS, HOMEPAGE_CORPUS_TITLES } from "../data/corpus.mjs";
 import { sitePath } from "../data/site.mjs";
 
 interface Props {
@@ -46,10 +46,16 @@ const previewIds = HOMEPAGE_CORPUS_TITLES.map((title) => entries.find((entry) =>
         <button type="button" class="chip" data-corpus-type={filter} aria-pressed="false">{filter}</button>
       ))}
     </div>
+    <div class="corpus-filters" role="group" aria-label="Research field, framework, and theme">
+      <button type="button" class="chip" data-corpus-affiliation="All" aria-pressed="true">All affiliations</button>
+      {AFFILIATION_FILTERS.map((filter) => (
+        <button type="button" class="chip" data-corpus-affiliation={filter} aria-pressed="false">{filter}</button>
+      ))}
+    </div>
     {
       !preview && (
-        <div class="corpus-filters" role="group" aria-label="Sort">
-          <button type="button" class="chip" data-corpus-sort="source" aria-pressed="true">Chronological</button>
+        <div class="corpus-filters" role="group" aria-label="Sort by original publication date">
+          <button type="button" class="chip" data-corpus-sort="oldest" aria-pressed="true">Chronological</button>
           <button type="button" class="chip" data-corpus-sort="newest" aria-pressed="false">Newest first</button>
         </div>
       )
@@ -65,14 +71,19 @@ const previewIds = HOMEPAGE_CORPUS_TITLES.map((title) => entries.find((entry) =>
           data-id={entry.id}
           data-index={entry.index}
           data-date={entry.date}
+          data-sort-date={entry.sortDate}
           data-domains={entry.domains.join("|")}
           data-type={entry.type}
-          data-search={`${entry.title} ${entry.subtitle} ${entry.domains.join(" ")} ${entry.type} ${entry.venue}`.toLowerCase()}
+          data-affiliations={entry.affiliations.join("|")}
+          data-search={`${entry.title} ${entry.subtitle} ${entry.domains.join(" ")} ${entry.affiliations.join(" ")} ${entry.type} ${entry.venue}`.toLowerCase()}
         >
           <summary>
             <span class="corpus-main">
               <span class="index-title" translate="no">{entry.title}</span>
-              <span class="descriptor">{entry.domains.length ? entry.domains.join(" · ") : entry.type}</span>
+              <span class="descriptor">
+                {entry.domains.length ? entry.domains.join(" · ") : entry.type}
+                {entry.affiliations.length ? ` · ${entry.affiliations.join(" · ")}` : ""}
+              </span>
             </span>
             <span class="accordion-toggle" aria-hidden="true"></span>
           </summary>
@@ -80,9 +91,11 @@ const previewIds = HOMEPAGE_CORPUS_TITLES.map((title) => entries.find((entry) =>
             {entry.subtitle ? <p>{entry.subtitle}</p> : null}
             <p class="corpus-meta">
               {entry.venue}
-              {entry.date ? ` · ${entry.date}` : ""}
+              {` · ${entry.date}`}
+              {entry.dateNote ? ` · ${entry.dateNote}` : ""}
               {` · ${entry.type}`}
               {entry.domains.length ? ` · ${entry.domains.join(" · ")}` : ""}
+              {entry.affiliations.length ? ` · ${entry.affiliations.join(" · ")}` : ""}
             </p>
             <p><a href={entry.url}>Read →</a></p>
           </div>
@@ -105,6 +118,7 @@ const previewIds = HOMEPAGE_CORPUS_TITLES.map((title) => entries.find((entry) =>
     const search = root.querySelector("[data-corpus-search]");
     const domainButtons = [...root.querySelectorAll("[data-corpus-domain]")];
     const typeButtons = [...root.querySelectorAll("[data-corpus-type]")];
+    const affiliationButtons = [...root.querySelectorAll("[data-corpus-affiliation]")];
     const sortButtons = [...root.querySelectorAll("[data-corpus-sort]")];
     const list = root.querySelector(".corpus-list");
     const rows = [...root.querySelectorAll("[data-corpus-row]")];
@@ -114,34 +128,43 @@ const previewIds = HOMEPAGE_CORPUS_TITLES.map((title) => entries.find((entry) =>
     const previewIds = (root.dataset.previewIds || "").split("|").filter(Boolean);
     let domain = "All";
     let type = "All";
-    let sortMode = "source";
+    let affiliation = "All";
+    let sortMode = "oldest";
+
+    function byOriginalDate(a, b, direction) {
+      const left = a.dataset.sortDate || "";
+      const right = b.dataset.sortDate || "";
+      if (!left && !right) return Number(a.dataset.index) - Number(b.dataset.index);
+      if (!left) return 1;
+      if (!right) return -1;
+      return direction * left.localeCompare(right);
+    }
 
     function orderRows() {
       const rank = new Map(previewIds.map((id, index) => [id, index]));
       const items = [...rows];
+      const previewDefault = preview && !search.value.trim() && domain === "All" && type === "All" && affiliation === "All";
       items.sort((a, b) => {
-        if (preview && !search.value.trim() && domain === "All" && type === "All") {
-          return (rank.get(a.dataset.id) ?? 99) - (rank.get(b.dataset.id) ?? 99);
-        }
-        if (sortMode === "newest") return (b.dataset.date || "").localeCompare(a.dataset.date || "");
-        if (sortMode === "source") return Number(a.dataset.index) - Number(b.dataset.index);
-        return (a.dataset.date || "").localeCompare(b.dataset.date || "");
+        if (previewDefault) return (rank.get(a.dataset.id) ?? 99) - (rank.get(b.dataset.id) ?? 99);
+        return byOriginalDate(a, b, sortMode === "newest" ? -1 : 1);
       });
       for (const item of items) list.append(item);
     }
 
     function apply() {
       const query = search.value.trim().toLowerCase();
-      const narrowed = Boolean(query) || domain !== "All" || type !== "All";
+      const narrowed = Boolean(query) || domain !== "All" || type !== "All" || affiliation !== "All";
       let shown = 0;
       orderRows();
       for (const row of rows) {
         const domains = (row.dataset.domains || "").split("|").filter(Boolean);
+        const affiliations = (row.dataset.affiliations || "").split("|").filter(Boolean);
         const text = row.dataset.search || "";
         const domainOk = domain === "All" || domains.includes(domain);
         const typeOk = type === "All" || row.dataset.type === type;
+        const affiliationOk = affiliation === "All" || affiliations.includes(affiliation);
         const textOk = !query || text.includes(query);
-        let visible = domainOk && typeOk && textOk;
+        let visible = domainOk && typeOk && affiliationOk && textOk;
         if (preview && !narrowed) visible = visible && previewIds.includes(row.dataset.id);
         row.hidden = !visible;
         if (!visible) row.open = false;
@@ -152,6 +175,7 @@ const previewIds = HOMEPAGE_CORPUS_TITLES.map((title) => entries.find((entry) =>
       count.textContent = shown === total ? `${total} entries` : `${shown} of ${total} entries`;
       for (const button of domainButtons) button.setAttribute("aria-pressed", button.dataset.corpusDomain === domain ? "true" : "false");
       for (const button of typeButtons) button.setAttribute("aria-pressed", button.dataset.corpusType === type ? "true" : "false");
+      for (const button of affiliationButtons) button.setAttribute("aria-pressed", button.dataset.corpusAffiliation === affiliation ? "true" : "false");
       for (const button of sortButtons) button.setAttribute("aria-pressed", button.dataset.corpusSort === sortMode ? "true" : "false");
     }
 
@@ -165,6 +189,12 @@ const previewIds = HOMEPAGE_CORPUS_TITLES.map((title) => entries.find((entry) =>
     for (const button of typeButtons) {
       button.addEventListener("click", () => {
         type = button.dataset.corpusType;
+        apply();
+      });
+    }
+    for (const button of affiliationButtons) {
+      button.addEventListener("click", () => {
+        affiliation = button.dataset.corpusAffiliation;
         apply();
       });
     }

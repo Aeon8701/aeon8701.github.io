@@ -1,11 +1,10 @@
 import registry from "./registry.json" with { type: "json" };
 
 /**
- * PENDING AUTHOR APPROVAL.
- * Two presentation dimensions. The registry has neither field.
- * Edit CATEGORY_OVERRIDES to change one publication. Everything else
- * is a proposed keyword classification, listed for review in
- * corpus-categories-proposed.md.
+ * Presentation classification. The registry has no category fields.
+ * Domains, publication type, and a third dimension (research field,
+ * framework, and theme) follow the approved review recommendations.
+ * Edit CATEGORY_OVERRIDES to change one publication.
  */
 export const FEATURED_PUBLICATION_ID = "substack-221191985";
 
@@ -16,12 +15,12 @@ export const START_HERE_TITLES = [
 ];
 
 export const HOMEPAGE_CORPUS_TITLES = [
-  "The Problem of Our Own Understanding",
-  "Open Ontology | Phainesis and the Architecture of Zero Ground",
-  "Phainology as a Research Program",
   "Phainesis in Zero Ground",
-  "Externalization",
   "The Triune Recursion III | The Recursive Condition of Determinate Encounter",
+  "Externalization",
+  "Perpetualism’s Phainetic | A Single Moment",
+  "Perpetualism’s Sympheresis | A Perpetualist Theory of Consciousness",
+  "The Metaphysics of Race as Externalized Difference",
 ];
 
 export const DOMAIN_FILTERS = [
@@ -45,7 +44,14 @@ export const TYPE_FILTERS = [
   "Addendum",
   "Essay",
   "Literary work",
-  "Book",
+];
+
+export const AFFILIATION_FILTERS = [
+  "Phainology",
+  "Perpetualism",
+  "Race",
+  "Human Orientation",
+  "Methodology",
 ];
 
 const DOMAIN_RULES = [
@@ -68,34 +74,66 @@ const FOUNDATIONAL_TITLES = new Set([
   "Phainesis in Zero Ground Showing the Work | On the Dissolution of the Problem of Ontological Grounding",
 ]);
 
-/** ChatGPT's candidate recodings, mapped onto the two lists above. */
+/**
+ * Overrides replace domains or type when set.
+ * addDomains, addThemes, addFields, and addFrameworks are merged in.
+ */
 export const CATEGORY_OVERRIDES = {
   "substack-206396063": { domains: ["Physics", "Ontology"] },
   "substack-203233658": { domains: ["Consciousness", "Ontology"] },
   "substack-208772759": { domains: ["Ontology"], type: "Methodological paper" },
   "substack-202851308": { domains: ["Language", "Ontology"] },
   "substack-202899625": { domains: ["Social Philosophy", "Ontology"], type: "Essay" },
-  "substack-204285439": { domains: ["Ethics"] },
-  "substack-208012648": { domains: ["Ontology"], type: "Methodological paper" },
+  "substack-204285439": { domains: ["Ethics"], addThemes: ["Human Orientation"] },
+  "substack-202854247": { addDomains: ["Epistemology"] },
+  "substack-207628571": { type: "Foundational articulation" },
+  "substack-208012648": { domains: ["Ontology"], type: "Research paper" },
+  "substack-221191985": { type: "Research paper" },
+  "substack-209335860": { type: "Applied investigation" },
   "substack-226312938": { domains: [], type: "Literary work" },
   "substack-212144243": { domains: [], type: "Literary work" },
 };
 
 export const CATEGORY_NOTES = {
-  "substack-202899625": "The review also named Race. Race is not in the domain list, so the proposed domains are Social Philosophy and Ontology.",
-  "substack-204285439": "The review also named Human Orientation. That phrase is not in the domain list, so the proposed domain is Ethics.",
-  "substack-208012648": "The review named Phainology and Methodology. Phainology is not in the domain list. The proposal uses the domain Ontology and the type Methodological paper.",
-  "substack-206396063": "Review recoding: Physics and Ontology.",
-  "substack-203233658": "Review recoding: Consciousness and Ontology.",
-  "substack-208772759": "Review recoding: Methodology and Ontology, split into type and domain.",
-  "substack-202851308": "Review recoding: Language and Ontology.",
-  "substack-226312938": "Review recoding: literary. No domain asserted.",
-  "substack-212144243": "Review recoding: literary, subject to verification. No domain asserted.",
+  "substack-202854247": "Epistemology added for The Primary Constraint.",
+  "substack-207628571": "Foundational articulation, with Phainology as a research field.",
+  "substack-208012648": "Research paper, with a Phainology affiliation and a Methodology theme.",
+  "substack-221191985": "Research paper. The Constitutive #2 designation stays in the registry subtitle.",
+  "substack-202899625": "Race is a theme under Social Philosophy.",
+  "substack-204285439": "Human Orientation is a theme, distinct from the Ethics domain.",
+  "substack-209335860": "Applied investigation, from its demonstration designation.",
+  "substack-206396063": "Physics and Ontology.",
+  "substack-203233658": "Consciousness and Ontology.",
+  "substack-208772759": "Methodological paper, with Methodology also recorded as a theme.",
+  "substack-202851308": "Language and Ontology.",
+  "substack-226312938": "Literary work. No domain asserted.",
+  "substack-212144243": "Literary work. No domain asserted.",
+  "philarchive-CRUPIZ": "The stored date is an archival upload. It is not used as the original publication date.",
 };
 
 function proposedDomains(title, subtitle = "") {
   const haystack = `${title} ${subtitle}`;
   return DOMAIN_RULES.filter(([, patterns]) => patterns.some((pattern) => pattern.test(haystack))).map(([name]) => name);
+}
+
+function unique(values) {
+  return [...new Set(values.filter(Boolean))];
+}
+
+function proposedThemes(item) {
+  const haystack = `${item.title} ${item.subtitle || ""}`;
+  const themes = [];
+  if (/race|colorblind|cofnas/i.test(haystack)) themes.push("Race");
+  if (/methodolog|externalization|research program|adequacy test|gestalt shift|diagnostic/i.test(haystack)) themes.push("Methodology");
+  return themes;
+}
+
+function proposedFields(item) {
+  return /phainolog/i.test(`${item.title} ${item.subtitle || ""}`) ? ["Phainology"] : [];
+}
+
+function proposedFrameworks(item) {
+  return /perpetualism/i.test(`${item.title} ${item.subtitle || ""}`) ? ["Perpetualism"] : [];
 }
 
 function proposedType(item) {
@@ -113,26 +151,57 @@ function proposedType(item) {
 
 export function classificationFor(item) {
   const override = CATEGORY_OVERRIDES[item.id] || {};
+  const domains = unique([
+    ...(override.domains || proposedDomains(item.title, item.subtitle || "")),
+    ...(override.addDomains || []),
+  ]);
   return {
-    domains: override.domains || proposedDomains(item.title, item.subtitle || ""),
+    domains,
     type: override.type || proposedType(item),
+    themes: unique([...(proposedThemes(item)), ...(override.addThemes || []), ...(override.themes || [])]),
+    fields: unique([...(proposedFields(item)), ...(override.addFields || [])]),
+    frameworks: unique([...(proposedFrameworks(item)), ...(override.addFrameworks || [])]),
   };
+}
+
+export function publicationDate(item) {
+  const note = item.revisionDateNote || "";
+  const archival = item.venue === "PhilArchive" && /not used as a publication date/i.test(note);
+  if (archival) {
+    return {
+      sortDate: "",
+      label: item.originalPublicationDate ? `Archival upload ${item.originalPublicationDate}` : "Archival upload",
+      note: "Original publication date not recorded",
+    };
+  }
+  if (item.originalPublicationDate) {
+    return { sortDate: item.originalPublicationDate, label: item.originalPublicationDate, note: "" };
+  }
+  return { sortDate: "", label: "Original publication date not recorded", note: "" };
 }
 
 export function corpusEntries() {
   return registry.publications.map((item, index) => {
     const classification = classificationFor(item);
+    const dated = publicationDate(item);
+    const affiliations = [...classification.fields, ...classification.frameworks, ...classification.themes];
     return {
       number: String(index + 1).padStart(2, "0"),
       index,
       id: item.id,
       title: item.title,
       subtitle: item.subtitle || "",
-      date: item.originalPublicationDate || "",
+      date: dated.label,
+      sortDate: dated.sortDate,
+      dateNote: dated.note,
       venue: item.venue || "",
       url: item.url,
       domains: classification.domains,
       type: classification.type,
+      themes: classification.themes,
+      fields: classification.fields,
+      frameworks: classification.frameworks,
+      affiliations,
     };
   });
 }
