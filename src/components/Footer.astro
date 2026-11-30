@@ -1,0 +1,27 @@
+---
+import { PERSON_NAME, ONE_LINER, PUBLISHER, profiles } from "../data/site.mjs";
+---
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p class="footer-name" translate="no">{PERSON_NAME}</p>
+    <p class="footer-line">{ONE_LINER}</p>
+    <p class="footer-line">Founder, {PUBLISHER}</p>
+    <ul class="footer-links">
+      {
+        profiles.map((profile) => (
+          <li>
+            <a
+              href={profile.href}
+              rel={profile.sameAs ? "me noopener noreferrer" : "noopener noreferrer"}
+              target="_blank"
+            >
+              {profile.kicker}
+              <span class="vh"> (opens in a new tab)</span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</footer>

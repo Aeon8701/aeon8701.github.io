@@ -1,0 +1,26 @@
+---
+import { profiles } from "../data/site.mjs";
+---
+
+<ul class="channels">
+  <slot />
+  {
+    profiles.map((profile) => (
+      <li>
+        <span class={`sphere mini tone-${profile.tone}`} aria-hidden="true"></span>
+        <div>
+          <p class="kicker">{profile.kicker}</p>
+          <a
+            href={profile.href}
+            rel={profile.sameAs ? "me noopener noreferrer" : "noopener noreferrer"}
+            target="_blank"
+          >
+            <span class="channel-name" translate="no">{profile.label}</span>
+            <span class="vh"> (opens in a new tab)</span>
+          </a>
+          <p class="url" translate="no">{profile.href}</p>
+        </div>
+      </li>
+    ))
+  }
+</ul>

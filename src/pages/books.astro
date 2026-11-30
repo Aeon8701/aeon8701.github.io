@@ -1,0 +1,64 @@
+---
+import Base from "../layouts/Base.astro";
+import Constellation from "../components/Constellation.astro";
+import {
+  pages,
+  PUBLISHER,
+  PERSON_NAME,
+  books,
+  bookEdges,
+  bookOrbs,
+  bookPath,
+  formatPublished,
+  sitePath,
+  splitTitle,
+} from "../data/site.mjs";
+
+const meta = pages.books;
+---
+
+<Base title={meta.title} description={meta.description} path={meta.path} kind={meta.kind}>
+  <div class="wrap">
+    <header class="page-intro">
+      <p class="eyebrow">{PUBLISHER}</p>
+      <h1>Books</h1>
+      <p class="lede">Five books by {PERSON_NAME}, published by {PUBLISHER}.</p>
+    </header>
+
+    <Constellation orbs={bookOrbs()} edges={bookEdges} variant="books" />
+
+    <div class="books">
+      {
+        books.map((book) => {
+          const parts = splitTitle(book.title);
+          return (
+            <article class="book" id={book.id}>
+              <span class={`sphere mark tone-${book.tone}`} aria-hidden="true"></span>
+              <div>
+                <h2 translate="no">
+                  <a href={sitePath(bookPath(book))}>
+                    {parts.heading}
+                    {parts.subtitle ? ":" : ""}
+                    {parts.subtitle && <span class="sub">{parts.subtitle}</span>}
+                  </a>
+                </h2>
+                <p class="book-meta">
+                  <time datetime={book.datePublished}>{formatPublished(book.datePublished)}</time>
+                  <span aria-hidden="true">·</span>
+                  <span>ISBN <span translate="no">{book.isbn}</span></span>
+                </p>
+                <p class="book-pub">{PUBLISHER}</p>
+                <p>
+                  <a class="amazon" href={book.amazon} rel="noopener noreferrer" target="_blank">
+                    Amazon
+                    <span class="vh"> page for {book.title} (opens in a new tab)</span>
+                  </a>
+                </p>
+              </div>
+            </article>
+          );
+        })
+      }
+    </div>
+  </div>
+</Base>

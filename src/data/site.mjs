@@ -1,0 +1,631 @@
+import { BASE_PATH, SITE_ORIGIN } from "../../site.config.mjs";
+import registry from "./registry.json" with { type: "json" };
+
+export { registry };
+
+/**
+ * Facts for the official site of Æon Timæus Crux.
+ * Do not add credentials, quotations, reviews, or biographical claims
+ * that are not in this file. Longer biography and a direct contact
+ * address are intentionally left as TODO placeholders.
+ */
+
+export { BASE_PATH, SITE_ORIGIN };
+
+export const SITE_NAME = "The Open-Ground Society";
+export const PERSON_NAME = "Æon Timæus Crux";
+export const ALTERNATE_NAMES = ["Aeon Timaeus Crux", "Richard Roberson"];
+export const JOB_TITLE = "Philosopher";
+export const ONE_LINER = "Independent philosopher and author.";
+export const PUBLISHER = SITE_NAME;
+
+export function sitePath(path = "/") {
+  const prefix = BASE_PATH === "/" ? "" : BASE_PATH.replace(/\/$/, "");
+  const hashAt = String(path).indexOf("#");
+  const hash = hashAt === -1 ? "" : String(path).slice(hashAt);
+  let pathname = hashAt === -1 ? String(path) : String(path).slice(0, hashAt);
+  if (pathname === "" || pathname === "/") return `${prefix || "/"}${hash}`;
+  if (!pathname.startsWith("/")) pathname = `/${pathname}`;
+  const isFile = /\/[^/]+\.[a-z0-9]+$/i.test(pathname);
+  if (!isFile && !pathname.endsWith("/")) pathname = `${pathname}/`;
+  return `${prefix}${pathname}${hash}`;
+}
+
+export function absoluteUrl(path = "/") {
+  const hashAt = String(path).indexOf("#");
+  const hash = hashAt === -1 ? "" : String(path).slice(hashAt);
+  const pathname = hashAt === -1 ? String(path) : String(path).slice(0, hashAt);
+  const prefixed = sitePath(pathname === "" ? "/" : pathname);
+  if (pathname === "" || pathname === "/") {
+    const root = prefixed === "/" ? `${SITE_ORIGIN}/` : `${SITE_ORIGIN}${prefixed}/`;
+    return `${root}${hash}`;
+  }
+  return `${SITE_ORIGIN}${prefixed}${hash}`;
+}
+
+const ROOT_URL = absoluteUrl("/");
+export const AUTHOR_PATH = "/about/aeon-timaeus-crux/";
+export const PHAINESIS_PATH = "/philosophy/phainesis/";
+
+export function bookPath(book) {
+  return `/books/${book.id}/`;
+}
+
+export const IDS = {
+  person: `${ROOT_URL}#person`,
+  organization: `${ROOT_URL}#organization`,
+  website: `${ROOT_URL}#website`,
+  lexicon: `${ROOT_URL}#perpetualism-lexicon`,
+  bibliography: `${absoluteUrl("/books")}#bibliography`,
+};
+
+export function bookId(book) {
+  return `${absoluteUrl(bookPath(book))}#book`;
+}
+
+export function conceptId(concept) {
+  return `${ROOT_URL}#${concept.id}`;
+}
+export const ESSAY_TITLE = "Open Ontology | Phainesis and the Architecture of Zero Ground";
+export const ESSAY_YEAR = "2026";
+export const PEN_NAME_NOTE = "Æon Timæus Crux is the pen name of Richard Roberson.";
+
+export const BIO_LEAD =
+  "Æon Timæus Crux is an independent philosopher and author, founder of The Open-Ground Society, creator of Perpetualism and Phainology, and author of the Open Ontology essays.";
+
+export const BIO_TEXT = `${BIO_LEAD} The canonical statement is ${ESSAY_TITLE} (${ESSAY_YEAR}).`;
+
+export const PERSON_DESCRIPTION =
+  "Independent philosopher and author. Creator of Perpetualism and Phainology. Author of the Open Ontology essays. Founder of The Open-Ground Society.";
+
+export const HOME_SENTENCE =
+  "Æon Timæus Crux is an independent philosopher and author, founder of The Open-Ground Society, originator of Perpetualism and the philosophical articulation of Phainesis, developer of Open Ontology, and founder of the Phainological Research Program.";
+
+export const nav = [
+  { href: sitePath("/"), label: "Home" },
+  { href: sitePath("/books"), label: "Books" },
+  { href: sitePath("/writing"), label: "Writing & Media" },
+  { href: sitePath(AUTHOR_PATH), label: "Æon Timæus Crux" },
+  { href: sitePath("/contact"), label: "Contact" },
+];
+
+function titled(page) {
+  return `${page} — ${SITE_NAME}`;
+}
+
+export const pages = {
+  home: {
+    path: "/",
+    title: SITE_NAME,
+    description: HOME_SENTENCE,
+    kind: "home",
+  },
+  books: {
+    path: "/books",
+    title: titled("Books"),
+    description: "Books by Æon Timæus Crux, published by The Open-Ground Society.",
+    kind: "books",
+  },
+  writing: {
+    path: "/writing",
+    title: titled("Writing & Media"),
+    description:
+      "Writing and media by Æon Timæus Crux: the Open Ontology essays, PhilPeople, Substack, ORCID, and the YouTube channel Phainology | The Black Aperture.",
+    kind: "writing",
+  },
+  author: {
+    path: AUTHOR_PATH,
+    title: `${PERSON_NAME} — ${SITE_NAME}`,
+    description: PERSON_DESCRIPTION,
+    kind: "profile",
+  },
+  phainesis: {
+    path: PHAINESIS_PATH,
+    title: titled("Phainesis"),
+    description:
+      "Phainesis is appearing. Philosophical articulation originated by Æon Timæus Crux within Perpetualism.",
+    kind: "phainesis",
+  },
+  contact: {
+    path: "/contact",
+    title: titled("Contact"),
+    description: "Public channels for Æon Timæus Crux: ORCID, PhilPeople, YouTube, Substack, and Amazon.",
+    kind: "contact",
+  },
+};
+
+/**
+ * Visible channels. sameAs is only the three identity profiles.
+ * YouTube and Substack stay on the page, and are separate WebSite nodes where those links are explained.
+ */
+export const profiles = [
+  {
+    id: "orcid",
+    kicker: "ORCID",
+    label: "ORCID record (0009-0003-1738-0265)",
+    href: "https://orcid.org/0009-0003-1738-0265",
+    tone: "teal",
+    sameAs: true,
+  },
+  {
+    id: "philpeople",
+    kicker: "PhilPeople",
+    label: "Æon Timæus Crux",
+    href: "https://philpeople.org/profiles/aeon-timaeus-crux",
+    tone: "gold",
+    sameAs: true,
+  },
+  {
+    id: "youtube",
+    kicker: "YouTube",
+    label: "Phainology | The Black Aperture",
+    href: "https://www.youtube.com/@Phainology",
+    tone: "rose",
+    sameAs: false,
+  },
+  {
+    id: "substack",
+    kicker: "Substack",
+    label: "Aeon Timaeus Crux | Phainology | Substack",
+    href: "https://aeonthinks.substack.com",
+    tone: "lavender",
+    sameAs: false,
+  },
+  {
+    id: "amazon",
+    kicker: "Amazon",
+    label: "Amazon author page",
+    href: "https://www.amazon.com/stores/author/B0DJ3P61FS",
+    tone: "olive",
+    sameAs: true,
+  },
+];
+
+export const sameAsLinks = profiles.filter((profile) => profile.sameAs).map((profile) => profile.href);
+
+/**
+ * Roles are the approved captions. Creator-of is stated for Perpetualism and Phainology alone.
+ * Tones are the same wherever a concept or book is drawn.
+ */
+/** Five principal articulations. Attributions are the approved captions, shown in full under the orbs. */
+export const concepts = [
+  {
+    id: "perpetualism",
+    name: "Perpetualism",
+    role: "Originated by Æon Timæus Crux",
+    tone: "rose",
+    href: `${AUTHOR_PATH}#perpetualism`,
+    size: 11,
+    mobileSize: 84,
+    x: 12,
+    y: 62,
+    mx: 30,
+    my: 12,
+    delay: "0s",
+    dur: "12s",
+  },
+  {
+    id: "phainesis",
+    name: "Phainesis",
+    role: "Philosophically introduced and developed by Æon Timæus Crux within Perpetualism",
+    tone: "mauve",
+    href: PHAINESIS_PATH,
+    size: 12.2,
+    mobileSize: 90,
+    x: 31,
+    y: 38,
+    mx: 72,
+    my: 30,
+    delay: "-3s",
+    dur: "13s",
+  },
+  {
+    id: "open-ontology",
+    name: "Open Ontology",
+    role: "Developed by Æon Timæus Crux",
+    tone: "gold",
+    href: `${AUTHOR_PATH}#open-ontology`,
+    size: 12.6,
+    mobileSize: 96,
+    x: 50,
+    y: 22,
+    mx: 28,
+    my: 50,
+    delay: "-5s",
+    dur: "11s",
+  },
+  {
+    id: "phainology",
+    name: "Phainology",
+    role: "Research program established by Æon Timæus Crux",
+    tone: "lavender",
+    href: "/writing/#phainology",
+    size: 12.2,
+    mobileSize: 90,
+    x: 69,
+    y: 38,
+    mx: 72,
+    my: 70,
+    delay: "-1.5s",
+    dur: "12.5s",
+  },
+  {
+    id: "externalization-analysis",
+    name: "Externalization Analysis",
+    role: "Methodology developed by Æon Timæus Crux",
+    tone: "teal",
+    href: "/writing/#externalization-analysis",
+    size: 11,
+    mobileSize: 84,
+    x: 88,
+    y: 62,
+    mx: 36,
+    my: 88,
+    delay: "-7s",
+    dur: "10.5s",
+  },
+];
+
+export const conceptEdges = [
+  ["perpetualism", "phainesis", false],
+  ["phainesis", "open-ontology", false],
+  ["open-ontology", "phainology", false],
+  ["phainology", "externalization-analysis", false],
+  ["perpetualism", "open-ontology", true],
+  ["phainesis", "phainology", true],
+  ["open-ontology", "externalization-analysis", true],
+];
+
+/** Listed in the supplied order, not resorted. */
+export const books = [
+  {
+    id: "the-gestalt-shift",
+    title: "The Gestalt Shift: From Externalization to Relation",
+    isbn: "9798276864570",
+    datePublished: "2025-12-01",
+    amazon: "https://www.amazon.com/dp/B0G4M46M38",
+    tone: "rose",
+    size: 11,
+    mobileSize: 78,
+    x: 14,
+    y: 66,
+    mx: 30,
+    my: 12,
+    delay: "0s",
+    dur: "12s",
+  },
+  {
+    id: "the-relational-constant",
+    title: "The Relational Constant: Redefining Universality",
+    isbn: "9798278470496",
+    datePublished: "2025-12-12",
+    amazon: "https://www.amazon.com/dp/B0G6RW5999",
+    tone: "lavender",
+    size: 12.2,
+    mobileSize: 84,
+    x: 32,
+    y: 40,
+    mx: 72,
+    my: 30,
+    delay: "-3s",
+    dur: "13s",
+  },
+  {
+    id: "the-triune-recursion",
+    title: "The Triune Recursion: The Irreducible Continuity",
+    isbn: "9798241328939",
+    datePublished: "2025-12-26",
+    amazon: "https://www.amazon.com/dp/B0GCNQYM8N",
+    tone: "gold",
+    size: 13.6,
+    mobileSize: 92,
+    x: 50,
+    y: 24,
+    mx: 28,
+    my: 50,
+    delay: "-5s",
+    dur: "11s",
+  },
+  {
+    id: "of-isness-and-suchness",
+    title: "Of Isness & Suchness: A Performed Aporia",
+    isbn: "9798242215559",
+    datePublished: "2026-01-02",
+    amazon: "https://www.amazon.com/dp/B0GDQ81QSP",
+    tone: "peach",
+    size: 12.2,
+    mobileSize: 84,
+    x: 68,
+    y: 40,
+    mx: 70,
+    my: 70,
+    delay: "-1.5s",
+    dur: "12.5s",
+  },
+  {
+    id: "the-aristotelian-periphery",
+    title: "The Aristotelian Periphery",
+    isbn: "9798340198396",
+    datePublished: "2024-10-01",
+    amazon: "https://www.amazon.com/dp/B0DHXBPKDX",
+    tone: "olive",
+    size: 11,
+    mobileSize: 78,
+    x: 86,
+    y: 66,
+    mx: 34,
+    my: 88,
+    delay: "-7s",
+    dur: "10.5s",
+  },
+];
+
+export const bookEdges = [
+  ["the-gestalt-shift", "the-relational-constant", false],
+  ["the-relational-constant", "the-triune-recursion", false],
+  ["the-triune-recursion", "of-isness-and-suchness", false],
+  ["of-isness-and-suchness", "the-aristotelian-periphery", false],
+  ["the-gestalt-shift", "the-triune-recursion", true],
+  ["the-relational-constant", "of-isness-and-suchness", true],
+  ["the-triune-recursion", "the-aristotelian-periphery", true],
+];
+
+const MONTHS = [
+  "January",
+  "February",
+  "March",
+  "April",
+  "May",
+  "June",
+  "July",
+  "August",
+  "September",
+  "October",
+  "November",
+  "December",
+];
+
+export function formatPublished(iso) {
+  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso);
+  if (!match) throw new Error(`Bad publication date: ${iso}`);
+  const [, year, month, day] = match;
+  return `${Number(day)} ${MONTHS[Number(month) - 1]} ${year}`;
+}
+
+export function splitTitle(title) {
+  const index = title.indexOf(": ");
+  if (index === -1) return { heading: title, subtitle: null };
+  return { heading: title.slice(0, index), subtitle: title.slice(index + 2) };
+}
+
+export function bookOrbs() {
+  return books.map((book) => {
+    const { heading } = splitTitle(book.title);
+    return {
+      id: book.id,
+      href: sitePath(bookPath(book)),
+      label: heading,
+      ariaLabel: book.title,
+      tone: book.tone,
+      size: book.size,
+      mobileSize: book.mobileSize,
+      x: book.x,
+      y: book.y,
+      mx: book.mx,
+      my: book.my,
+      delay: book.delay,
+      dur: book.dur,
+    };
+  });
+}
+
+export function conceptOrbs() {
+  return concepts.map((concept) => ({
+    id: concept.id,
+    href: sitePath(concept.href),
+    label: concept.name,
+    caption: concept.role,
+    ariaLabel: `${concept.name}. ${concept.role}`,
+    tone: concept.tone,
+    size: concept.size,
+    mobileSize: concept.mobileSize,
+    x: concept.x,
+    y: concept.y,
+    mx: concept.mx,
+    my: concept.my,
+    delay: concept.delay,
+    dur: concept.dur,
+  }));
+}
+
+function bookNode(book) {
+  return {
+    "@type": "Book",
+    "@id": bookId(book),
+    name: book.title,
+    isbn: book.isbn,
+    datePublished: book.datePublished,
+    url: absoluteUrl(bookPath(book)),
+    author: { "@id": IDS.person },
+    publisher: { "@id": IDS.organization },
+    sameAs: book.amazon,
+  };
+}
+
+export const PHAINESIS_DESCRIPTION =
+  "Phainesis is appearing. Introduced within Perpetualism, Phainesis articulates appearing without presupposing an already constituted subject, object, consciousness, or external ontological ground. Its development draws upon the Greek linguistic family surrounding phainein and phainesthai, while establishing a distinct philosophical usage. Phainesis is neither a substance nor a generative cause, and its derivational priority does not establish temporal or metaphysical precedence. Phainesis is integral to the development of Open Ontology and the subsequent establishment of Phainology as a philosophical research program.";
+
+function conceptNode(concept) {
+  const node = {
+    "@type": "DefinedTerm",
+    "@id": conceptId(concept),
+    name: concept.name,
+    inDefinedTermSet: { "@id": IDS.lexicon },
+    url: absoluteUrl(concept.href),
+  };
+  if (concept.id === "phainesis") node.description = PHAINESIS_DESCRIPTION;
+  return node;
+}
+
+function lexiconNode() {
+  return {
+    "@type": "DefinedTermSet",
+    "@id": IDS.lexicon,
+    name: "Perpetualism lexicon",
+    creator: { "@id": IDS.person },
+    hasDefinedTerm: concepts.map((concept) => ({ "@id": conceptId(concept) })),
+  };
+}
+
+function mediaNodes() {
+  return profiles
+    .filter((profile) => !profile.sameAs)
+    .map((profile) => ({
+      "@type": "WebSite",
+      "@id": profile.href,
+      name: profile.label,
+      url: profile.href,
+    }));
+}
+
+export function buildGraph({ path, title, description, kind = "page", book = null }) {
+  const pageUrl = absoluteUrl(path);
+  const graph = [
+    {
+      "@type": "WebSite",
+      "@id": IDS.website,
+      name: SITE_NAME,
+      url: ROOT_URL,
+      inLanguage: "en",
+      publisher: { "@id": IDS.organization },
+    },
+    {
+      "@type": "Organization",
+      "@id": IDS.organization,
+      name: SITE_NAME,
+      url: ROOT_URL,
+      founder: { "@id": IDS.person },
+    },
+    {
+      "@type": "Person",
+      "@id": IDS.person,
+      name: PERSON_NAME,
+      alternateName: ALTERNATE_NAMES,
+      jobTitle: JOB_TITLE,
+      description: BIO_TEXT,
+      url: absoluteUrl(AUTHOR_PATH),
+      sameAs: sameAsLinks,
+    },
+  ];
+
+  const includeConcepts = kind === "home" || kind === "profile";
+  const includeAllBooks = kind === "home" || kind === "books" || kind === "profile";
+  const includeMedia = kind === "writing" || kind === "contact" || kind === "profile";
+
+  if (includeConcepts || kind === "phainesis") {
+    graph.push(lexiconNode());
+    graph.push(...concepts.map(conceptNode));
+  }
+  if (includeAllBooks) graph.push(...books.map(bookNode));
+  if (kind === "book" && book) graph.push(bookNode(book));
+  if (includeMedia) graph.push(...mediaNodes());
+
+  if (kind === "profile") {
+    graph.push({
+      "@type": "ProfilePage",
+      "@id": `${pageUrl}#page`,
+      url: pageUrl,
+      name: title,
+      description,
+      inLanguage: "en",
+      isPartOf: { "@id": IDS.website },
+      mainEntity: { "@id": IDS.person },
+    });
+  } else if (kind === "book" && book) {
+    graph.push({
+      "@type": "WebPage",
+      "@id": `${pageUrl}#webpage`,
+      url: pageUrl,
+      name: title,
+      description,
+      inLanguage: "en",
+      isPartOf: { "@id": IDS.website },
+      mainEntity: { "@id": bookId(book) },
+    });
+  } else if (kind === "books" || kind === "home") {
+    graph.push({
+      "@type": "ItemList",
+      "@id": IDS.bibliography,
+      name: "Books by Æon Timæus Crux",
+      numberOfItems: books.length,
+      itemListElement: books.map((item, index) => ({
+        "@type": "ListItem",
+        position: index + 1,
+        name: item.title,
+        item: { "@id": bookId(item) },
+      })),
+    });
+    graph.push({
+      "@type": "WebPage",
+      "@id": `${pageUrl}#webpage`,
+      url: pageUrl,
+      name: title,
+      description,
+      inLanguage: "en",
+      isPartOf: { "@id": IDS.website },
+      mainEntity: kind === "home" ? { "@id": IDS.organization } : { "@id": IDS.bibliography },
+    });
+  } else if (kind === "phainesis") {
+    const term = concepts.find((concept) => concept.id === "phainesis");
+    const termNode = graph.find((node) => node["@id"] === conceptId(term));
+    const sources = registry.articulations.find((item) => item.id === "phainesis")?.sourceLinks ?? [];
+    if (termNode) termNode.subjectOf = sources.map((source) => ({ "@id": source.url }));
+    for (const source of sources) {
+      const article = {
+        "@type": "Article",
+        "@id": source.url,
+        headline: source.title,
+        name: source.title,
+        url: source.url,
+        author: { "@id": IDS.person },
+      };
+      if (source.date) article.datePublished = source.date;
+      graph.push(article);
+    }
+    graph.push({
+      "@type": "WebPage",
+      "@id": `${pageUrl}#webpage`,
+      url: pageUrl,
+      name: title,
+      description,
+      inLanguage: "en",
+      isPartOf: { "@id": IDS.website },
+      mainEntity: { "@id": conceptId(term) },
+      about: { "@id": IDS.person },
+    });
+  } else {
+    graph.push({
+      "@type": "WebPage",
+      "@id": `${pageUrl}#webpage`,
+      url: pageUrl,
+      name: title,
+      description,
+      inLanguage: "en",
+      isPartOf: { "@id": IDS.website },
+      about: { "@id": IDS.person },
+    });
+  }
+
+  return {
+    "@context": "https://schema.org",
+    "@graph": graph,
+  };
+}
+
+export function indexablePaths() {
+  return [...Object.values(pages).map((page) => page.path), ...books.map((book) => bookPath(book))];
+}
+
+export function jsonLd(graph) {
+  return JSON.stringify(graph).replace(/</g, "\\u003c");
+}

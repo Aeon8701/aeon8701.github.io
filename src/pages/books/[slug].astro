@@ -1,0 +1,50 @@
+---
+import Base from "../../layouts/Base.astro";
+import { books, bookPath, formatPublished, sitePath, splitTitle, SITE_NAME } from "../../data/site.mjs";
+
+export function getStaticPaths() {
+  return books.map((book) => ({
+    params: { slug: book.id },
+    props: { book },
+  }));
+}
+
+const { book } = Astro.props;
+const parts = splitTitle(book.title);
+const path = bookPath(book);
+---
+
+<Base
+  title={`${book.title} — ${SITE_NAME}`}
+  description={`${book.title}. Published by ${SITE_NAME}.`}
+  path={path}
+  kind="book"
+  book={book}
+>
+  <div class="wrap">
+    <header class="page-intro">
+      <p class="eyebrow"><a href={sitePath("/books")}>Books</a></p>
+      <h1 translate="no">
+        {parts.heading}{parts.subtitle ? ":" : ""}
+        {parts.subtitle && <span class="sub">{parts.subtitle}</span>}
+      </h1>
+    </header>
+    <article class="book">
+      <span class={`sphere mark tone-${book.tone}`} aria-hidden="true"></span>
+      <div>
+        <p class="book-meta">
+          <time datetime={book.datePublished}>{formatPublished(book.datePublished)}</time>
+          <span aria-hidden="true">·</span>
+          <span>ISBN <span translate="no">{book.isbn}</span></span>
+        </p>
+        <p class="book-pub">{SITE_NAME}</p>
+        <p>
+          <a class="amazon" href={book.amazon} rel="noopener noreferrer" target="_blank">
+            Amazon
+            <span class="vh"> page for {book.title} (opens in a new tab)</span>
+          </a>
+        </p>
+      </div>
+    </article>
+  </div>
+</Base>

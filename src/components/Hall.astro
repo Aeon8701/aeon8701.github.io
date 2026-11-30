@@ -1,0 +1,63 @@
+---
+/**
+ * Original architectural elevation: a temple front in hairline strokes.
+ * Not derived from any existing illustration.
+ */
+const columns = [450, 680, 920, 1150];
+const dentils = Array.from({ length: 46 }, (_, index) => 308 + index * 22);
+const floorRays = [140, 320, 500, 680, 800, 920, 1100, 1280, 1460];
+---
+
+<svg class="hall" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+  <g class="ink ink-wall">
+    <path d="M280 310 L70 990" />
+    <path d="M1320 310 L1530 990" />
+    <path d="M360 470 H1240" />
+    <path d="M340 560 H1260" />
+    <path d="M320 650 H1280" />
+  </g>
+
+  <g class="ink ink-major">
+    <path d="M280 310 L800 150 L1320 310" />
+    <path d="M360 310 L800 198 L1240 310" />
+    <path d="M250 310 H1350" />
+    <path d="M270 332 H1330" />
+    <path d="M290 358 H1310" />
+  </g>
+
+  <g class="ink ink-fine">
+    <circle cx="800" cy="248" r="26" />
+    <path d="M800 214 V282 M774 248 H826" />
+    {dentils.map((x) => <path d={`M${x} 332 V358`} />)}
+  </g>
+
+  <g class="ink ink-column">
+    {
+      columns.map((x) => (
+        <g>
+          <path d={`M${x - 34} 358 H${x + 34} M${x - 28} 376 H${x + 28} M${x - 22} 400 H${x + 22}`} />
+          <path d={`M${x - 16} 400 V748 M${x - 5} 400 V748 M${x + 5} 400 V748 M${x + 16} 400 V748`} />
+          <path d={`M${x - 24} 748 H${x + 24} M${x - 32} 770 H${x + 32} M${x - 26} 792 H${x + 26}`} />
+        </g>
+      ))
+    }
+  </g>
+
+  <g class="ink ink-major">
+    <path d="M708 748 V520 A92 92 0 0 1 892 520 V748" />
+    <path d="M722 748 V520 A78 78 0 0 1 878 520 V748" />
+    <path d="M792 424 V446 M808 424 V446 M792 424 H808 M792 446 H808" />
+    <path d="M492 470 H638 V730 H492 Z" />
+    <path d="M962 470 H1108 V730 H962 Z" />
+  </g>
+
+  <g class="ink ink-floor">
+    <path d="M360 816 H1240" />
+    <path d="M320 844 H1280" />
+    <path d="M280 872 H1320" />
+    <ellipse cx="800" cy="940" rx="640" ry="36" />
+    {floorRays.map((x) => <path d={`M800 872 L${x} 1000`} />)}
+  </g>
+</svg>
+<div class="veil" aria-hidden="true"></div>
+<div class="frame" aria-hidden="true"></div>

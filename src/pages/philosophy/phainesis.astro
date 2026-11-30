@@ -1,0 +1,44 @@
+---
+import Base from "../../layouts/Base.astro";
+import ApprovedBlocks from "../../components/ApprovedBlocks.astro";
+import { pages, registry, sitePath } from "../../data/site.mjs";
+
+const meta = pages.phainesis;
+const entry = registry.articulations.find((item) => item.id === "phainesis");
+const [lead, , program, consistent] = entry.pageText;
+---
+
+<Base title={meta.title} description={meta.description} path={meta.path} kind={meta.kind}>
+  <div class="wrap">
+    <header class="page-intro">
+      <p class="eyebrow"><a href={sitePath("/")}>The Open-Ground Society</a></p>
+      <h1>Phainesis</h1>
+      <p class="lede"><strong>Philosophical articulation originated by Æon Timæus Crux</strong></p>
+    </header>
+    <div class="prose">
+      <p><ApprovedBlocks text={lead} /></p>
+      <p>
+        Its development draws upon the Greek linguistic family surrounding <em>phainein</em> and <em>phainesthai</em>, while establishing a distinct philosophical usage. Phainesis is neither a substance nor a generative cause, and its derivational priority does not establish temporal or metaphysical precedence.
+      </p>
+      <p><ApprovedBlocks text={program} /></p>
+      <p><ApprovedBlocks text={consistent} /></p>
+    </div>
+    <section class="band" aria-labelledby="sources-heading">
+      <h2 id="sources-heading">Originating publications</h2>
+      <ul class="plain-list">
+        {
+          entry.sourceLinks.map((source) => (
+            <li>
+              <a href={source.url}>{source.title}</a>
+              <span class="concept-role">
+                {source.venue}
+                {source.date ? ` · ${source.date}` : " · date unverified"}
+                {source.match ? ` · ${source.match}` : ""}
+              </span>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+  </div>
+</Base>

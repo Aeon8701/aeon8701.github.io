@@ -1,0 +1,20 @@
+---
+import Base from "../layouts/Base.astro";
+import { SITE_NAME, sitePath } from "../data/site.mjs";
+---
+
+<Base
+  title={`Page not found — ${SITE_NAME}`}
+  description={`This address is not on the site of ${SITE_NAME}.`}
+  path="/404"
+  indexed={false}
+>
+  <div class="wrap">
+    <header class="page-intro">
+      <p class="eyebrow">404</p>
+      <h1>Page not found</h1>
+      <p class="lede">This address is not on the site.</p>
+      <p><a class="text-link" href={sitePath("/")}>Return home</a></p>
+    </header>
+  </div>
+</Base>

@@ -1,0 +1,26 @@
+---
+import { nav, sitePath, SITE_NAME } from "../data/site.mjs";
+
+function bare(path) {
+  const value = String(path).split("#")[0];
+  if (value === "/") return "/";
+  return value.replace(/\/+$/, "") || "/";
+}
+
+const current = bare(Astro.url.pathname);
+---
+
+<header class="site-header">
+  <div class="wrap header-bar">
+    <a class="wordmark" href={sitePath("/")} translate="no">{SITE_NAME}</a>
+    <nav class="nav" aria-label="Primary">
+      {
+        nav.map((item) => (
+          <a href={item.href} aria-current={bare(item.href) === current ? "page" : undefined}>
+            {item.label}
+          </a>
+        ))
+      }
+    </nav>
+  </div>
+</header>

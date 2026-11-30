@@ -1,0 +1,98 @@
+---
+import Base from "../../layouts/Base.astro";
+import {
+  pages,
+  BIO_TEXT,
+  ESSAY_TITLE,
+  ESSAY_YEAR,
+  PERSON_NAME,
+  ALTERNATE_NAMES,
+  ONE_LINER,
+  PEN_NAME_NOTE,
+  PUBLISHER,
+  concepts,
+  books,
+  sitePath,
+  bookPath,
+} from "../../data/site.mjs";
+
+const meta = pages.author;
+const [asciiName] = ALTERNATE_NAMES;
+const [beforeEssay, afterEssay] = BIO_TEXT.split(ESSAY_TITLE);
+---
+
+<Base title={meta.title} description={meta.description} path={meta.path} kind={meta.kind}>
+  <div class="wrap">
+    <header class="page-intro">
+      <p class="eyebrow">{PUBLISHER}</p>
+      <h1 translate="no">{PERSON_NAME}</h1>
+      <p class="lede">{ONE_LINER}</p>
+    </header>
+
+    <figure class="portrait">
+      <div class="portrait-slot">
+        <span class="vh">Portrait placeholder. No portrait is published here.</span>
+      </div>
+      <figcaption>An approved portrait will be placed here.</figcaption>
+    </figure>
+
+    <div class="prose">
+      <p>
+        {beforeEssay}<cite translate="no">{ESSAY_TITLE}</cite>{afterEssay}
+      </p>
+    </div>
+
+    <dl class="facts">
+      <dt>Name</dt>
+      <dd translate="no">{PERSON_NAME}</dd>
+      <dt>Also known as</dt>
+      <dd translate="no">{asciiName}</dd>
+      <dt>Description</dt>
+      <dd>{ONE_LINER}</dd>
+      <dt>Founder of</dt>
+      <dd>{PUBLISHER}</dd>
+      <dt>Creator of</dt>
+      <dd>Perpetualism and Phainology</dd>
+      <dt>Essays</dt>
+      <dd>The Open Ontology essays</dd>
+      <dt>Canonical statement</dt>
+      <dd><cite translate="no">{ESSAY_TITLE}</cite> ({ESSAY_YEAR})</dd>
+    </dl>
+
+    <section class="band" aria-labelledby="about-concepts">
+      <h2 id="about-concepts">Principal articulations</h2>
+      <ul class="plain-list">
+        {
+          concepts.map((concept) => (
+            <li id={concept.id}>
+              <a href={sitePath(concept.href)}>{concept.name}</a>
+              <span class="concept-role">{concept.role}</span>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+
+    <section class="band" aria-labelledby="about-books">
+      <h2 id="about-books">Books</h2>
+      <p class="band-note">Published by {PUBLISHER}.</p>
+      <ul class="plain-list">
+        {
+          books.map((book) => (
+            <li>
+              <a href={sitePath(bookPath(book))} translate="no">{book.title}</a>
+              {" "}
+              <time datetime={book.datePublished}>({book.datePublished.slice(0, 4)})</time>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+
+    <aside class="todo">
+      <strong class="todo-label">TODO</strong>
+      <p>Extended biography. Replace this note with a longer biographical text supplied by the author.</p>
+    </aside>
+    <p class="pen-name" translate="no">{PEN_NAME_NOTE}</p>
+  </div>
+</Base>

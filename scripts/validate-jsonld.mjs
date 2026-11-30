@@ -1,0 +1,278 @@
+import { readFile, readdir } from "node:fs/promises";
+import { join } from "node:path";
+import {
+  ALTERNATE_NAMES,
+  BIO_TEXT,
+  ESSAY_TITLE,
+  HOME_SENTENCE,
+  IDS,
+  JOB_TITLE,
+  PEN_NAME_NOTE,
+  PERSON_NAME,
+  SITE_NAME,
+  SITE_ORIGIN,
+  absoluteUrl,
+  sameAsLinks,
+  books,
+  pages,
+  profiles,
+} from "../src/data/site.mjs";
+
+const root = join(import.meta.dirname, "..");
+const dist = join(root, "dist");
+const errors = [];
+
+function fail(message) {
+  errors.push(message);
+}
+
+async function walk(dir) {
+  const entries = await readdir(dir, { withFileTypes: true });
+  const files = [];
+  for (const entry of entries) {
+    const path = join(dir, entry.name);
+    if (entry.isDirectory()) files.push(...(await walk(path)));
+    else files.push(path);
+  }
+  return files;
+}
+
+function isbnCheckDigitOk(isbn) {
+  if (!/^\d{13}$/.test(isbn)) return false;
+  const sum = [...isbn].reduce((total, digit, index) => total + Number(digit) * (index % 2 === 0 ? 1 : 3), 0);
+  return sum % 10 === 0;
+}
+
+function visibleText(html) {
+  return html.replace(/<script\b[^>]*type="application\/ld\+json"[\s\S]*?<\/script>/gi, "");
+}
+
+function extractJsonLd(html) {
+  const blocks = [];
+  const pattern = /<script[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/gi;
+  for (const match of html.matchAll(pattern)) blocks.push(match[1]);
+  return blocks;
+}
+
+function findAll(node, predicate, found = []) {
+  if (node && typeof node === "object") {
+    if (predicate(node)) found.push(node);
+    for (const value of Object.values(node)) {
+      if (Array.isArray(value)) {
+        for (const item of value) findAll(item, predicate, found);
+      } else if (value && typeof value === "object") {
+        findAll(value, predicate, found);
+      }
+    }
+  }
+  return found;
+}
+
+function typesOf(node) {
+  const value = node?.["@type"];
+  return Array.isArray(value) ? value : [value];
+}
+
+const files = await walk(dist);
+const htmlFiles = files.filter((file) => file.endsWith(".html"));
+if (htmlFiles.length < 5) fail(`Expected at least 5 HTML files, found ${htmlFiles.length}`);
+
+const indexed = htmlFiles.filter((file) => !file.endsWith(`${join("404.html")}`) && !file.includes(`${join("404", "index.html")}`));
+
+for (const book of books) {
+  if (!isbnCheckDigitOk(book.isbn)) fail(`ISBN check digit failed for ${book.title}: ${book.isbn}`);
+}
+
+for (const file of htmlFiles) {
+  const html = await readFile(file, "utf8");
+  const rel = file.slice(dist.length);
+  const is404 = rel.includes("404");
+  const visible = visibleText(html);
+  if (/Beaverton|Oregon/i.test(visible) || /Beaverton|Oregon/i.test(html)) {
+    fail(`${rel} still mentions a location`);
+  }
+  if (/<form[\s>]/i.test(html)) fail(`${rel} contains a form`);
+  if (/goodreads/i.test(html)) fail(`${rel} mentions Goodreads`);
+  if (/mailto:/i.test(html)) fail(`${rel} contains a mailto link`);
+
+  if (html.includes('content="noindex')) {
+    if (!is404 && !html.includes('rel="canonical"')) fail(`${rel} noindex page is missing a canonical`);
+    continue;
+  }
+
+  const blocks = extractJsonLd(html);
+  if (is404) {
+    if (!html.includes('content="noindex, follow"')) fail(`${rel} should be noindex`);
+    if (blocks.length !== 0) fail(`${rel} should not include JSON-LD`);
+    continue;
+  }
+
+  if (!html.includes('content="index, follow"')) fail(`${rel} missing index, follow`);
+  if (!html.includes(`<link rel="canonical" href="${SITE_ORIGIN}`)) fail(`${rel} canonical does not use ${SITE_ORIGIN}`);
+  if (!html.includes(`property="og:site_name" content="${SITE_NAME}"`)) fail(`${rel} og:site_name is not ${SITE_NAME}`);
+  if (!html.includes('property="og:title"')) fail(`${rel} missing og:title`);
+  if (!html.includes('property="og:description"')) fail(`${rel} missing og:description`);
+  if (!html.includes('property="og:url"')) fail(`${rel} missing og:url`);
+  if (!html.includes('property="og:type"')) fail(`${rel} missing og:type`);
+  if (!html.includes("<title>")) fail(`${rel} missing title`);
+  if (!html.includes('name="description"')) fail(`${rel} missing description`);
+  if (blocks.length !== 1) fail(`${rel} should contain exactly one JSON-LD block, found ${blocks.length}`);
+  if (blocks.length === 0) continue;
+
+  let data;
+  try {
+    data = JSON.parse(blocks[0]);
+  } catch (error) {
+    fail(`${rel} JSON-LD did not parse: ${error.message}`);
+    continue;
+  }
+
+  if (data["@context"] !== "https://schema.org") fail(`${rel} @context is not https://schema.org`);
+  const people = findAll(data, (node) => typesOf(node).includes("Person") && node.name === PERSON_NAME);
+  if (people.length === 0) fail(`${rel} missing Person ${PERSON_NAME}`);
+  const person = people.find((node) => node["@id"] === IDS.person) ?? people[0];
+  if (person) {
+    const names = person.alternateName;
+    if (!Array.isArray(names) || ALTERNATE_NAMES.some((name) => !names.includes(name))) {
+      fail(`${rel} alternateName mismatch`);
+    }
+    if (person.jobTitle !== JOB_TITLE) fail(`${rel} jobTitle mismatch: ${person.jobTitle}`);
+    if ("address" in person) fail(`${rel} Person still has an address`);
+    if (person.description !== BIO_TEXT) fail(`${rel} person description does not match the visible biography`);
+    const sameAs = person.sameAs ?? [];
+    if (sameAs.length !== sameAsLinks.length || sameAsLinks.some((href) => !sameAs.includes(href))) {
+      fail(`${rel} sameAs must be only ORCID, PhilPeople, and the Amazon author page`);
+    }
+    if (sameAs.some((href) => /youtube|substack/i.test(href))) fail(`${rel} sameAs includes a channel that is not an identity profile`);
+    if ("worksFor" in person || "memberOf" in person) fail(`${rel} Person should not use worksFor or memberOf`);
+  }
+  const orgs = findAll(data, (node) => typesOf(node).includes("Organization") && node["@id"] === IDS.organization);
+  const org = orgs.find((node) => node.founder) ?? orgs[0];
+  if (!org) fail(`${rel} missing Organization ${SITE_NAME}`);
+  if (org && org.name !== SITE_NAME) fail(`${rel} organization name mismatch`);
+  if (org && org.url !== absoluteUrl("/")) fail(`${rel} organization url mismatch`);
+  if (org && org.founder?.["@id"] !== IDS.person) fail(`${rel} organization founder is not the person`);
+
+  const bookNodes = findAll(data, (node) => typesOf(node).includes("Book"));
+  const onBook = rel.includes(`${join("books", "")}`) && !rel.endsWith(`${join("books", "index.html")}`);
+  const expectsAll = rel.endsWith(`${join("index.html")}`) && !rel.includes(`${join("books", "")}`)
+    ? rel === `${join("", "index.html")}` || rel.endsWith(`${join("about", "aeon-timaeus-crux", "index.html")}`)
+    : rel.endsWith(`${join("books", "index.html")}`);
+  if (rel.endsWith(`${join("books", "index.html")}`) || rel === "/index.html" || rel.endsWith(`${join("about", "aeon-timaeus-crux", "index.html")}`)) {
+    if (bookNodes.length !== books.length) fail(`${rel} expected ${books.length} books, found ${bookNodes.length}`);
+  } else if (onBook) {
+    if (bookNodes.length !== 1) fail(`${rel} expected 1 book, found ${bookNodes.length}`);
+  }
+  for (const node of bookNodes) {
+    if (node.author?.["@id"] !== IDS.person) fail(`${rel} book author is not a reference to #person`);
+    if (node.publisher?.["@id"] !== IDS.organization) fail(`${rel} book publisher is not a reference to #organization`);
+    if (typeof node.isbn !== "string") fail(`${rel} isbn is not a string`);
+    if (node["@id"] && node.author?.name) fail(`${rel} book duplicates the author object`);
+  }
+  if (rel.endsWith(`${join("philosophy", "phainesis", "index.html")}`)) {
+    const terms = findAll(data, (node) => typesOf(node).includes("DefinedTerm") && node.name === "Phainesis");
+    const sets = findAll(data, (node) => typesOf(node).includes("DefinedTermSet"));
+    if (!terms.length) fail(`${rel} missing Phainesis DefinedTerm`);
+    if (!sets.some((node) => node.name === "Perpetualism lexicon" && node.creator?.["@id"] === IDS.person)) {
+      fail(`${rel} missing Perpetualism lexicon linked to #person`);
+    }
+  }
+  if (rel.endsWith(`${join("about", "aeon-timaeus-crux", "index.html")}`)) {
+    const profiles = findAll(data, (node) => typesOf(node).includes("ProfilePage"));
+    if (!profiles.some((node) => node.mainEntity?.["@id"] === IDS.person)) fail(`${rel} ProfilePage mainEntity is not #person`);
+  }
+}
+
+const home = await readFile(join(dist, "index.html"), "utf8");
+const homeVisible = visibleText(home);
+if (!home.includes(`<title>${SITE_NAME}</title>`)) fail("Home title is not the site name");
+if (!homeVisible.includes(SITE_NAME)) fail("Home page is missing the site wordmark");
+if (!home.includes(PERSON_NAME)) fail("Home page is missing the name");
+if (!homeVisible.includes(HOME_SENTENCE)) fail("Home page is missing the approved homepage sentence");
+if (homeVisible.includes("Richard Roberson") || homeVisible.includes(PEN_NAME_NOTE)) {
+  fail("Home page still shows the pen-name note");
+}
+for (const book of books) {
+  if (!home.includes(book.title)) fail(`Home page is missing visible title: ${book.title}`);
+}
+for (const profile of profiles) {
+  if (!home.includes(profile.href)) fail(`Home page is missing profile link ${profile.href}`);
+}
+
+const aboutPath = files.find((file) => file.endsWith(`${join("about", "aeon-timaeus-crux", "index.html")}`));
+const contactPath = files.find((file) => file.endsWith(`${join("contact", "index.html")}`) || file.endsWith(`${join("contact.html")}`));
+if (!aboutPath) fail("Missing about page");
+if (!contactPath) fail("Missing contact page");
+if (aboutPath) {
+  const aboutHtml = await readFile(aboutPath, "utf8");
+  if (!aboutHtml.includes("TODO")) fail("About page is missing the TODO biography placeholder");
+  const aboutVisible = visibleText(aboutHtml);
+  const notes = aboutVisible.split(PEN_NAME_NOTE).length - 1;
+  if (notes !== 1) fail(`About page should show the pen-name note once, found ${notes}`);
+}
+if (contactPath && !(await readFile(contactPath, "utf8")).includes("TODO")) fail("Contact page is missing the TODO contact placeholder");
+
+const robots = await readFile(join(dist, "robots.txt"), "utf8");
+if (!robots.includes(`Sitemap: ${absoluteUrl("/sitemap.xml")}`)) fail("robots.txt sitemap URL is wrong");
+if (!/Allow:\s*\//.test(robots)) fail("robots.txt does not allow crawling");
+
+const sitemap = await readFile(join(dist, "sitemap.xml"), "utf8");
+for (const page of Object.values(pages)) {
+  const loc = absoluteUrl(page.path);
+  if (!sitemap.includes(`<loc>${loc}</loc>`)) fail(`Sitemap missing ${loc}`);
+}
+
+function parseValidator(text) {
+  const start = text.indexOf("{");
+  if (start === -1) throw new Error(text.slice(0, 240));
+  return JSON.parse(text.slice(start));
+}
+
+async function validateWithSchemaOrg(file) {
+  const html = await readFile(file, "utf8");
+  const body = new URLSearchParams({ html });
+  let response;
+  for (let attempt = 0; attempt < 4; attempt += 1) {
+    response = await fetch("https://validator.schema.org/validate?output=json", {
+      method: "POST",
+      headers: { "Content-Type": "application/x-www-form-urlencoded" },
+      body,
+    });
+    if (response.status !== 429) break;
+    await new Promise((resolve) => setTimeout(resolve, 1500 * (attempt + 1)));
+  }
+  if (!response.ok) throw new Error(`${response.status} ${await response.text()}`);
+  return parseValidator(await response.text());
+}
+
+const schemaTargets = indexed.filter((file) => !file.endsWith("404.html"));
+const schemaReports = [];
+for (const file of schemaTargets) {
+  const rel = file.slice(dist.length);
+  try {
+    const report = await validateWithSchemaOrg(file);
+    schemaReports.push({ rel, report });
+    const count = report.totalNumErrors ?? 0;
+    if (count > 0) {
+      fail(`${rel} schema.org validator reported ${count} error(s): ${JSON.stringify(report.errors ?? report, null, 2).slice(0, 2000)}`);
+    }
+  } catch (error) {
+    fail(`${rel} schema.org validator request failed: ${error.message}`);
+  }
+}
+
+if (errors.length) {
+  console.error(`\n${errors.length} check(s) failed:\n`);
+  for (const error of errors) console.error(`- ${error}`);
+  process.exit(1);
+}
+
+console.log(`Local checks passed for ${htmlFiles.length} HTML files.`);
+for (const { rel, report } of schemaReports) {
+  console.log(
+    `${rel}: schema errors ${report.totalNumErrors ?? 0}, warnings ${report.totalNumWarnings ?? 0}, objects ${report.numObjects ?? "?"}`,
+  );
+  if ((report.totalNumWarnings ?? 0) > 0) {
+    console.log(JSON.stringify(report.warnings ?? report.errors ?? report, null, 2).slice(0, 2500));
+  }
+}

@@ -1,0 +1,38 @@
+---
+/**
+ * Renders approved prose and turns bare URLs into links.
+ * A period or comma after a URL stays outside the href.
+ */
+const { text = "" } = Astro.props;
+
+function linkify(value) {
+  const source = String(value);
+  const pattern = /https?:\/\/[^\s<>"']+/g;
+  const chunks = [];
+  let cursor = 0;
+  for (const match of source.matchAll(pattern)) {
+    const start = match.index ?? 0;
+    let href = match[0];
+    while (href.endsWith(".") || href.endsWith(",")) href = href.slice(0, -1);
+    if (!href) continue;
+    const end = start + href.length;
+    if (start > cursor) chunks.push({ kind: "text", value: source.slice(cursor, start) });
+    chunks.push({ kind: "link", href, value: href });
+    cursor = end;
+  }
+  if (cursor < source.length) chunks.push({ kind: "text", value: source.slice(cursor) });
+  return chunks;
+}
+
+const chunks = linkify(text);
+---
+
+{
+  chunks.map((chunk) =>
+    chunk.kind === "link" ? (
+      <a href={chunk.href}>{chunk.value}</a>
+    ) : (
+      chunk.value
+    )
+  )
+}

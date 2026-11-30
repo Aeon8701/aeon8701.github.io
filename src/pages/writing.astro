@@ -1,0 +1,80 @@
+---
+import Base from "../layouts/Base.astro";
+import ApprovedBlocks from "../components/ApprovedBlocks.astro";
+import Channels from "../components/Channels.astro";
+import { pages, registry, ESSAY_TITLE, ESSAY_YEAR } from "../data/site.mjs";
+
+const meta = pages.writing;
+const essays = registry.publications.filter((item) => item.venue === "Substack");
+---
+
+<Base title={meta.title} description={meta.description} path={meta.path} kind={meta.kind}>
+  <div class="wrap">
+    <header class="page-intro">
+      <p class="eyebrow">Writing</p>
+      <h1>Corpus</h1>
+      <p class="lede">
+        Essays recorded from the publication’s own archive. Titles, subtitles, and dates are copied from that record. A field left blank was not verified.
+      </p>
+    </header>
+
+    <section class="band" aria-labelledby="articulations-heading">
+      <h2 id="articulations-heading">Articulations</h2>
+      {
+        registry.articulations.map((item) => (
+          <article class="corpus-entry" id={item.id}>
+            <h3>{item.name}</h3>
+            <p>
+              <ApprovedBlocks text={item.attribution || "Attribution unverified."} />
+              {item.attributionStatus === "unverified" ? " (unverified)" : ""}
+            </p>
+            {
+              item.earliestPublication ? (
+                <p class="quiet">
+                  Earliest fetched appearance, {item.earliestPublication.date}, {item.earliestPublication.match} match:{" "}
+                  <a href={item.earliestPublication.url}>{item.earliestPublication.title}</a>
+                  {item.earliestPublication.subtitle ? ` — ${item.earliestPublication.subtitle}` : ""}
+                </p>
+              ) : (
+                <p class="quiet">Earliest publication unverified.</p>
+              )
+            }
+            <p class="quiet">
+              Current definition: <ApprovedBlocks text={item.currentDefinition || "TODO author approval."} />
+            </p>
+            <p class="quiet">
+              Original formulation: <ApprovedBlocks text={item.originalFormulation || "TODO author approval."} />
+            </p>
+          </article>
+        ))
+      }
+    </section>
+
+    <section class="band" aria-labelledby="essays-heading">
+      <h2 id="essays-heading">Essays</h2>
+      <p class="band-note">
+        Canonical statement named on this site: <cite>{ESSAY_TITLE}</cite> ({ESSAY_YEAR}). The archive record is listed with the other essays.
+      </p>
+      <ol class="plain-list">
+        {
+          essays.map((essay) => (
+            <li>
+              <a href={essay.url}><span translate="no">{essay.title}</span></a>
+              {essay.subtitle ? <span class="concept-role">{essay.subtitle}</span> : null}
+              <span class="concept-role">
+                {essay.venue}
+                {essay.originalPublicationDate ? ` · ${essay.originalPublicationDate}` : " · date unverified"}
+                {essay.revisionDate ? ` · revised ${essay.revisionDate}` : " · revision date unverified"}
+              </span>
+            </li>
+          ))
+        }
+      </ol>
+    </section>
+
+    <section class="band" aria-labelledby="channels-heading">
+      <h2 id="channels-heading">Channels</h2>
+      <Channels />
+    </section>
+  </div>
+</Base>

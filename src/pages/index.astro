@@ -1,0 +1,69 @@
+---
+import Base from "../layouts/Base.astro";
+import Constellation from "../components/Constellation.astro";
+import {
+  pages,
+  HOME_SENTENCE,
+  SITE_NAME,
+  PERSON_NAME,
+  AUTHOR_PATH,
+  books,
+  conceptEdges,
+  conceptOrbs,
+  sitePath,
+  bookPath,
+} from "../data/site.mjs";
+
+const meta = pages.home;
+---
+
+<Base title={meta.title} description={meta.description} path={meta.path} kind={meta.kind}>
+  <div class="wrap">
+    <section class="hero">
+      <h1 translate="no">{SITE_NAME}</h1>
+      <div class="rule" aria-hidden="true"></div>
+      <p class="bio">{HOME_SENTENCE}</p>
+      <p class="lede">
+        <a href={sitePath(AUTHOR_PATH)}>{PERSON_NAME}</a>, founder and author.
+      </p>
+    </section>
+
+    <section class="constellation-block" aria-labelledby="concepts-heading">
+      <h2 class="eyebrow" id="concepts-heading">Principal articulations</h2>
+      <Constellation orbs={conceptOrbs()} edges={conceptEdges} variant="books" />
+      <dl class="facts attributions">
+        {
+          conceptOrbs().map((concept) => (
+            <>
+              <dt>
+                <a href={concept.href}>{concept.label}</a>
+              </dt>
+              <dd>{concept.caption}</dd>
+            </>
+          ))
+        }
+      </dl>
+    </section>
+
+    <section class="band" aria-labelledby="books-heading">
+      <div class="band-head">
+        <h2 id="books-heading">Books</h2>
+        <a class="text-link" href={sitePath("/books")}>All five</a>
+      </div>
+      <p class="band-note">Published by {SITE_NAME}.</p>
+      <ol class="index-list">
+        {
+          books.map((book) => (
+            <li>
+              <a href={sitePath(bookPath(book))}>
+                <span class={`sphere mini tone-${book.tone}`} aria-hidden="true"></span>
+                <span class="index-title" translate="no">{book.title}</span>
+                <time datetime={book.datePublished}>{book.datePublished.slice(0, 4)}</time>
+              </a>
+            </li>
+          ))
+        }
+      </ol>
+    </section>
+  </div>
+</Base>

@@ -1,0 +1,26 @@
+---
+import Base from "../layouts/Base.astro";
+import Channels from "../components/Channels.astro";
+import { pages, PERSON_NAME } from "../data/site.mjs";
+
+const meta = pages.contact;
+---
+
+<Base title={meta.title} description={meta.description} path={meta.path} kind={meta.kind}>
+  <div class="wrap">
+    <header class="page-intro">
+      <p class="eyebrow">{PERSON_NAME}</p>
+      <h1>Contact</h1>
+      <p class="lede">
+        Correspondence is through the public channels below. This page has links only, and no contact form.
+      </p>
+    </header>
+    <Channels />
+    <aside class="todo">
+      <strong class="todo-label">TODO</strong>
+      <p>
+        A direct contact address has not been supplied. Add one link here when a public address is chosen.
+      </p>
+    </aside>
+  </div>
+</Base>

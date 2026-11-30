@@ -1,0 +1,77 @@
+---
+import "../styles/global.css";
+import "@fontsource/cormorant-garamond/latin-500.css";
+import "@fontsource/cormorant-garamond/latin-500-italic.css";
+import "@fontsource/cormorant-garamond/latin-600.css";
+import "@fontsource/source-serif-4/latin-400.css";
+import "@fontsource/source-serif-4/latin-400-italic.css";
+import Hall from "../components/Hall.astro";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import { absoluteUrl, buildGraph, jsonLd, profiles, PERSON_NAME, SITE_NAME, sitePath } from "../data/site.mjs";
+
+interface Props {
+  title: string;
+  description: string;
+  path: string;
+  indexed?: boolean;
+  kind?: string;
+  book?: Record<string, unknown> | null;
+}
+
+const { title, description, path, indexed = true, kind = "page", book = null } = Astro.props;
+const canonical = absoluteUrl(path);
+const graph = indexed ? jsonLd(buildGraph({ path, title, description, kind, book })) : "";
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="author" content={PERSON_NAME} />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#050506" />
+    <meta name="format-detection" content="telephone=no" />
+    {
+      indexed ? (
+        <>
+          <meta name="robots" content="index, follow" />
+          <link rel="canonical" href={canonical} />
+          <meta property="og:type" content="website" />
+          <meta property="og:site_name" content={SITE_NAME} />
+          <meta property="og:title" content={title} />
+          <meta property="og:description" content={description} />
+          <meta property="og:url" content={canonical} />
+          <meta property="og:locale" content="en_US" />
+          <meta name="twitter:card" content="summary" />
+          <meta name="twitter:title" content={title} />
+          <meta name="twitter:description" content={description} />
+          {profiles
+            .filter((profile) => profile.sameAs)
+            .map((profile) => (
+              <link rel="me" href={profile.href} />
+            ))}
+        </>
+      ) : (
+        <meta name="robots" content="noindex, follow" />
+      )
+    }
+    <link rel="icon" href={sitePath("/favicon.svg")} type="image/svg+xml" />
+    <!-- Public URL: SITE and BASE. See site.config.mjs and the README. -->
+    {indexed && <script is:inline type="application/ld+json" set:html={graph} />}
+  </head>
+  <body>
+    <a class="skip" href="#content">Skip to content</a>
+    <Hall />
+    <div class="site">
+      <Header />
+      <main id="content" tabindex="-1">
+        <slot />
+      </main>
+      <Footer />
+    </div>
+  </body>
+</html>
