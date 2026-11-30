@@ -3,29 +3,38 @@ import { corpusEntries, CORPUS_FILTERS } from "../data/corpus.mjs";
 
 interface Props {
   heading: string;
-  dek?: string;
+  kicker?: string;
   labelledBy?: string;
 }
 
-const { heading, dek = "", labelledBy = "corpus-heading" } = Astro.props;
+const { heading, kicker = "", labelledBy = "corpus-heading" } = Astro.props;
 const entries = corpusEntries();
 const filters = ["All", ...CORPUS_FILTERS, "Uncategorized"];
 ---
 
 <section class="band section-corpus" data-corpus aria-labelledby={labelledBy}>
-  <div class="band-head">
-    <h2 id={labelledBy}>{heading}</h2>
-  </div>
-  {dek && <p class="dek corpus-dek">{dek}</p>}
+  {kicker && <p class="eyebrow">{kicker}</p>}
+  <h2 id={labelledBy}>{heading}</h2>
   <div class="corpus-tools" role="search">
     <label class="corpus-search">
-      <span>Search</span>
-      <input type="search" data-corpus-search placeholder="Title, articulation, research domain..." autocomplete="off" />
+      <span class="vh">Search</span>
+      <span class="search-field">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="10.5" cy="10.5" r="6.25"></circle>
+          <path d="M15.2 15.2 L20 20"></path>
+        </svg>
+        <input type="search" data-corpus-search placeholder="Title, articulation, research domain..." autocomplete="off" />
+      </span>
     </label>
     <div class="corpus-filters" role="group" aria-label="Filters">
       {
         filters.map((filter) => (
-          <button type="button" data-corpus-filter={filter} aria-pressed={filter === "All" ? "true" : "false"}>
+          <button
+            type="button"
+            class={`chip chip-${filter.toLowerCase()}`}
+            data-corpus-filter={filter}
+            aria-pressed={filter === "All" ? "true" : "false"}
+          >
             {filter}
           </button>
         ))
@@ -33,31 +42,35 @@ const filters = ["All", ...CORPUS_FILTERS, "Uncategorized"];
     </div>
   </div>
   <p class="corpus-count" data-corpus-count>{entries.length} entries</p>
-  <ol class="corpus-list">
+  <div class="corpus-list">
     {
       entries.map((entry) => (
-        <li
+        <details
+          class="corpus-row"
           data-corpus-row
           data-categories={entry.categories.join("|")}
           data-search={`${entry.title} ${entry.subtitle} ${entry.categories.join(" ")} ${entry.venue}`.toLowerCase()}
         >
-          <a href={entry.url}>
-            <span class="corpus-number">{entry.number}</span>
+          <summary>
             <span class="corpus-main">
               <span class="index-title" translate="no">{entry.title}</span>
-              {entry.subtitle ? <span class="corpus-subtitle">{entry.subtitle}</span> : null}
-              <span class="corpus-meta">
-                {entry.venue}
-                {entry.date ? ` · ${entry.date}` : ""}
-                {` · ${entry.categories.join(" · ")}`}
-              </span>
+              <span class={`descriptor descriptor-${entry.descriptor.toLowerCase()}`}>{entry.descriptor}</span>
             </span>
-            <span class="corpus-read">Read →</span>
-          </a>
-        </li>
+            <span class="accordion-toggle" aria-hidden="true"></span>
+          </summary>
+          <div class="corpus-panel">
+            {entry.subtitle ? <p>{entry.subtitle}</p> : null}
+            <p class="corpus-meta">
+              {entry.venue}
+              {entry.date ? ` · ${entry.date}` : ""}
+              {` · ${entry.categories.join(" · ")}`}
+            </p>
+            <p><a href={entry.url}>Read →</a></p>
+          </div>
+        </details>
       ))
     }
-  </ol>
+  </div>
   <p class="corpus-empty" data-corpus-empty hidden>No entries match this search.</p>
 </section>
 <script>
@@ -82,6 +95,7 @@ const filters = ["All", ...CORPUS_FILTERS, "Uncategorized"];
         const textOk = !query || text.includes(query);
         const visible = categoryOk && textOk;
         row.hidden = !visible;
+        if (!visible) row.open = false;
         if (visible) shown += 1;
       }
       empty.hidden = shown !== 0;
