@@ -1,18 +1,26 @@
 ---
-import { corpusEntries, CORPUS_FILTERS } from "../data/corpus.mjs";
+import { corpusEntries, DOMAIN_FILTERS, TYPE_FILTERS, HOMEPAGE_CORPUS_TITLES } from "../data/corpus.mjs";
+import { sitePath } from "../data/site.mjs";
 
 interface Props {
   heading: string;
   kicker?: string;
   labelledBy?: string;
+  preview?: boolean;
 }
 
-const { heading, kicker = "", labelledBy = "corpus-heading" } = Astro.props;
+const { heading, kicker = "", labelledBy = "corpus-heading", preview = false } = Astro.props;
 const entries = corpusEntries();
-const filters = ["All", ...CORPUS_FILTERS, "Uncategorized"];
+const previewIds = HOMEPAGE_CORPUS_TITLES.map((title) => entries.find((entry) => entry.title === title)?.id).filter(Boolean);
 ---
 
-<section class="band section-corpus" data-corpus aria-labelledby={labelledBy}>
+<section
+  class="band section-corpus"
+  data-corpus
+  data-preview={preview ? "true" : "false"}
+  data-preview-ids={previewIds.join("|")}
+  aria-labelledby={labelledBy}
+>
   {kicker && <p class="eyebrow">{kicker}</p>}
   <h2 id={labelledBy}>{heading}</h2>
   <div class="corpus-tools" role="search">
@@ -26,35 +34,45 @@ const filters = ["All", ...CORPUS_FILTERS, "Uncategorized"];
         <input type="search" data-corpus-search placeholder="Title, articulation, research domain..." autocomplete="off" />
       </span>
     </label>
-    <div class="corpus-filters" role="group" aria-label="Filters">
-      {
-        filters.map((filter) => (
-          <button
-            type="button"
-            class={`chip chip-${filter.toLowerCase()}`}
-            data-corpus-filter={filter}
-            aria-pressed={filter === "All" ? "true" : "false"}
-          >
-            {filter}
-          </button>
-        ))
-      }
+    <div class="corpus-filters" role="group" aria-label="Domain">
+      <button type="button" class="chip" data-corpus-domain="All" aria-pressed="true">All</button>
+      {DOMAIN_FILTERS.map((filter) => (
+        <button type="button" class="chip" data-corpus-domain={filter} aria-pressed="false">{filter}</button>
+      ))}
     </div>
+    <div class="corpus-filters" role="group" aria-label="Publication type">
+      <button type="button" class="chip" data-corpus-type="All" aria-pressed="true">All types</button>
+      {TYPE_FILTERS.map((filter) => (
+        <button type="button" class="chip" data-corpus-type={filter} aria-pressed="false">{filter}</button>
+      ))}
+    </div>
+    {
+      !preview && (
+        <div class="corpus-filters" role="group" aria-label="Sort">
+          <button type="button" class="chip" data-corpus-sort="source" aria-pressed="true">Chronological</button>
+          <button type="button" class="chip" data-corpus-sort="newest" aria-pressed="false">Newest first</button>
+        </div>
+      )
+    }
   </div>
-  <p class="corpus-count" data-corpus-count>{entries.length} entries</p>
+  <p class="corpus-count" data-corpus-count aria-live="polite">{preview ? `${previewIds.length} entries` : `${entries.length} entries`}</p>
   <div class="corpus-list">
     {
       entries.map((entry) => (
         <details
           class="corpus-row"
           data-corpus-row
-          data-categories={entry.categories.join("|")}
-          data-search={`${entry.title} ${entry.subtitle} ${entry.categories.join(" ")} ${entry.venue}`.toLowerCase()}
+          data-id={entry.id}
+          data-index={entry.index}
+          data-date={entry.date}
+          data-domains={entry.domains.join("|")}
+          data-type={entry.type}
+          data-search={`${entry.title} ${entry.subtitle} ${entry.domains.join(" ")} ${entry.type} ${entry.venue}`.toLowerCase()}
         >
           <summary>
             <span class="corpus-main">
               <span class="index-title" translate="no">{entry.title}</span>
-              <span class={`descriptor descriptor-${entry.descriptor.toLowerCase()}`}>{entry.descriptor}</span>
+              <span class="descriptor">{entry.domains.length ? entry.domains.join(" · ") : entry.type}</span>
             </span>
             <span class="accordion-toggle" aria-hidden="true"></span>
           </summary>
@@ -63,7 +81,8 @@ const filters = ["All", ...CORPUS_FILTERS, "Uncategorized"];
             <p class="corpus-meta">
               {entry.venue}
               {entry.date ? ` · ${entry.date}` : ""}
-              {` · ${entry.categories.join(" · ")}`}
+              {` · ${entry.type}`}
+              {entry.domains.length ? ` · ${entry.domains.join(" · ")}` : ""}
             </p>
             <p><a href={entry.url}>Read →</a></p>
           </div>
@@ -72,43 +91,86 @@ const filters = ["All", ...CORPUS_FILTERS, "Uncategorized"];
     }
   </div>
   <p class="corpus-empty" data-corpus-empty hidden>No entries match this search.</p>
+  {
+    preview && (
+      <p class="corpus-more">
+        <a href={sitePath("/writing/#index-heading")}>Explore the Full Corpus →</a>
+      </p>
+    )
+  }
 </section>
 <script>
   const roots = document.querySelectorAll("[data-corpus]");
   for (const root of roots) {
     const search = root.querySelector("[data-corpus-search]");
-    const buttons = [...root.querySelectorAll("[data-corpus-filter]")];
+    const domainButtons = [...root.querySelectorAll("[data-corpus-domain]")];
+    const typeButtons = [...root.querySelectorAll("[data-corpus-type]")];
+    const sortButtons = [...root.querySelectorAll("[data-corpus-sort]")];
+    const list = root.querySelector(".corpus-list");
     const rows = [...root.querySelectorAll("[data-corpus-row]")];
     const empty = root.querySelector("[data-corpus-empty]");
     const count = root.querySelector("[data-corpus-count]");
-    let active = "All";
-    const requested = new URLSearchParams(location.search).get("filter");
-    if (requested && buttons.some((button) => button.dataset.corpusFilter === requested)) active = requested;
+    const preview = root.dataset.preview === "true";
+    const previewIds = (root.dataset.previewIds || "").split("|").filter(Boolean);
+    let domain = "All";
+    let type = "All";
+    let sortMode = "source";
+
+    function orderRows() {
+      const rank = new Map(previewIds.map((id, index) => [id, index]));
+      const items = [...rows];
+      items.sort((a, b) => {
+        if (preview && !search.value.trim() && domain === "All" && type === "All") {
+          return (rank.get(a.dataset.id) ?? 99) - (rank.get(b.dataset.id) ?? 99);
+        }
+        if (sortMode === "newest") return (b.dataset.date || "").localeCompare(a.dataset.date || "");
+        if (sortMode === "source") return Number(a.dataset.index) - Number(b.dataset.index);
+        return (a.dataset.date || "").localeCompare(b.dataset.date || "");
+      });
+      for (const item of items) list.append(item);
+    }
 
     function apply() {
       const query = search.value.trim().toLowerCase();
+      const narrowed = Boolean(query) || domain !== "All" || type !== "All";
       let shown = 0;
+      orderRows();
       for (const row of rows) {
-        const categories = (row.dataset.categories || "").split("|");
+        const domains = (row.dataset.domains || "").split("|").filter(Boolean);
         const text = row.dataset.search || "";
-        const categoryOk = active === "All" || categories.includes(active);
+        const domainOk = domain === "All" || domains.includes(domain);
+        const typeOk = type === "All" || row.dataset.type === type;
         const textOk = !query || text.includes(query);
-        const visible = categoryOk && textOk;
+        let visible = domainOk && typeOk && textOk;
+        if (preview && !narrowed) visible = visible && previewIds.includes(row.dataset.id);
         row.hidden = !visible;
         if (!visible) row.open = false;
         if (visible) shown += 1;
       }
       empty.hidden = shown !== 0;
-      count.textContent = shown === rows.length ? `${rows.length} entries` : `${shown} of ${rows.length} entries`;
-      for (const button of buttons) {
-        button.setAttribute("aria-pressed", button.dataset.corpusFilter === active ? "true" : "false");
-      }
+      const total = rows.length;
+      count.textContent = shown === total ? `${total} entries` : `${shown} of ${total} entries`;
+      for (const button of domainButtons) button.setAttribute("aria-pressed", button.dataset.corpusDomain === domain ? "true" : "false");
+      for (const button of typeButtons) button.setAttribute("aria-pressed", button.dataset.corpusType === type ? "true" : "false");
+      for (const button of sortButtons) button.setAttribute("aria-pressed", button.dataset.corpusSort === sortMode ? "true" : "false");
     }
 
     search.addEventListener("input", apply);
-    for (const button of buttons) {
+    for (const button of domainButtons) {
       button.addEventListener("click", () => {
-        active = button.dataset.corpusFilter;
+        domain = button.dataset.corpusDomain;
+        apply();
+      });
+    }
+    for (const button of typeButtons) {
+      button.addEventListener("click", () => {
+        type = button.dataset.corpusType;
+        apply();
+      });
+    }
+    for (const button of sortButtons) {
+      button.addEventListener("click", () => {
+        sortMode = button.dataset.corpusSort;
         apply();
       });
     }

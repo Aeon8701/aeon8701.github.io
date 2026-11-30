@@ -43,10 +43,18 @@ const current = bare(Astro.url.pathname);
   const button = document.querySelector(".menu-toggle");
   const menu = document.getElementById("primary-nav");
   if (button && menu) {
+    function setOpen(open) {
+      button.setAttribute("aria-expanded", open ? "true" : "false");
+      menu.classList.toggle("is-open", open);
+    }
     button.addEventListener("click", () => {
-      const open = button.getAttribute("aria-expanded") === "true";
-      button.setAttribute("aria-expanded", open ? "false" : "true");
-      menu.classList.toggle("is-open", !open);
+      setOpen(button.getAttribute("aria-expanded") !== "true");
+    });
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && button.getAttribute("aria-expanded") === "true") {
+        setOpen(false);
+        button.focus();
+      }
     });
   }
 </script>
