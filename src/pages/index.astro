@@ -5,8 +5,6 @@ import {
   pages,
   HOME_SENTENCE,
   SITE_NAME,
-  PERSON_NAME,
-  AUTHOR_PATH,
   books,
   conceptEdges,
   conceptOrbs,
@@ -23,26 +21,11 @@ const meta = pages.home;
       <h1 translate="no">{SITE_NAME}</h1>
       <div class="rule" aria-hidden="true"></div>
       <p class="bio">{HOME_SENTENCE}</p>
-      <p class="lede">
-        <a href={sitePath(AUTHOR_PATH)}>{PERSON_NAME}</a>, founder and author.
-      </p>
     </section>
 
     <section class="constellation-block" aria-labelledby="concepts-heading">
       <h2 class="eyebrow" id="concepts-heading">Principal articulations</h2>
       <Constellation orbs={conceptOrbs()} edges={conceptEdges} variant="books" />
-      <dl class="facts attributions">
-        {
-          conceptOrbs().map((concept) => (
-            <>
-              <dt>
-                <a href={concept.href}>{concept.label}</a>
-              </dt>
-              <dd>{concept.caption}</dd>
-            </>
-          ))
-        }
-      </dl>
     </section>
 
     <section class="band" aria-labelledby="books-heading">

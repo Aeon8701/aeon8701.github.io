@@ -6,8 +6,8 @@ export { registry };
 /**
  * Facts for the official site of Æon Timæus Crux.
  * Do not add credentials, quotations, reviews, or biographical claims
- * that are not in this file. Longer biography and a direct contact
- * address are intentionally left as TODO placeholders.
+ * that are not in this file. No public placeholder is shown where a
+ * longer biography or a direct contact address has not been supplied.
  */
 
 export { BASE_PATH, SITE_ORIGIN };
@@ -85,7 +85,7 @@ export const nav = [
   { href: sitePath("/"), label: "Home" },
   { href: sitePath("/books"), label: "Books" },
   { href: sitePath("/writing"), label: "Writing & Media" },
-  { href: sitePath(AUTHOR_PATH), label: "Æon Timæus Crux" },
+  { href: sitePath(AUTHOR_PATH), label: "About the Founder" },
   { href: sitePath("/contact"), label: "Contact" },
 ];
 
@@ -187,12 +187,13 @@ export const sameAsLinks = profiles.filter((profile) => profile.sameAs).map((pro
  * Roles are the approved captions. Creator-of is stated for Perpetualism and Phainology alone.
  * Tones are the same wherever a concept or book is drawn.
  */
-/** Five principal articulations. Attributions are the approved captions, shown in full under the orbs. */
+/** Five principal articulations. role is the full attribution. functionLabel is the orb caption. */
 export const concepts = [
   {
     id: "perpetualism",
     name: "Perpetualism",
     role: "Originated by Æon Timæus Crux",
+    functionLabel: "Originated",
     tone: "rose",
     href: `${AUTHOR_PATH}#perpetualism`,
     size: 11,
@@ -208,6 +209,7 @@ export const concepts = [
     id: "phainesis",
     name: "Phainesis",
     role: "Philosophically introduced and developed by Æon Timæus Crux within Perpetualism",
+    functionLabel: "Philosophically introduced and developed within Perpetualism",
     tone: "mauve",
     href: PHAINESIS_PATH,
     size: 12.2,
@@ -223,6 +225,7 @@ export const concepts = [
     id: "open-ontology",
     name: "Open Ontology",
     role: "Developed by Æon Timæus Crux",
+    functionLabel: "Developed",
     tone: "gold",
     href: `${AUTHOR_PATH}#open-ontology`,
     size: 12.6,
@@ -238,6 +241,7 @@ export const concepts = [
     id: "phainology",
     name: "Phainology",
     role: "Research program established by Æon Timæus Crux",
+    functionLabel: "Research program established",
     tone: "lavender",
     href: "/writing/#phainology",
     size: 12.2,
@@ -253,6 +257,7 @@ export const concepts = [
     id: "externalization-analysis",
     name: "Externalization Analysis",
     role: "Methodology developed by Æon Timæus Crux",
+    functionLabel: "Methodology developed",
     tone: "teal",
     href: "/writing/#externalization-analysis",
     size: 11,
@@ -424,8 +429,8 @@ export function conceptOrbs() {
     id: concept.id,
     href: sitePath(concept.href),
     label: concept.name,
-    caption: concept.role,
-    ariaLabel: `${concept.name}. ${concept.role}`,
+    caption: concept.functionLabel,
+    ariaLabel: `${concept.name}. ${concept.functionLabel}`,
     tone: concept.tone,
     size: concept.size,
     mobileSize: concept.mobileSize,
@@ -453,7 +458,7 @@ function bookNode(book) {
 }
 
 export const PHAINESIS_DESCRIPTION =
-  "Phainesis is appearing. Introduced within Perpetualism, Phainesis articulates appearing without presupposing an already constituted subject, object, consciousness, or external ontological ground. Its development draws upon the Greek linguistic family surrounding phainein and phainesthai, while establishing a distinct philosophical usage. Phainesis is neither a substance nor a generative cause, and its derivational priority does not establish temporal or metaphysical precedence. Phainesis is integral to the development of Open Ontology and the subsequent establishment of Phainology as a philosophical research program.";
+  "Phainesis is appearing. It names neither a substance nor a process responsible for appearance, and neither presupposes nor produces an already constituted subject or object. It is co-extensive with zero ground without being identical to it. Its derivational priority establishes neither temporal precedence nor metaphysical sovereignty. The binding formulation is Phainesis is appearing. A further jurisdictional qualification from the Third Articulation belongs in the expanded explanation: the inescapability of appearing within articulation does not establish that appearing exhausts reality.";
 
 function conceptNode(concept) {
   const node = {

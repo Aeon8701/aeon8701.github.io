@@ -44,7 +44,9 @@ function isbnCheckDigitOk(isbn) {
 }
 
 function visibleText(html) {
-  return html.replace(/<script\b[^>]*type="application\/ld\+json"[\s\S]*?<\/script>/gi, "");
+  return html
+    .replace(/<script\b[^>]*type="application\/ld\+json"[\s\S]*?<\/script>/gi, "")
+    .replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi, "");
 }
 
 function extractJsonLd(html) {
@@ -205,12 +207,16 @@ if (!aboutPath) fail("Missing about page");
 if (!contactPath) fail("Missing contact page");
 if (aboutPath) {
   const aboutHtml = await readFile(aboutPath, "utf8");
-  if (!aboutHtml.includes("TODO")) fail("About page is missing the TODO biography placeholder");
   const aboutVisible = visibleText(aboutHtml);
+  if (/TODO|Portrait placeholder|Extended biography|An approved portrait/i.test(aboutVisible)) {
+    fail("About page still shows a placeholder");
+  }
   const notes = aboutVisible.split(PEN_NAME_NOTE).length - 1;
   if (notes !== 1) fail(`About page should show the pen-name note once, found ${notes}`);
 }
-if (contactPath && !(await readFile(contactPath, "utf8")).includes("TODO")) fail("Contact page is missing the TODO contact placeholder");
+if (contactPath && /TODO|placeholder/i.test(visibleText(await readFile(contactPath, "utf8")))) {
+  fail("Contact page still shows a placeholder");
+}
 
 const robots = await readFile(join(dist, "robots.txt"), "utf8");
 if (!robots.includes(`Sitemap: ${absoluteUrl("/sitemap.xml")}`)) fail("robots.txt sitemap URL is wrong");
