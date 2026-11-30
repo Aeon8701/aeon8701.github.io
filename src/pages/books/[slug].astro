@@ -1,5 +1,6 @@
 ---
 import Base from "../../layouts/Base.astro";
+import AtlasLinks from "../../components/AtlasLinks.astro";
 import { books, bookPath, formatPublished, sitePath, splitTitle, SITE_NAME, PERSON_NAME } from "../../data/site.mjs";
 
 export function getStaticPaths() {
@@ -39,6 +40,7 @@ const path = bookPath(book);
           <span>ISBN <span translate="no">{book.isbn}</span></span>
         </p>
         <p class="book-pub">{SITE_NAME}</p>
+        <AtlasLinks id={book.id} />
         <p>
           <a class="amazon" href={book.amazon} rel="noopener noreferrer" target="_blank">
             Amazon

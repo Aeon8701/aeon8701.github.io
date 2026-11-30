@@ -1,6 +1,7 @@
 ---
 import Base from "../../layouts/Base.astro";
 import ApprovedBlocks from "../../components/ApprovedBlocks.astro";
+import AtlasLinks from "../../components/AtlasLinks.astro";
 import { pages, registry, sitePath } from "../../data/site.mjs";
 
 const meta = pages.phainesis;
@@ -46,5 +47,6 @@ const paragraphs = String(entry.currentDefinition || "")
         }
       </ul>
     </section>
+    <AtlasLinks id="phainesis" />
   </div>
 </Base>

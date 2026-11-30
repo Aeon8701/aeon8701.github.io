@@ -1,6 +1,7 @@
 ---
 import Base from "../layouts/Base.astro";
 import ApprovedBlocks from "../components/ApprovedBlocks.astro";
+import AtlasLinks from "../components/AtlasLinks.astro";
 import Channels from "../components/Channels.astro";
 import { pages, registry, ESSAY_TITLE, ESSAY_YEAR } from "../data/site.mjs";
 
@@ -124,6 +125,7 @@ function noteSegments(value) {
                 </p>
               )
             }
+            <AtlasLinks id={item.id} />
           </article>
         ))
       }

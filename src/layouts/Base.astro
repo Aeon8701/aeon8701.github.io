@@ -17,11 +17,20 @@ interface Props {
   indexed?: boolean;
   kind?: string;
   book?: Record<string, unknown> | null;
+  image?: {
+    name: string;
+    description: string;
+    contentUrl: string;
+    thumbnailUrl: string;
+    width: number;
+    height: number;
+  } | null;
 }
 
-const { title, description, path, indexed = true, kind = "page", book = null } = Astro.props;
+const { title, description, path, indexed = true, kind = "page", book = null, image = null } = Astro.props;
 const canonical = absoluteUrl(path);
-const graph = indexed ? jsonLd(buildGraph({ path, title, description, kind, book })) : "";
+const graph = indexed ? jsonLd(buildGraph({ path, title, description, kind, book, image })) : "";
+const imageUrl = image ? absoluteUrl(image.contentUrl) : "";
 ---
 
 <!doctype html>
@@ -46,9 +55,11 @@ const graph = indexed ? jsonLd(buildGraph({ path, title, description, kind, book
           <meta property="og:description" content={description} />
           <meta property="og:url" content={canonical} />
           <meta property="og:locale" content="en_US" />
-          <meta name="twitter:card" content="summary" />
+          {imageUrl && <meta property="og:image" content={imageUrl} />}
+          <meta name="twitter:card" content={imageUrl ? "summary_large_image" : "summary"} />
           <meta name="twitter:title" content={title} />
           <meta name="twitter:description" content={description} />
+          {imageUrl && <meta name="twitter:image" content={imageUrl} />}
           {profiles
             .filter((profile) => profile.sameAs)
             .map((profile) => (
