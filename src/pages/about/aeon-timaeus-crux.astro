@@ -29,13 +29,6 @@ const [beforeEssay, afterEssay] = BIO_TEXT.split(ESSAY_TITLE);
       <p class="lede">{ONE_LINER}</p>
     </header>
 
-    <figure class="portrait">
-      <div class="portrait-slot">
-        <span class="vh">Portrait placeholder. No portrait is published here.</span>
-      </div>
-      <figcaption>An approved portrait will be placed here.</figcaption>
-    </figure>
-
     <div class="prose">
       <p>
         {beforeEssay}<cite translate="no">{ESSAY_TITLE}</cite>{afterEssay}
@@ -43,30 +36,25 @@ const [beforeEssay, afterEssay] = BIO_TEXT.split(ESSAY_TITLE);
     </div>
 
     <dl class="facts">
-      <dt>Name</dt>
-      <dd translate="no">{PERSON_NAME}</dd>
-      <dt>Also known as</dt>
-      <dd translate="no">{asciiName}</dd>
-      <dt>Description</dt>
-      <dd>{ONE_LINER}</dd>
       <dt>Founder of</dt>
       <dd>{PUBLISHER}</dd>
-      <dt>Creator of</dt>
-      <dd>Perpetualism and Phainology</dd>
       <dt>Essays</dt>
       <dd>The Open Ontology essays</dd>
       <dt>Canonical statement</dt>
       <dd><cite translate="no">{ESSAY_TITLE}</cite> ({ESSAY_YEAR})</dd>
     </dl>
 
-    <section class="band" aria-labelledby="about-concepts">
-      <h2 id="about-concepts">Principal articulations</h2>
+    <section class="band" aria-labelledby="about-contributions">
+      <h2 id="about-contributions">Principal philosophical contributions</h2>
+      <p>
+        {PERSON_NAME} originated, introduced, developed, or established the following.
+      </p>
       <ul class="plain-list">
         {
           concepts.map((concept) => (
             <li id={concept.id}>
               <a href={sitePath(concept.href)}>{concept.name}</a>
-              <span class="concept-role">{concept.role}</span>
+              <span class="concept-role">{concept.contributionLabel}</span>
             </li>
           ))
         }
@@ -89,10 +77,7 @@ const [beforeEssay, afterEssay] = BIO_TEXT.split(ESSAY_TITLE);
       </ul>
     </section>
 
-    <aside class="todo">
-      <strong class="todo-label">TODO</strong>
-      <p>Extended biography. Replace this note with a longer biographical text supplied by the author.</p>
-    </aside>
+    <p class="pen-name" translate="no">{asciiName}</p>
     <p class="pen-name" translate="no">{PEN_NAME_NOTE}</p>
   </div>
 </Base>

@@ -5,7 +5,10 @@ import { pages, registry, sitePath } from "../../data/site.mjs";
 
 const meta = pages.phainesis;
 const entry = registry.articulations.find((item) => item.id === "phainesis");
-const [lead, , program, consistent] = entry.pageText;
+const paragraphs = String(entry.currentDefinition || "")
+  .split(/\n\n+/)
+  .map((part) => part.trim())
+  .filter(Boolean);
 ---
 
 <Base title={meta.title} description={meta.description} path={meta.path} kind={meta.kind}>
@@ -13,15 +16,18 @@ const [lead, , program, consistent] = entry.pageText;
     <header class="page-intro">
       <p class="eyebrow"><a href={sitePath("/")}>The Open-Ground Society</a></p>
       <h1>Phainesis</h1>
-      <p class="lede"><strong>Philosophical articulation originated by Æon Timæus Crux</strong></p>
     </header>
     <div class="prose">
-      <p><ApprovedBlocks text={lead} /></p>
-      <p>
-        Its development draws upon the Greek linguistic family surrounding <em>phainein</em> and <em>phainesthai</em>, while establishing a distinct philosophical usage. Phainesis is neither a substance nor a generative cause, and its derivational priority does not establish temporal or metaphysical precedence.
-      </p>
-      <p><ApprovedBlocks text={program} /></p>
-      <p><ApprovedBlocks text={consistent} /></p>
+      {entry.attribution && (
+        <p>
+          <ApprovedBlocks text={entry.attribution} />
+        </p>
+      )}
+      {paragraphs.map((part) => (
+        <p>
+          <ApprovedBlocks text={part} />
+        </p>
+      ))}
     </div>
     <section class="band" aria-labelledby="sources-heading">
       <h2 id="sources-heading">Originating publications</h2>
@@ -32,7 +38,7 @@ const [lead, , program, consistent] = entry.pageText;
               <a href={source.url}>{source.title}</a>
               <span class="concept-role">
                 {source.venue}
-                {source.date ? ` · ${source.date}` : " · date unverified"}
+                {source.date ? ` · ${source.date}` : ""}
                 {source.match ? ` · ${source.match}` : ""}
               </span>
             </li>

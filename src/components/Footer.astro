@@ -1,12 +1,11 @@
 ---
-import { PERSON_NAME, ONE_LINER, PUBLISHER, profiles } from "../data/site.mjs";
+import { SITE_NAME, AUTHOR_PATH, profiles, sitePath } from "../data/site.mjs";
 ---
 
 <footer class="site-footer">
   <div class="wrap">
-    <p class="footer-name" translate="no">{PERSON_NAME}</p>
-    <p class="footer-line">{ONE_LINER}</p>
-    <p class="footer-line">Founder, {PUBLISHER}</p>
+    <p class="footer-name" translate="no">{SITE_NAME}</p>
+    <p class="footer-line"><a href={sitePath(AUTHOR_PATH)}>About the founder</a></p>
     <ul class="footer-links">
       {
         profiles.map((profile) => (

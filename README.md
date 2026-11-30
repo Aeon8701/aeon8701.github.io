@@ -63,9 +63,9 @@ After that, rebuild. The canonical URLs follow `SITE` and `BASE`.
 - `/` — name, the line “Independent philosopher and author.”, a short biography, concepts, and the books
 - `/books` — the five books, with ISBN, date, publisher, and Amazon link
 - `/writing` — the Open Ontology canonical statement and the public channels
-- `/about` — the same supplied facts, plus a TODO where a longer biography belongs
-- `/contact` — links only, no form, plus a TODO where a direct address belongs
+- `/about` — the supplied biography, pen-name note, and principal contributions
+- `/contact` — links only, no form
 
-Biographical copy is limited to facts that were supplied. Do not add credentials, quotations, or reviews. Replace the TODO notes rather than inventing the missing text.
+Biographical copy is limited to facts that were supplied. Do not add credentials, quotations, or reviews. Where a field has no approved text, leave it off the page.
 
 Publisher of the books, and the society named on the site: The Open-Ground Society.

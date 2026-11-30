@@ -6,6 +6,20 @@ import { pages, registry, ESSAY_TITLE, ESSAY_YEAR } from "../data/site.mjs";
 
 const meta = pages.writing;
 const essays = registry.publications.filter((item) => item.venue === "Substack");
+
+const APHANE_TITLE = "To Aphane is not To Aphane but —";
+const APHANE_URL = "https://aeonthinks.substack.com/p/to-aphane-is-not-to-aphane-but";
+
+function paragraphs(value) {
+  return String(value || "")
+    .split(/\n\n+/)
+    .map((part) => part.trim())
+    .filter(Boolean);
+}
+
+function noteSegments(value) {
+  return String(value || "").split(APHANE_TITLE);
+}
 ---
 
 <Base title={meta.title} description={meta.description} path={meta.path} kind={meta.kind}>
@@ -24,27 +38,92 @@ const essays = registry.publications.filter((item) => item.venue === "Substack")
         registry.articulations.map((item) => (
           <article class="corpus-entry" id={item.id}>
             <h3>{item.name}</h3>
-            <p>
-              <ApprovedBlocks text={item.attribution || "Attribution unverified."} />
-              {item.attributionStatus === "unverified" ? " (unverified)" : ""}
-            </p>
             {
-              item.earliestPublication ? (
-                <p class="quiet">
-                  Earliest fetched appearance, {item.earliestPublication.date}, {item.earliestPublication.match} match:{" "}
-                  <a href={item.earliestPublication.url}>{item.earliestPublication.title}</a>
-                  {item.earliestPublication.subtitle ? ` — ${item.earliestPublication.subtitle}` : ""}
+              item.attribution && (
+                <p>
+                  <ApprovedBlocks text={item.attribution} />
                 </p>
-              ) : (
-                <p class="quiet">Earliest publication unverified.</p>
               )
             }
-            <p class="quiet">
-              Current definition: <ApprovedBlocks text={item.currentDefinition || "TODO author approval."} />
-            </p>
-            <p class="quiet">
-              Original formulation: <ApprovedBlocks text={item.originalFormulation || "TODO author approval."} />
-            </p>
+            {
+              item.attestations &&
+                [
+                  ["Earliest documented occurrence", item.attestations.earliestDocumented],
+                  ["Earliest substantive formulation", item.attestations.earliestSubstantive],
+                  ["Earliest verifiable publication", item.attestations.earliestVerifiable],
+                ].map(([label, source]) =>
+                  source?.title ? (
+                    <p class="quiet">
+                      {label}, {source.date}:{" "}
+                      {source.url ? <a href={source.url}>{source.title}</a> : source.title}
+                      {source.detail ? ` — ${source.detail}` : ""}
+                    </p>
+                  ) : null
+                )
+            }
+            {
+              item.governingSources?.length ? (
+                <div class="quiet">
+                  <p>Governing source</p>
+                  <ul class="plain-list">
+                    {item.governingSources.map((source) => (
+                      <li>
+                        <a href={source.url}>{source.title}</a>
+                        {source.locator ? `, ${source.locator}` : ""}
+                        {source.date ? `, ${source.date}` : ""}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ) : null
+            }
+            {
+              item.currentDefinition && (
+                <div class="quiet">
+                  <p>Current definition:</p>
+                  {paragraphs(item.currentDefinition).map((part) => (
+                    <p>
+                      <ApprovedBlocks text={part} />
+                    </p>
+                  ))}
+                </div>
+              )
+            }
+            {
+              item.historicalFormulations?.length ? (
+                <div class="quiet">
+                  <p>Documented historical formulation</p>
+                  {item.historicalFormulations.map((quote) => (
+                    <div>
+                      {paragraphs(quote.text).map((part) => (
+                        <p>
+                          <ApprovedBlocks text={part} />
+                        </p>
+                      ))}
+                      <p>
+                        {quote.url ? <a href={quote.url}>{quote.source}</a> : quote.source}
+                        {quote.locator ? `, ${quote.locator}` : ""}
+                        {quote.date ? `, ${quote.date}` : ""}
+                      </p>
+                    </div>
+                  ))}
+                </div>
+              ) : null
+            }
+            {
+              item.note && (
+                <p class="quiet">
+                  {noteSegments(item.note).map((segment, index, all) => (
+                    <>
+                      <ApprovedBlocks text={segment} />
+                      {index < all.length - 1 ? (
+                        <a href={APHANE_URL}>{APHANE_TITLE}</a>
+                      ) : null}
+                    </>
+                  ))}
+                </p>
+              )
+            }
           </article>
         ))
       }
@@ -63,8 +142,8 @@ const essays = registry.publications.filter((item) => item.venue === "Substack")
               {essay.subtitle ? <span class="concept-role">{essay.subtitle}</span> : null}
               <span class="concept-role">
                 {essay.venue}
-                {essay.originalPublicationDate ? ` · ${essay.originalPublicationDate}` : " · date unverified"}
-                {essay.revisionDate ? ` · revised ${essay.revisionDate}` : " · revision date unverified"}
+                {essay.originalPublicationDate ? ` · ${essay.originalPublicationDate}` : ""}
+                {essay.revisionDate ? ` · revised ${essay.revisionDate}` : ""}
               </span>
             </li>
           ))

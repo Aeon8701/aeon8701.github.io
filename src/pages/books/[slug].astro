@@ -1,6 +1,6 @@
 ---
 import Base from "../../layouts/Base.astro";
-import { books, bookPath, formatPublished, sitePath, splitTitle, SITE_NAME } from "../../data/site.mjs";
+import { books, bookPath, formatPublished, sitePath, splitTitle, SITE_NAME, PERSON_NAME } from "../../data/site.mjs";
 
 export function getStaticPaths() {
   return books.map((book) => ({
@@ -28,6 +28,7 @@ const path = bookPath(book);
         {parts.heading}{parts.subtitle ? ":" : ""}
         {parts.subtitle && <span class="sub">{parts.subtitle}</span>}
       </h1>
+      <p class="lede" translate="no">by {PERSON_NAME}</p>
     </header>
     <article class="book">
       <span class={`sphere mark tone-${book.tone}`} aria-hidden="true"></span>

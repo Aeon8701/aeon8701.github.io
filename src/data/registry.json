@@ -1009,10 +1009,10 @@
       "designation": "",
       "designationNote": "PhilArchive presents this as one heading, not a separate subtitle.",
       "venue": "PhilArchive",
-      "originalPublicationDate": "",
+      "originalPublicationDate": "2026-02-04",
       "revisionDate": "",
       "revisionDateStatus": "unverified",
-      "revisionDateNote": "No publication date or revision date was present on the fetched record page.",
+      "revisionDateNote": "Uploaded 4 Feb 2026, 11:08:54 PM PT (5 Feb 2026, 07:08:54 GMT). The PhilArchive bibliographic year is manuscript, not a calendar year, and is not used as a publication date.",
       "sourceUpdatedAt": "",
       "url": "https://philarchive.org/rec/CRUPIZ",
       "match": "heading",
@@ -1023,15 +1023,14 @@
     {
       "id": "phainesis",
       "name": "Phainesis",
-      "attribution": "Philosophically introduced and developed by Æon Timæus Crux within Perpetualism",
-      "attributionStatus": "author-supplied",
+      "attribution": "Philosophically introduced and developed by Æon Timæus Crux within Perpetualism. The term draws on the Greek linguistic family surrounding phainein and phainesthai, including the spelling φαίνεσις used in On the Term Phainesis and the middle-voice orientation of φαίνεσθαι; this does not claim authorship of the Greek vocabulary. The attribution concerns the particular philosophical articulation established through an interrogation of inherited terminology, not the mere adoption of a Greek expression.",
+      "attributionStatus": "approved",
       "earliestPublication": {
-        "url": "https://aeonthinks.substack.com/p/phainesis-in-zero-ground",
-        "title": "Phainesis in Zero Ground",
-        "subtitle": "Showing the Work | On the Dissolution of the Problem of Ontological Grounding",
-        "date": "2026-06-20",
-        "match": "title",
-        "venue": "Substack"
+        "date": "2026-01-02",
+        "title": "Of Isness & Suchness: A Performed Aporia",
+        "url": "/books/of-isness-and-suchness/",
+        "subtitle": "ISBN 9798242215559",
+        "venue": ""
       },
       "earliestTitlePublication": {
         "url": "https://aeonthinks.substack.com/p/phainesis-in-zero-ground",
@@ -1070,34 +1069,68 @@
           "url": "https://philarchive.org/rec/CRUPIZ",
           "title": "Phainesis in Zero Ground Showing the Work | On the Dissolution of the Problem of Ontological Grounding",
           "subtitle": "",
-          "date": "",
+          "date": "2026-02-04",
           "match": "heading",
-          "venue": "PhilArchive",
-          "dateStatus": "unverified"
+          "venue": "PhilArchive"
         }
       ],
-      "currentDefinition": "Phainesis is appearing. Introduced within Perpetualism, Phainesis articulates appearing without presupposing an already constituted subject, object, consciousness, or external ontological ground. Its development draws upon the Greek linguistic family surrounding phainein and phainesthai, while establishing a distinct philosophical usage. Phainesis is neither a substance nor a generative cause, and its derivational priority does not establish temporal or metaphysical precedence. Phainesis is integral to the development of Open Ontology and the subsequent establishment of Phainology as a philosophical research program.",
+      "currentDefinition": "Phainesis is appearing. It names neither a substance nor a process responsible for appearance, and neither presupposes nor produces an already constituted subject or object. It is co-extensive with zero ground without being identical to it. Its derivational priority establishes neither temporal precedence nor metaphysical sovereignty.\n\nThe binding formulation is Phainesis is appearing. The inescapability of appearing within articulation does not establish that appearing exhausts reality.",
       "originalFormulation": "",
-      "definitionStatus": "current definition is the author-supplied page text; original formulation remains TODO because that wording was not fetched from the June 2026 post",
+      "definitionStatus": "approved registry v2",
       "pageText": [
-        "Phainesis is appearing. Introduced within Perpetualism, Phainesis articulates appearing without presupposing an already constituted subject, object, consciousness, or external ontological ground.",
-        "Its development draws upon the Greek linguistic family surrounding phainein and phainesthai, while establishing a distinct philosophical usage. Phainesis is neither a substance nor a generative cause, and its derivational priority does not establish temporal or metaphysical precedence.",
-        "Phainesis is integral to the development of Open Ontology and the subsequent establishment of Phainology as a philosophical research program.",
-        "(Consistent with Open Ontology | Phainesis and the Architecture of Zero Ground, Section IV.)"
+        "Phainesis is appearing. It names neither a substance nor a process responsible for appearance, and neither presupposes nor produces an already constituted subject or object. It is co-extensive with zero ground without being identical to it. Its derivational priority establishes neither temporal precedence nor metaphysical sovereignty.",
+        "The binding formulation is Phainesis is appearing. The inescapability of appearing within articulation does not establish that appearing exhausts reality."
+      ],
+      "note": "The 21 Oct 2026 essay To Aphane is not To Aphane but — is an enacted attempted reference toward the beforeness of subject–object differentiation. It is not a claimed hidden antecedent of Phainesis and does not alter the governing formulation Phainesis is appearing.",
+      "attestations": {
+        "earliestDocumented": {
+          "date": "2026-01-02",
+          "title": "Of Isness & Suchness: A Performed Aporia",
+          "url": "/books/of-isness-and-suchness/",
+          "detail": "ISBN 9798242215559"
+        },
+        "earliestSubstantive": {
+          "date": "2026-02-04",
+          "title": "Phainesis in Zero Ground Showing the Work | On the Dissolution of the Problem of Ontological Grounding",
+          "url": "https://philarchive.org/rec/CRUPIZ",
+          "detail": "Section V"
+        },
+        "earliestVerifiable": {
+          "date": "2026-01-02",
+          "title": "Of Isness & Suchness: A Performed Aporia",
+          "url": "/books/of-isness-and-suchness/",
+          "detail": "ISBN 9798242215559"
+        }
+      },
+      "governingSources": [
+        {
+          "title": "Open Ontology | Phainesis and the Architecture of Zero Ground",
+          "date": "2026-08-30",
+          "url": "https://aeonthinks.substack.com/p/open-ontology-phainesis-and-the-architecture",
+          "locator": "Section IV"
+        }
+      ],
+      "historicalFormulations": [
+        {
+          "text": "The suffix “-sis” reinforces this orientation. It does not denote an object or a completed state, but an ongoing activity. Phainesis therefore names not a thing that exists, but the event-character of appearing itself—the activity through which intelligibility shows up without requiring an external ground or an underlying substrate.",
+          "source": "Phainesis in Zero Ground Showing the Work | On the Dissolution of the Problem of Ontological Grounding",
+          "date": "2026-02-04",
+          "url": "https://philarchive.org/rec/CRUPIZ",
+          "locator": "Section V"
+        }
       ]
     },
     {
       "id": "phainology",
       "name": "Phainology",
-      "attribution": "Research program established by Æon Timæus Crux",
-      "attributionStatus": "author-supplied",
+      "attribution": "Established as a research program by Æon Timæus Crux within Perpetualism's Open Ontology. This attribution concerns the constitution of the discipline and its methodology, rather than the invention of the word. Earlier philosophical uses associated with Bruce Bégout, Délia Popa, and Thierry Marin, and the scientific use of φαινολογία as phenology, belong to the lexical genealogy and are not claimed as Perpetualist Phainology.",
+      "attributionStatus": "approved",
       "earliestPublication": {
-        "url": "https://aeonthinks.substack.com/p/phainology",
-        "title": "Phainology",
-        "subtitle": "Phainology Paper #0 | Appearing Before Philosophy Begins",
         "date": "2026-07-19",
-        "match": "title",
-        "venue": "Substack"
+        "title": "Phainology",
+        "url": "https://aeonthinks.substack.com/p/phainology",
+        "subtitle": "",
+        "venue": ""
       },
       "earliestTitlePublication": {
         "url": "https://aeonthinks.substack.com/p/phainology",
@@ -1133,22 +1166,72 @@
           "venue": "Substack"
         }
       ],
-      "currentDefinition": "",
+      "currentDefinition": "Phainology is the discipline proper to Open Ontology: inquiry from within appearing into how differentiation, intelligibility, coherence, stabilization, and consequence arise without presupposing Being, subject, object, consciousness, Life, phenomenon, or external ground as first. In the Third Articulation, it belongs to inquiry once Open Ontology has altered where inquiry begins.",
       "originalFormulation": "",
-      "definitionStatus": "TODO author approval"
+      "definitionStatus": "approved registry v2",
+      "attestations": {
+        "earliestDocumented": {
+          "date": "2026-07-19",
+          "title": "Phainology",
+          "url": "https://aeonthinks.substack.com/p/phainology",
+          "detail": "Phainology Paper #0 | Appearing Before Philosophy Begins"
+        },
+        "earliestSubstantive": {
+          "date": "2026-07-19",
+          "title": "Phainology",
+          "url": "https://aeonthinks.substack.com/p/phainology"
+        },
+        "earliestVerifiable": {
+          "date": "2026-07-19",
+          "title": "Phainology",
+          "url": "https://aeonthinks.substack.com/p/phainology"
+        }
+      },
+      "governingSources": [
+        {
+          "title": "Phainology",
+          "date": "2026-07-19",
+          "url": "https://aeonthinks.substack.com/p/phainology"
+        },
+        {
+          "title": "Phainology as a Research Program",
+          "date": "2026-07-21",
+          "url": "https://aeonthinks.substack.com/p/phainology-as-a-research-program"
+        },
+        {
+          "title": "Open Ontology | Phainesis and the Architecture of Zero Ground",
+          "date": "2026-08-30",
+          "url": "https://aeonthinks.substack.com/p/open-ontology-phainesis-and-the-architecture"
+        }
+      ],
+      "historicalFormulations": [
+        {
+          "text": "I should begin with the uncomfortable part. I did not invent the word Phainology. That matters. Not because previous use prohibits me from using it, and not because a word is owned by whoever first places it on a page, but because philosophical honesty requires the difference between inventing a word and establishing a field to remain visible.",
+          "source": "Phainology",
+          "date": "2026-07-19",
+          "url": "https://aeonthinks.substack.com/p/phainology",
+          "locator": "Phainology Paper #0"
+        },
+        {
+          "text": "Phainology is the discipline proper to this Open Ontology. It is inquiry from within appearing into how differentiation, intelligibility, coherence, stabilization, and consequence arise without presupposing Being, subject, object, consciousness, Life, phenomenon, or external ground as first.",
+          "source": "Phainology",
+          "date": "2026-07-19",
+          "url": "https://aeonthinks.substack.com/p/phainology",
+          "locator": "Phainology Paper #0"
+        }
+      ]
     },
     {
       "id": "zero-ground",
       "name": "Zero Ground",
-      "attribution": "",
-      "attributionStatus": "unverified",
+      "attribution": "Philosophically articulated by Æon Timæus Crux within Perpetualism through the refinement of the earlier formulation Ground Zero. The attribution concerns the Perpetualist articulation rather than the invention of the expression. The Third Articulation uses both forms; the lowercase form is the explicitly preferred correction.",
+      "attributionStatus": "approved",
       "earliestPublication": {
-        "url": "https://aeonthinks.substack.com/p/phainesis-in-zero-ground",
-        "title": "Phainesis in Zero Ground",
-        "subtitle": "Showing the Work | On the Dissolution of the Problem of Ontological Grounding",
-        "date": "2026-06-20",
-        "match": "title",
-        "venue": "Substack"
+        "date": "2026-01-02",
+        "title": "Of Isness & Suchness: A Performed Aporia",
+        "url": "/books/of-isness-and-suchness/",
+        "subtitle": "ISBN 9798242215559",
+        "venue": ""
       },
       "earliestTitlePublication": {
         "url": "https://aeonthinks.substack.com/p/phainesis-in-zero-ground",
@@ -1184,22 +1267,58 @@
           "venue": "Substack"
         }
       ],
-      "currentDefinition": "",
+      "currentDefinition": "Zero ground is not a thing, empty layer, primordial void, smallest foundation, metaphysical property, or field waiting before appearing begins. It names the condition encountered when no external foundation has been secured and intelligibility nevertheless persists.\n\nThis names an encountered absence of secured external foundation. It is not a metaphysical assertion that reality is absolutely groundless.",
       "originalFormulation": "",
-      "definitionStatus": "TODO author approval"
+      "definitionStatus": "approved registry v2",
+      "attestations": {
+        "earliestDocumented": {
+          "date": "2026-01-02",
+          "title": "Of Isness & Suchness: A Performed Aporia",
+          "url": "/books/of-isness-and-suchness/",
+          "detail": "ISBN 9798242215559"
+        },
+        "earliestSubstantive": {
+          "date": "2026-02-04",
+          "title": "Phainesis in Zero Ground Showing the Work | On the Dissolution of the Problem of Ontological Grounding",
+          "url": "https://philarchive.org/rec/CRUPIZ",
+          "detail": "Section IV"
+        },
+        "earliestVerifiable": {
+          "date": "2026-01-02",
+          "title": "Of Isness & Suchness: A Performed Aporia",
+          "url": "/books/of-isness-and-suchness/",
+          "detail": "ISBN 9798242215559"
+        }
+      },
+      "governingSources": [
+        {
+          "title": "Open Ontology | Phainesis and the Architecture of Zero Ground",
+          "date": "2026-08-30",
+          "url": "https://aeonthinks.substack.com/p/open-ontology-phainesis-and-the-architecture",
+          "locator": "Sections II–IV"
+        }
+      ],
+      "historicalFormulations": [
+        {
+          "text": "The refinement from “Ground Zero” to “zero ground” was therefore not a shift in position, but a correction in orientation. The phrase “zero ground” does not name a thing. It does not designate a site, a base, or a hidden layer beneath articulation. It names a condition: the condition in which no external ground is encountered, and yet articulation persists.\n\nZero ground is not something upon which intelligibility stands. It is the recognition that intelligibility does not stand upon anything. The difference is subtle but decisive. Where “Ground Zero” invites the imagination to picture a minimal foundation, “zero ground” refuses the image altogether. It signals the absence of foundation as such, not the presence of an especially thin one.",
+          "source": "Phainesis in Zero Ground Showing the Work | On the Dissolution of the Problem of Ontological Grounding",
+          "date": "2026-02-04",
+          "url": "https://philarchive.org/rec/CRUPIZ",
+          "locator": "Section IV, First Refinement: From Ground Zero to Zero Ground"
+        }
+      ]
     },
     {
       "id": "triune-recursion",
       "name": "Triune Recursion",
-      "attribution": "",
-      "attributionStatus": "unverified",
+      "attribution": "Originated by Æon Timæus Crux within Perpetualism. The Third Articulation later withdraws earlier claims that it is a universal or fundamental architecture; that withdrawal is part of the historical record, not a qualification of authorship.",
+      "attributionStatus": "approved",
       "earliestPublication": {
-        "url": "https://aeonthinks.substack.com/p/on-the-term-phainesis",
-        "title": "On the Term Phainesis",
-        "subtitle": "Addendum to \"Phainesis in Zero Ground\"",
-        "date": "2026-06-20",
-        "match": "body",
-        "venue": "Substack"
+        "date": "2025-12-26",
+        "title": "The Triune Recursion: The Irreducible Continuity",
+        "url": "/books/the-triune-recursion/",
+        "subtitle": "ISBN 9798241328939",
+        "venue": ""
       },
       "earliestTitlePublication": {
         "url": "https://aeonthinks.substack.com/p/diagonal-grounds",
@@ -1243,22 +1362,63 @@
           "venue": "Substack"
         }
       ],
-      "currentDefinition": "",
+      "currentDefinition": "Triune Recursion names a condition of determinate encounter in which a non-equivalent counterpart, situated orientation and irreducible medial conditions participate generatively in determining one another, and the determination achieved becomes consequential for further determination. Its applicability must be derived within the encounter under examination; it is neither a universal architecture of reality nor a ground of appearing.\n\nThe definition distinguishes three requirements: triadic irreducibility, generative participation, and recursive re-entry. Mutually conditioning relations are not necessarily recursive in this stricter sense.",
       "originalFormulation": "",
-      "definitionStatus": "TODO author approval"
+      "definitionStatus": "approved registry v2",
+      "attestations": {
+        "earliestDocumented": {
+          "date": "2025-12-26",
+          "title": "The Triune Recursion: The Irreducible Continuity",
+          "url": "/books/the-triune-recursion/",
+          "detail": "ISBN 9798241328939"
+        },
+        "earliestSubstantive": {
+          "date": "2025-12-26",
+          "title": "The Triune Recursion: The Irreducible Continuity",
+          "url": "/books/the-triune-recursion/",
+          "detail": "ISBN 9798241328939"
+        },
+        "earliestVerifiable": {
+          "date": "2025-12-26",
+          "title": "The Triune Recursion: The Irreducible Continuity",
+          "url": "/books/the-triune-recursion/",
+          "detail": "ISBN 9798241328939"
+        }
+      },
+      "governingSources": [
+        {
+          "title": "Open Ontology | Phainesis and the Architecture of Zero Ground",
+          "date": "2026-08-30",
+          "url": "https://aeonthinks.substack.com/p/open-ontology-phainesis-and-the-architecture",
+          "locator": "Sections V and VIII"
+        },
+        {
+          "title": "The Triune Recursion III | The Recursive Condition of Determinate Encounter",
+          "date": "2026-11-09",
+          "url": "https://aeonthinks.substack.com/p/the-triune-recursion-iii-the-recursive"
+        }
+      ],
+      "historicalFormulations": [
+        {
+          "text": "Every encounter—from quantum measurement to conscious experience to cosmic evolution—has an irreducible triadic structure:\n\nObserver: The encountering dimension (not necessarily conscious, but the pole that engages)\nObject: That which resists reduction (not substance, but the resistance encountered)\nMedium: The relational field through which encounter occurs (not empty space, but the condition of manifestation)\n\nThese three do not exist independently and then relate. They co-arise within the recursive structure of encounter itself. The Observer shapes what can appear as Object; the Object constrains what the Observer can perceive; the Medium conditions both. This is not interaction between pre-existing entities but the fundamental architecture of reality experiencing itself through particular configurations.\n\nThis triune recursion is not metaphorical. It operates identically across all scales—quantum, biological, psychological, social, cosmic. What varies is not the structure but the domain of manifestation.",
+          "source": "Perpetualism’s Solum | After the Quantum Turn An Ontological Demonstration | Quantum Mechanics as Ontological Touchstone",
+          "date": "2026-02-04",
+          "url": "https://philarchive.org/rec/CRUPSH",
+          "locator": "The Core Insight: Triune Recursion"
+        }
+      ]
     },
     {
       "id": "coheris",
       "name": "Coheris",
-      "attribution": "",
-      "attributionStatus": "unverified",
+      "attribution": "Originated by Æon Timæus Crux within Perpetualism.",
+      "attributionStatus": "approved",
       "earliestPublication": {
-        "url": "https://aeonthinks.substack.com/p/perpetualisms-sympheresis-a-perpetualist",
-        "title": "Perpetualism’s Sympheresis | A Perpetualist Theory of Consciousness",
-        "subtitle": "On Bearing and the Mislocation of the Hard Problem of Consciousness | An (Out of Position) Showing the Work Demonstration",
-        "date": "2026-06-24",
-        "match": "body",
-        "venue": "Substack"
+        "date": "2026-02-04",
+        "title": "Solum | A New Ontology Part 2 | On the Ungrounded Condition of Coherence | A focused introduction to the ontological foundation of Perpetualism",
+        "url": "https://philarchive.org/rec/CRUSAQ",
+        "subtitle": "",
+        "venue": ""
       },
       "earliestTitlePublication": {
         "url": "https://aeonthinks.substack.com/p/perpetualisms-coheris",
@@ -1294,22 +1454,54 @@
           "venue": "Substack"
         }
       ],
-      "currentDefinition": "",
+      "currentDefinition": "Coheris names coherence-registration: the carrying forward of relational determination under accumulated constraint within configurations whose persistence has been established. Its applicability requires that previous determination become consequential for subsequent possibility; it establishes neither universal coherence nor permanent registration nor teleology.\n\nCoheris does not entail that all relations contribute to a universal ledger.",
       "originalFormulation": "",
-      "definitionStatus": "TODO author approval"
+      "definitionStatus": "approved registry v2",
+      "attestations": {
+        "earliestDocumented": {
+          "date": "2026-02-04",
+          "title": "Solum | A New Ontology Part 2 | On the Ungrounded Condition of Coherence | A focused introduction to the ontological foundation of Perpetualism",
+          "url": "https://philarchive.org/rec/CRUSAQ"
+        },
+        "earliestSubstantive": {
+          "date": "2026-02-04",
+          "title": "Solum | A New Ontology Part 2 | On the Ungrounded Condition of Coherence | A focused introduction to the ontological foundation of Perpetualism",
+          "url": "https://philarchive.org/rec/CRUSAQ"
+        },
+        "earliestVerifiable": {
+          "date": "2026-02-04",
+          "title": "Solum | A New Ontology Part 2 | On the Ungrounded Condition of Coherence | A focused introduction to the ontological foundation of Perpetualism",
+          "url": "https://philarchive.org/rec/CRUSAQ"
+        }
+      },
+      "governingSources": [
+        {
+          "title": "Open Ontology | Phainesis and the Architecture of Zero Ground",
+          "date": "2026-08-30",
+          "url": "https://aeonthinks.substack.com/p/open-ontology-phainesis-and-the-architecture",
+          "locator": "Section VI"
+        }
+      ],
+      "historicalFormulations": [
+        {
+          "text": "Coheris – the necessary constraint that all accumulated relation remain compatible with itself so that intelligibility can persist.\n\nThis minimal ontological constraint we designate Coheris.\n\nCoheris names what must obtain for the relational field not to collapse into disorder. It is not a law about particular objects, nor a principle restricted to human understanding. It is the structural demand that manifestation remain reconcilable across ongoing relation. Coheris therefore operates at every point of articulation simultaneously, preserving the continuity of intelligible difference.",
+          "source": "Solum | A New Ontology Part 2 | On the Ungrounded Condition of Coherence | A focused introduction to the ontological foundation of Perpetualism",
+          "date": "2026-02-04",
+          "url": "https://philarchive.org/rec/CRUSAQ"
+        }
+      ]
     },
     {
       "id": "temporis",
       "name": "Temporis",
-      "attribution": "",
-      "attributionStatus": "unverified",
+      "attribution": "Originated by Æon Timæus Crux within Perpetualism.",
+      "attributionStatus": "approved",
       "earliestPublication": {
-        "url": "https://aeonthinks.substack.com/p/perpetualisms-sympheresis-a-perpetualist",
-        "title": "Perpetualism’s Sympheresis | A Perpetualist Theory of Consciousness",
-        "subtitle": "On Bearing and the Mislocation of the Hard Problem of Consciousness | An (Out of Position) Showing the Work Demonstration",
-        "date": "2026-06-24",
-        "match": "body",
-        "venue": "Substack"
+        "date": "2026-02-04",
+        "title": "Solum | A New Ontology Part 2 | On the Ungrounded Condition of Coherence | A focused introduction to the ontological foundation of Perpetualism",
+        "url": "https://philarchive.org/rec/CRUSAQ",
+        "subtitle": "",
+        "venue": ""
       },
       "earliestTitlePublication": {
         "url": "https://aeonthinks.substack.com/p/perpetualisms-temporis",
@@ -1345,22 +1537,54 @@
           "venue": "Substack"
         }
       ],
-      "currentDefinition": "",
+      "currentDefinition": "Temporis names irreversible inheritance: the asymmetry introduced when registered determination becomes part of the conditions of subsequent possibility. It concerns incorporation rather than mere succession and does not independently establish a universal physical arrow of time.",
       "originalFormulation": "",
-      "definitionStatus": "TODO author approval"
+      "definitionStatus": "approved registry v2",
+      "attestations": {
+        "earliestDocumented": {
+          "date": "2026-02-04",
+          "title": "Solum | A New Ontology Part 2 | On the Ungrounded Condition of Coherence | A focused introduction to the ontological foundation of Perpetualism",
+          "url": "https://philarchive.org/rec/CRUSAQ"
+        },
+        "earliestSubstantive": {
+          "date": "2026-02-04",
+          "title": "Solum | A New Ontology Part 2 | On the Ungrounded Condition of Coherence | A focused introduction to the ontological foundation of Perpetualism",
+          "url": "https://philarchive.org/rec/CRUSAQ"
+        },
+        "earliestVerifiable": {
+          "date": "2026-02-04",
+          "title": "Solum | A New Ontology Part 2 | On the Ungrounded Condition of Coherence | A focused introduction to the ontological foundation of Perpetualism",
+          "url": "https://philarchive.org/rec/CRUSAQ"
+        }
+      },
+      "governingSources": [
+        {
+          "title": "Open Ontology | Phainesis and the Architecture of Zero Ground",
+          "date": "2026-08-30",
+          "url": "https://aeonthinks.substack.com/p/open-ontology-phainesis-and-the-architecture",
+          "locator": "Section VII"
+        }
+      ],
+      "historicalFormulations": [
+        {
+          "text": "Temporis – the irreversible ordering that emerges whenever coherent configurations sediment into histories, becoming measurable as time within descriptive regimes.\n\nFrom these follows a further implication that will be formalized later as Temporis: the irreversible ordering that emerges whenever accumulation occurs within coherence.",
+          "source": "Solum | A New Ontology Part 2 | On the Ungrounded Condition of Coherence | A focused introduction to the ontological foundation of Perpetualism",
+          "date": "2026-02-04",
+          "url": "https://philarchive.org/rec/CRUSAQ"
+        }
+      ]
     },
     {
       "id": "sympheresis",
       "name": "Sympheresis",
-      "attribution": "",
-      "attributionStatus": "unverified",
+      "attribution": "Originated by Æon Timæus Crux within Perpetualism, as the formal title-term for Bearing-with in the account of consciousness.",
+      "attributionStatus": "approved",
       "earliestPublication": {
-        "url": "https://aeonthinks.substack.com/p/perpetualisms-sympheresis-a-perpetualist",
-        "title": "Perpetualism’s Sympheresis | A Perpetualist Theory of Consciousness",
-        "subtitle": "On Bearing and the Mislocation of the Hard Problem of Consciousness | An (Out of Position) Showing the Work Demonstration",
-        "date": "2026-06-24",
-        "match": "title",
-        "venue": "Substack"
+        "date": "2026-05-09",
+        "title": "Perpetualism’s Sympheresis | On Bearing and the Mislocation of the Hard Problem of Consciousness",
+        "url": "https://philarchive.org/rec/CRUPSO-2",
+        "subtitle": "",
+        "venue": ""
       },
       "earliestTitlePublication": {
         "url": "https://aeonthinks.substack.com/p/perpetualisms-sympheresis-a-perpetualist",
@@ -1396,22 +1620,59 @@
           "venue": "Substack"
         }
       ],
-      "currentDefinition": "",
+      "currentDefinition": "Sympheresis names Bearing-with, the non-external bearing of focalized appearing through the Crucial Equilibrium within the configuration that sustains it. It articulates Perpetualism's account of consciousness rather than a general ontological primitive; appearing, registration and focalization alone do not establish Bearing.",
       "originalFormulation": "",
-      "definitionStatus": "TODO author approval"
+      "definitionStatus": "approved registry v2",
+      "attestations": {
+        "earliestDocumented": {
+          "date": "2026-05-09",
+          "title": "Perpetualism’s Sympheresis | On Bearing and the Mislocation of the Hard Problem of Consciousness",
+          "url": "https://philarchive.org/rec/CRUPSO-2"
+        },
+        "earliestSubstantive": {
+          "date": "2026-05-09",
+          "title": "Perpetualism’s Sympheresis | On Bearing and the Mislocation of the Hard Problem of Consciousness",
+          "url": "https://philarchive.org/rec/CRUPSO-2"
+        },
+        "earliestVerifiable": {
+          "date": "2026-05-09",
+          "title": "Perpetualism’s Sympheresis | On Bearing and the Mislocation of the Hard Problem of Consciousness",
+          "url": "https://philarchive.org/rec/CRUPSO-2"
+        }
+      },
+      "governingSources": [
+        {
+          "title": "Perpetualism’s Sympheresis | On Bearing and the Mislocation of the Hard Problem of Consciousness",
+          "date": "2026-05-09",
+          "url": "https://philarchive.org/rec/CRUPSO-2"
+        },
+        {
+          "title": "Open Ontology | Phainesis and the Architecture of Zero Ground",
+          "date": "2026-08-30",
+          "url": "https://aeonthinks.substack.com/p/open-ontology-phainesis-and-the-architecture",
+          "locator": "Section VIII"
+        }
+      ],
+      "historicalFormulations": [
+        {
+          "text": "The formal title-term Sympheresis names this Bearing-with: the relational carrying of appearing within the configuration that sustains it. Consciousness, on this account, is not produced by matter as an effect from an ontologically complete physical base. Nor is it presupposed as mind, spirit, selfhood, or world-generating subjectivity. It arises where appearing becomes borne from within the relation that carries it.\n\nThe formal title-term, Sympheresis, names Bearing-with: the relational carrying of focalized appearing within the configuration that sustains it. The English term Bearing will do the operative work because it carries the necessary force more directly.\n\nConsciousness is Bearing: focalized Phainesis held non-externally through the Crucial Equilibrium.",
+          "source": "Perpetualism’s Sympheresis | On Bearing and the Mislocation of the Hard Problem of Consciousness",
+          "date": "2026-05-09",
+          "url": "https://philarchive.org/rec/CRUPSO-2"
+        }
+      ]
     },
     {
       "id": "crucial-equilibrium",
       "name": "Crucial Equilibrium",
-      "attribution": "",
-      "attributionStatus": "unverified",
+      "attribution": "Originated by Æon Timæus Crux within Perpetualism.",
+      "attributionStatus": "approved",
       "earliestPublication": {
-        "url": "https://aeonthinks.substack.com/p/the-problem-of-our-own-understanding",
-        "title": "The Problem of Our Own Understanding",
-        "subtitle": "Part 1 | The Epistemological Wound | Philosophy’s Primary Constraint",
-        "date": "2026-06-20",
-        "match": "body",
-        "venue": "Substack"
+        "date": "2025-12-26",
+        "title": "The Triune Recursion: The Irreducible Continuity",
+        "url": "/books/the-triune-recursion/",
+        "subtitle": "ISBN 9798241328939",
+        "venue": ""
       },
       "earliestTitlePublication": null,
       "sourceLinks": [
@@ -1440,22 +1701,58 @@
           "venue": "Substack"
         }
       ],
-      "currentDefinition": "",
+      "currentDefinition": "Crucial Equilibrium names the maintenance of viable coherence under changing constraint through recalibration rather than return. It presupposes neither a universal optimum nor ethical legitimacy, and recalibration occurs within a field already altered by the pressure that made it necessary.\n\nWhat constitutes viable coherence depends upon the particular configuration and its constraints.",
       "originalFormulation": "",
-      "definitionStatus": "TODO author approval"
+      "definitionStatus": "approved registry v2",
+      "attestations": {
+        "earliestDocumented": {
+          "date": "2025-12-26",
+          "title": "The Triune Recursion: The Irreducible Continuity",
+          "url": "/books/the-triune-recursion/",
+          "detail": "Chapter 17, Relation to Other Perpetualist Principles. ISBN 9798241328939"
+        },
+        "earliestSubstantive": {
+          "date": "2025-12-26",
+          "title": "The Triune Recursion: The Irreducible Continuity",
+          "url": "/books/the-triune-recursion/",
+          "detail": "Chapter 17. No verbatim book quotation was supplied."
+        },
+        "earliestVerifiable": {
+          "date": "2025-12-26",
+          "title": "The Triune Recursion: The Irreducible Continuity",
+          "url": "/books/the-triune-recursion/",
+          "detail": "ISBN 9798241328939"
+        }
+      },
+      "governingSources": [
+        {
+          "title": "Open Ontology | Phainesis and the Architecture of Zero Ground",
+          "date": "2026-08-30",
+          "url": "https://aeonthinks.substack.com/p/open-ontology-phainesis-and-the-architecture",
+          "locator": "Sections VI–VII"
+        }
+      ],
+      "historicalFormulations": [
+        {
+          "text": "5. Crucial Equilibrium: Balancing principle—the dynamic tension maintaining coherence without closure\n\nThe Crucial Equilibrium maintains dynamic balance between flow and crystallization, openness and encounter.",
+          "source": "Perpetualism’s Solum | After the Quantum Turn An Ontological Demonstration | Quantum Mechanics as Ontological Touchstone",
+          "date": "2026-02-04",
+          "url": "https://philarchive.org/rec/CRUPSH",
+          "locator": "The Five Laws"
+        }
+      ]
     },
     {
       "id": "epistemological-wound",
       "name": "Epistemological Wound",
-      "attribution": "",
-      "attributionStatus": "unverified",
+      "attribution": "Originated by Æon Timæus Crux within Perpetualism, as the existential register of the Primary Constraint.",
+      "attributionStatus": "approved",
       "earliestPublication": {
-        "url": "https://aeonthinks.substack.com/p/the-problem-of-our-own-understanding",
-        "title": "The Problem of Our Own Understanding",
-        "subtitle": "Part 1 | The Epistemological Wound | Philosophy’s Primary Constraint",
-        "date": "2026-06-20",
-        "match": "title",
-        "venue": "Substack"
+        "date": "2026-06-02",
+        "title": "The Problem of Our Own Understanding | The Primary Constraint Addendum III | Phainesis in Zero-ground Showing the Work Raw",
+        "url": "https://philarchive.org/rec/CRUTPO-7",
+        "subtitle": "",
+        "venue": ""
       },
       "earliestTitlePublication": {
         "url": "https://aeonthinks.substack.com/p/the-problem-of-our-own-understanding",
@@ -1491,22 +1788,55 @@
           "venue": "Substack"
         }
       ],
-      "currentDefinition": "",
+      "currentDefinition": "The Epistemological Wound names the existential register of the Primary Constraint: finite understanding cannot fully possess the conditions through which anything becomes intelligible. This structural incompletion governs finite inquiry rather than reality itself and is not an assertion that knowledge or warranted certainty is impossible.\n\nThis preserves the distinction from skepticism, relativism, and temporary informational deficiency. The phrase “structural incompletion of finite understanding” is not left standing alone: what finite understanding cannot possess is the conditions through which anything becomes intelligible.",
       "originalFormulation": "",
-      "definitionStatus": "TODO author approval"
+      "definitionStatus": "approved registry v2",
+      "note": "The 21 Oct 2026 essay To Aphane is not To Aphane but — takes up the Wound as the investigator’s inability to step outside the conditions of understanding. It is an enacted attempted reference toward the beforeness of subject–object differentiation, not a claimed hidden antecedent of the Wound, and it does not replace the Third Articulation as the governing formulation.",
+      "attestations": {
+        "earliestDocumented": {
+          "date": "2026-06-02",
+          "title": "The Problem of Our Own Understanding | The Primary Constraint Addendum III | Phainesis in Zero-ground Showing the Work Raw",
+          "url": "https://philarchive.org/rec/CRUTPO-7"
+        },
+        "earliestSubstantive": {
+          "date": "2026-06-02",
+          "title": "The Problem of Our Own Understanding | The Primary Constraint Addendum III | Phainesis in Zero-ground Showing the Work Raw",
+          "url": "https://philarchive.org/rec/CRUTPO-7"
+        },
+        "earliestVerifiable": {
+          "date": "2026-06-02",
+          "title": "The Problem of Our Own Understanding | The Primary Constraint Addendum III | Phainesis in Zero-ground Showing the Work Raw",
+          "url": "https://philarchive.org/rec/CRUTPO-7"
+        }
+      },
+      "governingSources": [
+        {
+          "title": "Open Ontology | Phainesis and the Architecture of Zero Ground",
+          "date": "2026-08-30",
+          "url": "https://aeonthinks.substack.com/p/open-ontology-phainesis-and-the-architecture",
+          "locator": "Section I"
+        }
+      ],
+      "historicalFormulations": [
+        {
+          "text": "The Epistemological Wound is therefore distinct from but not separate from Phainesis: it is finite understanding’s condition within appearing.\n\nThe Epistemological Wound is therefore not beside Phainesis. It is finite understanding’s Perpetual wound within appearing.",
+          "source": "The Problem of Our Own Understanding | The Primary Constraint Addendum III | Phainesis in Zero-ground Showing the Work Raw",
+          "date": "2026-06-02",
+          "url": "https://philarchive.org/rec/CRUTPO-7"
+        }
+      ]
     },
     {
       "id": "generative-relation",
       "name": "Generative Relation",
-      "attribution": "",
-      "attributionStatus": "unverified",
+      "attribution": "Developed as a distinct philosophical articulation by Æon Timæus Crux within Perpetualism.",
+      "attributionStatus": "approved",
       "earliestPublication": {
-        "url": "https://aeonthinks.substack.com/p/perpetualisms-coheris",
-        "title": "Perpetualism’s Coheris",
-        "subtitle": "",
-        "date": "2026-06-29",
-        "match": "body",
-        "venue": "Substack"
+        "date": "2026-07-19",
+        "title": "Phainology",
+        "url": "https://aeonthinks.substack.com/p/phainology",
+        "subtitle": "of the expression, the March 2026 Coheris paper; of the formal articulation, the 19 Jul 2026 Phainology essay.",
+        "venue": ""
       },
       "earliestTitlePublication": {
         "url": "https://aeonthinks.substack.com/p/the-triune-recursion-iii-the-recursive",
@@ -1550,22 +1880,69 @@
           "venue": "Substack"
         }
       ],
-      "currentDefinition": "",
+      "currentDefinition": "Generative Relation names relational conditions that participate irreducibly in the determination of relevant identities, constraints or possibilities. It differs from interaction between independently constituted terms and from recursion, which concerns the consequential re-entry of what has been determined into further determination.\n\nGenerative Relation does not establish relation as the substance of reality or a universal law, and it is not an ethics of interconnectedness.",
       "originalFormulation": "",
-      "definitionStatus": "TODO author approval"
+      "definitionStatus": "approved registry v2",
+      "note": "An earlier, uncapitalized use in Perpetualism's Coheris, PhilArchive https://philarchive.org/rec/CRUPCC, uploaded 14 Mar 2026, 8:13:59 PM PT, belongs to the stronger earlier architecture subsequently restricted: “It follows analytically from the admission of generative relation as ontologically primitive.” This is a lexical and conceptual antecedent within the corpus. It is not yet the mature, capitalized articulation.",
+      "attestations": {
+        "earliestDocumented": {
+          "date": "2026-03-14",
+          "title": "Perpetualism's Coheris",
+          "url": "https://philarchive.org/rec/CRUPCC"
+        },
+        "earliestSubstantive": {
+          "date": "2026-07-19",
+          "title": "Phainology",
+          "url": "https://aeonthinks.substack.com/p/phainology",
+          "detail": "Section VIII"
+        },
+        "earliestVerifiable": {
+          "date": "2026-07-19",
+          "title": "Phainology",
+          "url": "https://aeonthinks.substack.com/p/phainology",
+          "detail": "of the expression, the March 2026 Coheris paper; of the formal articulation, the 19 Jul 2026 Phainology essay."
+        }
+      },
+      "governingSources": [
+        {
+          "title": "Open Ontology | Phainesis and the Architecture of Zero Ground",
+          "date": "2026-08-30",
+          "url": "https://aeonthinks.substack.com/p/open-ontology-phainesis-and-the-architecture",
+          "locator": "Section V"
+        },
+        {
+          "title": "The Triune Recursion III | The Recursive Condition of Determinate Encounter",
+          "date": "2026-11-09",
+          "url": "https://aeonthinks.substack.com/p/the-triune-recursion-iii-the-recursive"
+        }
+      ],
+      "historicalFormulations": [
+        {
+          "text": "It follows analytically from the admission of generative relation as ontologically primitive.",
+          "source": "Perpetualism's Coheris",
+          "date": "2026-03-14",
+          "url": "https://philarchive.org/rec/CRUPCC"
+        },
+        {
+          "text": "This is Generative Relation.\n\nGenerative Relation is relation that helps generate the terms related as the terms they are. It does not create them from nothing, and it does not dissolve them into an undifferentiated whole. It means their identities arise through co-constitution rather than preceding every relation as fully self-contained units. The distinction is essential.",
+          "source": "Phainology",
+          "date": "2026-07-19",
+          "url": "https://aeonthinks.substack.com/p/phainology",
+          "locator": "Section VIII"
+        }
+      ]
     },
     {
       "id": "externalization-analysis",
       "name": "Externalization Analysis",
-      "attribution": "Methodology developed by Æon Timæus Crux",
-      "attributionStatus": "author-supplied",
+      "attribution": "Methodology developed by Æon Timæus Crux. A new methodological synthesis and formalization whose components possess substantial precedents, but whose complete diagnostic architecture is not reducible to any one of them. The attribution distinguishes methodological originality from the invention of every operation incorporated into the methodology.\n\nExternalization is the operation being investigated. It can occur independently of recognition. Its conceptual ancestry is in The Gestalt Shift (1 Dec 2025). Externalization Analysis is the method through which it is investigated. It requires disciplined evidentiary examination. Its formal methodology is in Phainology Paper #2 (27–28 Jul 2026).",
+      "attributionStatus": "approved",
       "earliestPublication": {
-        "url": "https://aeonthinks.substack.com/p/phainology-as-a-research-program",
-        "title": "Phainology as a Research Program",
-        "subtitle": "Phainology Paper # 1 | Constitutive Operations, Regional Inquiries, Threshold Problems, and Recursive Testing",
-        "date": "2026-07-22",
-        "match": "body",
-        "venue": "Substack"
+        "date": "2026-07-27",
+        "title": "Externalization",
+        "url": "https://aeonthinks.substack.com/p/externalization",
+        "subtitle": "",
+        "venue": ""
       },
       "earliestTitlePublication": null,
       "sourceLinks": [
@@ -1594,22 +1971,69 @@
           "venue": "Substack"
         }
       ],
-      "currentDefinition": "",
+      "currentDefinition": "Externalization Analysis is a limited, reproducible diagnostic methodology for examining whether a relationally achieved determination has been detached from its generative dependencies, relocated as independently grounded and returned with explanatory or governing authority over its source field. Its application requires demonstrating the reversal of accountability rather than merely identifying abstraction, separation or institutional stabilization.\n\nThe method must remain capable of returning a negative finding. Investigation does not necessarily establish Externalization. The paper also establishes graded findings, including methodological abstraction, weak Externalization, strong Externalization, systemic Externalization, no Externalization, and non-applicability.\n\nThe method’s eight operational movements, as named in the dedicated paper’s section headings, are: 1. Field Identification. 2. Abstraction Identification. 3. Dependency Reconstruction. 4. Relocation Test. 5. Explanatory-Reversal Test. 6. Remainder Test. 7. Consequence Trace. 8. Reflexive Return. The paper’s abstract describes the same sequence as field reconstruction, abstraction identification, dependency reconstruction, relocation testing, explanatory-reversal testing, remainder analysis, consequence tracing, and reflexive return.",
       "originalFormulation": "",
-      "definitionStatus": "TODO author approval"
+      "definitionStatus": "approved registry v2",
+      "note": "Live-confirmed post_date 2026-07-28T05:09:46.251Z, which is 27 Jul 2026, 10:09 PM PT (28 Jul 2026, 5:09 AM UTC). The operation Externalization is earlier, in The Gestalt Shift, 1 Dec 2025.",
+      "attestations": {
+        "earliestDocumented": {
+          "date": "2025-12-01",
+          "title": "The Gestalt Shift: From Externalization to Relation",
+          "url": "/books/the-gestalt-shift/",
+          "detail": "ISBN 9798276864570"
+        },
+        "earliestSubstantive": {
+          "date": "2026-07-27",
+          "title": "Externalization",
+          "url": "https://aeonthinks.substack.com/p/externalization",
+          "detail": "27 Jul 2026, 10:09 PM PT (28 Jul 2026, 5:09 AM UTC)"
+        },
+        "earliestVerifiable": {
+          "date": "2026-07-27",
+          "title": "Externalization",
+          "url": "https://aeonthinks.substack.com/p/externalization"
+        }
+      },
+      "governingSources": [
+        {
+          "title": "Externalization",
+          "date": "2026-07-27",
+          "url": "https://aeonthinks.substack.com/p/externalization"
+        },
+        {
+          "title": "Open Ontology | Phainesis and the Architecture of Zero Ground",
+          "date": "2026-08-30",
+          "url": "https://aeonthinks.substack.com/p/open-ontology-phainesis-and-the-architecture",
+          "locator": "Section VIII"
+        }
+      ],
+      "historicalFormulations": [
+        {
+          "text": "The paper also distinguishes structural, regional, empirical, and normative claims, since these do not carry the same evidentiary burden. Externalization Analysis is situated as a limited diagnostic of false ground rather than a universal theory of error.",
+          "source": "Phainology as a Research Program",
+          "date": "2026-07-21",
+          "url": "https://aeonthinks.substack.com/p/phainology-as-a-research-program"
+        },
+        {
+          "text": "This paper formalizes Externalization Analysis as a limited and reproducible method. It distinguishes Externalization from ordinary abstraction, objectification, reification, simplification, and institutional stabilization. Its decisive criterion is not separation alone, but relocation: a relationally generated determination is treated as independently grounded and then granted explanatory, classificatory, normative, or institutional authority over its source field.\n\nExternalization Analysis is a new methodological synthesis and formalization whose components possess substantial precedents, but whose complete diagnostic architecture is not reducible to any one of them.",
+          "source": "Externalization",
+          "date": "2026-07-27",
+          "url": "https://aeonthinks.substack.com/p/externalization",
+          "locator": "Phainology Paper #2"
+        }
+      ]
     },
     {
       "id": "spectrumal-thought",
       "name": "Spectrumal Thought",
-      "attribution": "",
-      "attributionStatus": "unverified",
+      "attribution": "Developed by Æon Timæus Crux within Perpetualism.",
+      "attributionStatus": "approved",
       "earliestPublication": {
-        "url": "https://aeonthinks.substack.com/p/the-problem-of-our-own-understanding",
-        "title": "The Problem of Our Own Understanding",
-        "subtitle": "Part 1 | The Epistemological Wound | Philosophy’s Primary Constraint",
-        "date": "2026-06-20",
-        "match": "body",
-        "venue": "Substack"
+        "date": "2025-12-12",
+        "title": "The Relational Constant: Redefining Universality",
+        "url": "/books/the-relational-constant/",
+        "subtitle": "ISBN 9798278470496",
+        "venue": ""
       },
       "earliestTitlePublication": null,
       "sourceLinks": [
@@ -1622,9 +2046,52 @@
           "venue": "Substack"
         }
       ],
-      "currentDefinition": "",
+      "currentDefinition": "Spectrumal Thought is the cognitive discipline through which finite understanding resists binary collapse by attending to gradients, continua, contexts, mediating conditions and relational configurations. It preserves distinction while refusing to treat opposition as necessarily exhaustive or distinction as separation.\n\nSpectrumal Thought perceives complexity; Crucial Equilibrium navigates it.\n\nThe book’s earlier claim that Spectrumal Thought proceeds necessarily from a universally fundamental Triune Recursion is not reinstated; that historical formulation remains subject to the later withdrawal of triadic sovereignty.",
       "originalFormulation": "",
-      "definitionStatus": "TODO author approval"
+      "definitionStatus": "approved registry v2",
+      "attestations": {
+        "earliestDocumented": {
+          "date": "2025-12-12",
+          "title": "The Relational Constant: Redefining Universality",
+          "url": "/books/the-relational-constant/",
+          "detail": "ISBN 9798278470496"
+        },
+        "earliestSubstantive": {
+          "date": "2025-12-26",
+          "title": "The Triune Recursion: The Irreducible Continuity",
+          "url": "/books/the-triune-recursion/",
+          "detail": "Chapter 17"
+        },
+        "earliestVerifiable": {
+          "date": "2025-12-12",
+          "title": "The Relational Constant: Redefining Universality",
+          "url": "/books/the-relational-constant/",
+          "detail": "ISBN 9798278470496"
+        }
+      },
+      "governingSources": [
+        {
+          "title": "The Problem of Our Own Understanding | The Epistemological Wound | Philosophy’s Primary Constraint Part I",
+          "date": "2026-06-05",
+          "url": "https://philarchive.org/rec/CRUTPO-8"
+        }
+      ],
+      "historicalFormulations": [
+        {
+          "text": "Spectrumal Thought represents the cognitive tool for recognizing recursive complexity.",
+          "source": "The Triune Recursion: The Irreducible Continuity",
+          "date": "2025-12-26",
+          "url": "/books/the-triune-recursion/",
+          "locator": "Chapter 17"
+        },
+        {
+          "text": "Spectrumal Thought restores the Medium dimension to cognition.",
+          "source": "The Triune Recursion: The Irreducible Continuity",
+          "date": "2025-12-26",
+          "url": "/books/the-triune-recursion/",
+          "locator": "Chapter 17"
+        }
+      ]
     }
   ]
 }

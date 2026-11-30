@@ -95,7 +95,14 @@ async function check(url) {
       status: response.status,
       finalUrl: response.url,
       found,
-      result: !expected ? "no stated title" : titlesAgree(expected, found) ? "match" : "mismatch",
+      result:
+        response.status === 403
+          ? "automated verification blocked"
+          : !expected
+            ? "no stated title"
+            : titlesAgree(expected, found)
+              ? "match"
+              : "mismatch",
     };
   } catch (error) {
     return {
@@ -125,7 +132,7 @@ const unverified = [];
 for (const item of registry.articulations) {
   if (!item.attribution) unverified.push(`${item.name}: attribution`);
   if (!item.currentDefinition) unverified.push(`${item.name}: current definition`);
-  if (!item.originalFormulation) unverified.push(`${item.name}: original formulation`);
+  if (!item.historicalFormulations?.length) unverified.push(`${item.name}: documented historical formulation`);
   if (!item.earliestPublication?.date) unverified.push(`${item.name}: earliest publication date`);
   const ph = (item.sourceLinks ?? []).find((source) => source.venue === "PhilArchive" && !source.date);
   if (ph) unverified.push(`${item.name}: PhilArchive date for ${ph.url}`);
@@ -138,8 +145,9 @@ for (const item of registry.publications) {
 const lines = [
   "# Link audit",
   "",
-  `Fetched ${results.length} external URLs on 2026-11-27.`,
-  "Pages on https://aeon8701.github.io/ are omitted: that host is not deployed yet.",
+  `Fetched ${results.length} external URLs on 2026-11-30.`,
+  "Pages is deployed at https://aeon8701.github.io/. This audit checks external URLs only.",
+  "HTTP 403 from PhilArchive or PhilPeople is automated verification blocked, not a broken link.",
   "A match means the page’s `og:title` or `<title>` is the stated title, or the stated title is the page title with a site suffix removed.",
   "",
   "| Stated title | URL | Status | Result | Page title |",

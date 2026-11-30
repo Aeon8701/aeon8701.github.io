@@ -1,7 +1,8 @@
 # Link audit
 
-Fetched 72 external URLs on 2026-11-27.
-Pages on https://aeon8701.github.io/ are omitted: that host is not deployed yet.
+Fetched 78 external URLs on 2026-11-30.
+Pages is deployed at https://aeon8701.github.io/. This audit checks external URLs only.
+HTTP 403 from PhilArchive or PhilPeople is automated verification blocked, not a broken link.
 A match means the page’s `og:title` or `<title>` is the stated title, or the stated title is the page title with a site suffix removed.
 
 | Stated title | URL | Status | Result | Page title |
@@ -68,52 +69,25 @@ A match means the page’s `og:title` or `<title>` is the stated title, or the s
 | To Aphane is not To Aphane but — | https://aeonthinks.substack.com/p/to-aphane-is-not-to-aphane-but | 200 | match | To Aphane is not To Aphane but — |
 | Une Obscurité Singulière | https://aeonthinks.substack.com/p/une-obscurite-singuliere | 200 | match | Une Obscurité Singulière |
 | When Wrong Becomes Correct | https://aeonthinks.substack.com/p/when-wrong-becomes-correct | 200 | match | When Wrong Becomes Correct |
-| 0009-0003-1738-0265 | https://orcid.org/0009-0003-1738-0265 | 200 | mismatch | ORCID |
-| Phainesis in Zero Ground Showing the Work \| On the Dissolution of the Problem of Ontological Grounding | https://philarchive.org/rec/CRUPIZ | 403 | mismatch | Just a moment... |
-| Æon Timæus Crux | https://philpeople.org/profiles/aeon-timaeus-crux | 403 | mismatch | Just a moment... |
-| The Aristotelian Periphery | https://www.amazon.com/dp/B0DHXBPKDX | 200 | match | The Aristotelian Periphery: The Divine & the Determined: Crux, Aeon Timaeus, Crux, Aeon Timaeus: 9798340198396: Amazon.com: Books |
+| ORCID record (0009-0003-1738-0265) | https://orcid.org/0009-0003-1738-0265 | 200 | match | ORCID |
+|  | https://philarchive.org/rec/CRUPCC | 403 | automated verification blocked | Just a moment... |
+| Phainesis in Zero Ground Showing the Work \| On the Dissolution of the Problem of Ontological Grounding | https://philarchive.org/rec/CRUPIZ | 403 | automated verification blocked | Just a moment... |
+|  | https://philarchive.org/rec/CRUPSH | 403 | automated verification blocked | Just a moment... |
+|  | https://philarchive.org/rec/CRUPSO-2 | 403 | automated verification blocked | Just a moment... |
+|  | https://philarchive.org/rec/CRUSAQ | 403 | automated verification blocked | Just a moment... |
+|  | https://philarchive.org/rec/CRUTPO-7 | 403 | automated verification blocked | Just a moment... |
+|  | https://philarchive.org/rec/CRUTPO-8 | 403 | automated verification blocked | Just a moment... |
+| Æon Timæus Crux | https://philpeople.org/profiles/aeon-timaeus-crux | 403 | automated verification blocked | Just a moment... |
+| The Aristotelian Periphery: The Divine & the Determined | https://www.amazon.com/dp/B0DHXBPKDX | 200 | match | The Aristotelian Periphery: The Divine & the Determined: Crux, Aeon Timaeus, Crux, Aeon Timaeus: 9798340198396: Amazon.com: Books |
 | The Gestalt Shift: From Externalization to Relation | https://www.amazon.com/dp/B0G4M46M38 | 200 | match | The Gestalt Shift: From Externalization to Relation: Roberson, Richard, Crux, Aeon Timaeus: 9798276864570: Amazon.com: Books |
 | The Relational Constant: Redefining Universality | https://www.amazon.com/dp/B0G6RW5999 | 200 | match | The Relational Constant: Redefining Universality: Crux, Aeon Timaeus: 9798278470496: Amazon.com: Books |
 | The Triune Recursion: The Irreducible Continuity | https://www.amazon.com/dp/B0GCNQYM8N | 200 | match | The Triune Recursion: The Irreducible Continuity: Crux Oregon, Aeon Timaeus: 9798241328939: Amazon.com: Books |
 | Of Isness & Suchness: A Performed Aporia | https://www.amazon.com/dp/B0GDQ81QSP | 200 | match | Of Isness & Suchness: A Performed Aporia: Crux, Aeon Timaeus: 9798242215559: Amazon.com: Books |
-| Author page | https://www.amazon.com/stores/author/B0DJ3P61FS | 200 | mismatch | AEON TIMAEUS CRUX: books, biography, latest update |
+| Amazon author page | https://www.amazon.com/stores/author/B0DJ3P61FS | 200 | mismatch | AEON TIMAEUS CRUX: books, biography, latest update |
 | Phainology \| The Black Aperture | https://www.youtube.com/@Phainology | 200 | match | Phainology \| The Black Aperture |
 
 ## Unverified fields
 
-- Phainesis: original formulation
-- Phainesis: PhilArchive date for https://philarchive.org/rec/CRUPIZ
-- Phainology: current definition
-- Phainology: original formulation
-- Zero Ground: attribution
-- Zero Ground: current definition
-- Zero Ground: original formulation
-- Triune Recursion: attribution
-- Triune Recursion: current definition
-- Triune Recursion: original formulation
-- Coheris: attribution
-- Coheris: current definition
-- Coheris: original formulation
-- Temporis: attribution
-- Temporis: current definition
-- Temporis: original formulation
-- Sympheresis: attribution
-- Sympheresis: current definition
-- Sympheresis: original formulation
-- Crucial Equilibrium: attribution
-- Crucial Equilibrium: current definition
-- Crucial Equilibrium: original formulation
-- Epistemological Wound: attribution
-- Epistemological Wound: current definition
-- Epistemological Wound: original formulation
-- Generative Relation: attribution
-- Generative Relation: current definition
-- Generative Relation: original formulation
-- Externalization Analysis: current definition
-- Externalization Analysis: original formulation
-- Spectrumal Thought: attribution
-- Spectrumal Thought: current definition
-- Spectrumal Thought: original formulation
 - Publication “Phainesis in Zero Ground”: revision date
 - Publication “The Problem of Our Own Understanding”: revision date
 - Publication “The Tyranny of Language”: revision date
@@ -175,13 +149,4 @@ A match means the page’s `og:title` or `<title>` is the stated title, or the s
 - Publication “The Triune Recursion III | The Recursive Condition of Determinate Encounter”: revision date
 - Publication “A Market Before The Market | The Conditions of Assessing African Economic Potential”: revision date
 - Publication “Rising Sun Toward You | Dāo Hé Wáng”: revision date
-- Publication “Phainesis in Zero Ground Showing the Work | On the Dissolution of the Problem of Ontological Grounding”: original publication date
 - Publication “Phainesis in Zero Ground Showing the Work | On the Dissolution of the Problem of Ontological Grounding”: revision date
-
-## Notes on the four mismatches
-
-- ORCID returns HTTP 200. The visible link is the identifier `0009-0003-1738-0265`. The HTML title is only `ORCID`, so the title does not match the identifier. The record itself was read from the public ORCID API.
-- PhilPeople and the PhilArchive record returned HTTP 403 with a bot-challenge title (`Just a moment...`) to this client. An earlier page fetch of PhilPeople showed the heading `Aeon Timaeus Crux`, and a fetch of `https://philarchive.org/rec/CRUPIZ` showed the heading `Phainesis in Zero Ground Showing the Work | On the Dissolution of the Problem of Ontological Grounding`.
-- The Amazon author link is labeled `Author page`. The live page title is `AEON TIMAEUS CRUX: books, biography, latest update`. The URL is the supplied author page; the label is not that title.
-- Every Substack essay URL in the registry returned HTTP 200, and its `og:title` matched the archive title.
-
