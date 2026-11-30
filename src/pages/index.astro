@@ -1,6 +1,9 @@
 ---
 import Base from "../layouts/Base.astro";
 import Constellation from "../components/Constellation.astro";
+import CorpusIndex from "../components/CorpusIndex.astro";
+import { prints, atlasPath } from "../data/atlas.mjs";
+import { publicationByTitle } from "../data/corpus.mjs";
 import {
   pages,
   HOME_SENTENCE,
@@ -13,22 +16,116 @@ import {
 } from "../data/site.mjs";
 
 const meta = pages.home;
+const foundational = publicationByTitle("The Problem of Our Own Understanding");
+const current = publicationByTitle("To Aphane is not To Aphane but —");
+const atlasTitles = ["All Beginnings Presuppose: Appearing", "Externalization Analysis"];
+const atlasFeature = atlasTitles.map((title) => prints.find((print) => print.title === title) || null);
 ---
 
 <Base title={meta.title} description={meta.description} path={meta.path} kind={meta.kind}>
   <div class="wrap">
-    <section class="hero">
+    <section class="hero reveal">
+      <p class="eyebrow">Philosophy · Ontology · Research</p>
       <h1 translate="no">{SITE_NAME}</h1>
-      <div class="rule" aria-hidden="true"></div>
-      <p class="bio">{HOME_SENTENCE}</p>
+      <p class="formulation">
+        An inquiry into <em class="gold">appearing</em>, intelligibility and the conditions of finite understanding.
+      </p>
+      <div class="hero-actions">
+        <a class="action" href="#foundational">Enter the inquiry →</a>
+        <a class="action action-quiet" href="#architecture">Explore the architecture ↓</a>
+      </div>
+      <p class="statement">{HOME_SENTENCE}</p>
     </section>
 
-    <section class="constellation-block" aria-labelledby="concepts-heading">
-      <h2 class="eyebrow" id="concepts-heading">Principal articulations</h2>
+    <section class="band section-research reveal" id="foundational" aria-labelledby="foundational-heading">
+      <p class="section-index">01</p>
+      <h2 id="foundational-heading">Foundational inquiry</h2>
+      {
+        foundational ? (
+          <article class="feature-work">
+            <h3 translate="no">
+              <a href={foundational.url}>{foundational.title}</a>
+            </h3>
+            {foundational.subtitle ? <p class="feature-copy">{foundational.subtitle}</p> : null}
+            <p class="corpus-meta">
+              {foundational.venue}
+              {foundational.originalPublicationDate ? ` · ${foundational.originalPublicationDate}` : ""}
+            </p>
+            <p>
+              <a class="action" href={foundational.url}>Enter the foundational texts →</a>
+            </p>
+          </article>
+        ) : (
+          <p class="feature-copy">Not on record.</p>
+        )
+      }
+    </section>
+
+    <section class="band section-research reveal" id="current-research" aria-labelledby="current-heading">
+      <p class="section-index">02</p>
+      <h2 id="current-heading">Current research</h2>
+      {
+        current ? (
+          <article class="feature-work">
+            <h3 translate="no">
+              <a href={current.url}>{current.title}</a>
+            </h3>
+            {current.subtitle ? <p class="feature-copy">{current.subtitle}</p> : null}
+            <p class="corpus-meta">
+              {current.venue}
+              {current.originalPublicationDate ? ` · ${current.originalPublicationDate}` : ""}
+            </p>
+            <p>
+              <a class="action" href={current.url}>Read the paper →</a>
+            </p>
+          </article>
+        ) : (
+          <p class="feature-copy">Not on record.</p>
+        )
+      }
+    </section>
+
+    <section class="constellation-block band reveal" id="architecture" aria-labelledby="architecture-heading">
+      <p class="section-index">03</p>
+      <h2 id="architecture-heading">The intellectual architecture</h2>
+      <p class="dek">The field. The system. The inquiry.</p>
       <Constellation orbs={conceptOrbs()} edges={conceptEdges} variant="books" />
     </section>
 
-    <section class="band" aria-labelledby="books-heading">
+    <CorpusIndex heading="Corpus" dek="Explore the Corpus." labelledBy="corpus-heading" />
+
+    <section class="band section-atlas reveal" id="visual-atlas" aria-labelledby="atlas-feature-heading">
+      <p class="section-index">04</p>
+      <div class="band-head">
+        <h2 id="atlas-feature-heading">Visual Atlas</h2>
+        <a class="action" href={sitePath("/atlas")}>Enter the Visual Atlas →</a>
+      </div>
+      <p class="dek">The architecture made visible.</p>
+      <ul class="atlas-feature">
+        {
+          atlasFeature.map((print) =>
+            print ? (
+              <li>
+                <a href={sitePath(atlasPath(print))}>
+                  <img src={sitePath(print.thumb)} alt={print.alt} width="480" height={Math.round((480 * print.height) / print.width)} />
+                  <span class="atlas-card-title">{print.title}</span>
+                  <span class="corpus-meta">
+                    {print.provenanceStatus}
+                    {print.publishedAt ? `. ${print.publishedAt.pt}` : ""}
+                  </span>
+                </a>
+              </li>
+            ) : (
+              <li>
+                <p class="feature-copy">Not on record.</p>
+              </li>
+            )
+          )
+        }
+      </ul>
+    </section>
+
+    <section class="band section-books reveal" aria-labelledby="books-heading">
       <div class="band-head">
         <h2 id="books-heading">Books</h2>
         <a class="text-link" href={sitePath("/books")}>All five</a>
