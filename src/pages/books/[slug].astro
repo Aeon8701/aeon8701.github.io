@@ -1,7 +1,7 @@
 ---
 import Base from "../../layouts/Base.astro";
 import AtlasLinks from "../../components/AtlasLinks.astro";
-import { books, bookPath, formatPublished, sitePath, splitTitle, SITE_NAME, PERSON_NAME } from "../../data/site.mjs";
+import { books, bookPath, sitePath, splitTitle, SITE_NAME, PERSON_NAME } from "../../data/site.mjs";
 
 export function getStaticPaths() {
   return books.map((book) => ({
@@ -35,8 +35,6 @@ const path = bookPath(book);
       <span class={`sphere mark tone-${book.tone}`} aria-hidden="true"></span>
       <div>
         <p class="book-meta">
-          <time datetime={book.datePublished}>{formatPublished(book.datePublished)}</time>
-          <span aria-hidden="true">·</span>
           <span>ISBN <span translate="no">{book.isbn}</span></span>
         </p>
         <p class="book-pub">{SITE_NAME}</p>

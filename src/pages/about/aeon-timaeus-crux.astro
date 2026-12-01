@@ -268,8 +268,6 @@ function sameAttestation(a, b) {
           books.map((book) => (
             <li>
               <a href={sitePath(bookPath(book))} translate="no">{book.title}</a>
-              {" "}
-              <time datetime={book.datePublished}>({book.datePublished.slice(0, 4)})</time>
             </li>
           ))
         }

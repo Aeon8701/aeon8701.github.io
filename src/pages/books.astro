@@ -8,7 +8,6 @@ import {
   bookEdges,
   bookOrbs,
   bookPath,
-  formatPublished,
   sitePath,
   splitTitle,
 } from "../data/site.mjs";
@@ -42,8 +41,6 @@ const meta = pages.books;
                   </a>
                 </h2>
                 <p class="book-meta">
-                  <time datetime={book.datePublished}>{formatPublished(book.datePublished)}</time>
-                  <span aria-hidden="true">·</span>
                   <span>ISBN <span translate="no">{book.isbn}</span></span>
                 </p>
                 <p>
