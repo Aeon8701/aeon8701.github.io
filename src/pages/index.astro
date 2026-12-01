@@ -1,39 +1,139 @@
 ---
 import Base from "../layouts/Base.astro";
-import Constellation from "../components/Constellation.astro";
+import ArchitectureDiagram from "../components/ArchitectureDiagram.astro";
+import CorpusIndex from "../components/CorpusIndex.astro";
+import { prints, atlasPath, atlasStatusLine } from "../data/atlas.mjs";
 import {
-  pages,
-  HOME_SENTENCE,
-  SITE_NAME,
-  books,
-  conceptEdges,
-  conceptOrbs,
-  sitePath,
-  bookPath,
-} from "../data/site.mjs";
+  FEATURED_PUBLICATION_ID,
+  REFERENCE_LINE,
+  START_HERE_TITLES,
+  featuredMeta,
+  publicationById,
+  publicationByTitle,
+} from "../data/corpus.mjs";
+import { pages, HOME_SENTENCE, SITE_NAME, books, sitePath, bookPath } from "../data/site.mjs";
 
 const meta = pages.home;
+const featured = publicationById(FEATURED_PUBLICATION_ID);
+const featuredLine = featured?.subtitle?.includes(REFERENCE_LINE) ? REFERENCE_LINE : "";
+const featuredStamp = featuredMeta(featured);
+const startHere = START_HERE_TITLES.map((title, index) => {
+  const item = publicationByTitle(title);
+  return item ? { ...item, number: String(index + 1).padStart(2, "0") } : null;
+});
+const atlasTitles = ["All Beginnings Presuppose: Appearing", "Externalization Analysis"];
+const atlasFeature = atlasTitles.map((title) => prints.find((print) => print.title === title) || null);
 ---
 
 <Base title={meta.title} description={meta.description} path={meta.path} kind={meta.kind}>
   <div class="wrap">
-    <section class="hero">
-      <h1 translate="no">{SITE_NAME}</h1>
-      <div class="rule" aria-hidden="true"></div>
-      <p class="bio">{HOME_SENTENCE}</p>
+    <section class="hero section-philosophy">
+      <p class="eyebrow">Philosophy / Ontology / Research</p>
+      <h1 class="hero-title" translate="no">
+        <span class="vh">{SITE_NAME}.</span>
+        <span class="hero-lines" aria-hidden="true">
+          <span>The Open-</span>
+          <span class="ground">Ground</span>
+          <span class="society">Society.</span>
+        </span>
+      </h1>
+      <p class="hero-dek">An inquiry into appearing, intelligibility and the conditions of finite understanding.</p>
+      <div class="hero-actions">
+        <a class="mint-button" href="#start-here">Enter the inquiry →</a>
+        <a class="lavender-link" href="#architecture">Explore the architecture ↓</a>
+      </div>
     </section>
 
-    <section class="constellation-block" aria-labelledby="concepts-heading">
-      <h2 class="eyebrow" id="concepts-heading">Principal articulations</h2>
-      <Constellation orbs={conceptOrbs()} edges={conceptEdges} variant="books" />
+    <section class="band section-research" id="featured-research" aria-labelledby="featured-heading">
+      <div class="split-label">
+        <p>Featured research</p>
+        <p class="split-aside">Phainology</p>
+      </div>
+      {
+        featured ? (
+          <article class="research-card">
+            {featuredStamp ? <p class="card-kicker">{featuredStamp}</p> : null}
+            <h2 id="featured-heading" class="lavender-title" translate="no">
+              <a href={featured.url}>{featured.title}</a>
+            </h2>
+            {featuredLine ? <p class="feature-copy">{featuredLine}</p> : null}
+            <hr />
+            <p>
+              <a class="card-link" href={featured.url}>Read the paper →</a>
+            </p>
+          </article>
+        ) : (
+          <p class="feature-copy">Not on record.</p>
+        )
+      }
     </section>
 
-    <section class="band" aria-labelledby="books-heading">
+    <section class="band section-architecture" id="architecture" aria-labelledby="architecture-heading">
+      <p class="eyebrow">The intellectual architecture</p>
+      <h2 id="architecture-heading">The field. The system. The inquiry.</h2>
+      <p class="diagram-note">A navigational diagram, not a formal derivation.</p>
+      <ArchitectureDiagram />
+    </section>
+
+    <section class="band section-start" id="start-here" aria-labelledby="start-heading">
+      <p class="eyebrow">Start here</p>
+      <h2 id="start-heading">Foundational reading</h2>
+      <p class="hero-dek">Begin the inquiry.</p>
+      <ol class="start-list">
+        {
+          startHere.map((item) =>
+            item ? (
+              <li>
+                <a href={item.url}>
+                  <span class="corpus-number">{item.number}</span>
+                  <span>
+                    <span class="index-title" translate="no">{item.title}</span>
+                    {item.subtitle ? <span class="descriptor">{item.subtitle}</span> : null}
+                  </span>
+                </a>
+              </li>
+            ) : (
+              <li><p class="feature-copy">Not on record.</p></li>
+            )
+          )
+        }
+      </ol>
+    </section>
+
+    <CorpusIndex kicker="Corpus / Index" heading="Explore the Corpus." labelledBy="corpus-heading" preview />
+
+    <section class="band section-atlas" id="visual-atlas" aria-labelledby="atlas-feature-heading">
+      <p class="eyebrow">Visual Atlas</p>
+      <h2 id="atlas-feature-heading">The Architecture Made Visible.</h2>
+      <ul class="atlas-tiles">
+        {
+          atlasFeature.map((print) =>
+            print ? (
+              <li>
+                <a href={sitePath(atlasPath(print))}>
+                  <img src={sitePath(print.thumb)} alt="" width="480" height={Math.round((480 * print.height) / print.width)} />
+                  <span class="tile-title">{print.title}</span>
+                  {atlasStatusLine(print) ? <span class="corpus-meta">{atlasStatusLine(print)}</span> : null}
+                </a>
+              </li>
+            ) : (
+              <li><p class="feature-copy">Not on record.</p></li>
+            )
+          )
+        }
+      </ul>
+      <p><a class="atlas-enter" href={sitePath("/atlas")}>Enter the Visual Atlas →</a></p>
+    </section>
+
+    <section class="band section-record" aria-label="Approved identification">
+      <p class="statement">{HOME_SENTENCE}</p>
+    </section>
+
+    <section class="band section-books" aria-labelledby="books-heading">
       <div class="band-head">
         <h2 id="books-heading">Books</h2>
         <a class="text-link" href={sitePath("/books")}>All five</a>
       </div>
-      <p class="band-note">Published by {SITE_NAME}.</p>
       <ol class="index-list">
         {
           books.map((book) => (

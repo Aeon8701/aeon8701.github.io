@@ -17,3 +17,13 @@ export function seriesPrints() {
 export function unverifiedPrints() {
   return prints.filter((print) => print.provenanceStatus === "Unverified");
 }
+
+export function atlasStatusLine(print) {
+  if (print.provenanceStatus === "Verified" && String(print.publishedAt?.pt || "").startsWith("Jul 29, 2026")) {
+    return "Dated artifact · published Jul 29, 2026";
+  }
+  if (print.provenanceStatus === "Unverified" && !print.publishedAt) {
+    return "Undated illustration · publication date unverified";
+  }
+  return "";
+}

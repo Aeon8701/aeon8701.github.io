@@ -12,8 +12,23 @@ const current = bare(Astro.url.pathname);
 
 <header class="site-header">
   <div class="wrap header-bar">
-    <a class="wordmark" href={sitePath("/")} translate="no">{SITE_NAME}</a>
-    <nav class="nav" aria-label="Primary">
+    <a class="wordmark" href={sitePath("/")} translate="no">
+      <svg class="mark" viewBox="0 0 48 22" aria-hidden="true">
+        <g fill="none" stroke="currentColor" stroke-width="1.35">
+          <circle cx="11" cy="11" r="6.2"></circle>
+          <circle cx="24" cy="11" r="6.2"></circle>
+          <circle cx="37" cy="11" r="6.2"></circle>
+        </g>
+      </svg>
+      <span>{SITE_NAME}</span>
+    </a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">
+      <span class="vh">Menu</span>
+      <svg viewBox="0 0 24 16" aria-hidden="true">
+        <path d="M1 1.5h22M1 8h22M1 14.5h22"></path>
+      </svg>
+    </button>
+    <nav class="nav" id="primary-nav" aria-label="Primary">
       {
         nav.map((item) => (
           <a href={item.href} aria-current={bare(item.href) === current ? "page" : undefined}>
@@ -24,3 +39,22 @@ const current = bare(Astro.url.pathname);
     </nav>
   </div>
 </header>
+<script>
+  const button = document.querySelector(".menu-toggle");
+  const menu = document.getElementById("primary-nav");
+  if (button && menu) {
+    function setOpen(open) {
+      button.setAttribute("aria-expanded", open ? "true" : "false");
+      menu.classList.toggle("is-open", open);
+    }
+    button.addEventListener("click", () => {
+      setOpen(button.getAttribute("aria-expanded") !== "true");
+    });
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && button.getAttribute("aria-expanded") === "true") {
+        setOpen(false);
+        button.focus();
+      }
+    });
+  }
+</script>

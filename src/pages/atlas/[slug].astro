@@ -1,6 +1,6 @@
 ---
 import Base from "../../layouts/Base.astro";
-import { prints, atlasPath } from "../../data/atlas.mjs";
+import { prints, atlasPath, atlasStatusLine } from "../../data/atlas.mjs";
 import { sitePath } from "../../data/site.mjs";
 
 export function getStaticPaths() {
@@ -48,6 +48,7 @@ const image = {
         </a>
         <figcaption>
           <p>{print.title}{print.printedSubtitle ? `. ${print.printedSubtitle}` : ""}</p>
+          {atlasStatusLine(print) ? <p>{atlasStatusLine(print)}</p> : null}
           <p>{print.philosophicalStatus}.</p>
           <p><a href={sitePath(print.master)}>Full-resolution original</a></p>
         </figcaption>
@@ -61,12 +62,27 @@ const image = {
         const dialog = document.querySelector("[data-lightbox]");
         const close = dialog && dialog.querySelector("[data-lightbox-close]");
         if (opener && dialog) {
+          let returnFocus = null;
+          function openDialog() {
+            returnFocus = document.activeElement;
+            dialog.showModal();
+            if (close) close.focus();
+          }
           opener.addEventListener("click", (event) => {
             event.preventDefault();
-            dialog.showModal();
+            openDialog();
           });
           if (close) close.addEventListener("click", () => dialog.close());
-          if (new URLSearchParams(location.search).has("lightbox")) dialog.showModal();
+          dialog.addEventListener("close", () => {
+            if (returnFocus && returnFocus.focus) returnFocus.focus();
+          });
+          dialog.addEventListener("keydown", (event) => {
+            if (event.key === "Escape") {
+              event.preventDefault();
+              dialog.close();
+            }
+          });
+          if (new URLSearchParams(location.search).has("lightbox")) openDialog();
         }
       </script>
     </section>

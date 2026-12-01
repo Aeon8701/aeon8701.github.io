@@ -1,7 +1,7 @@
 ---
 import Base from "../../layouts/Base.astro";
 import { pages, sitePath } from "../../data/site.mjs";
-import { seriesPrints, unverifiedPrints, atlasPath } from "../../data/atlas.mjs";
+import { seriesPrints, unverifiedPrints, atlasPath, atlasStatusLine } from "../../data/atlas.mjs";
 
 const meta = pages.atlas;
 const series = seriesPrints();
@@ -24,7 +24,7 @@ const unverified = unverifiedPrints();
               <a href={sitePath(atlasPath(print))}>
                 <img src={sitePath(print.thumb)} alt={print.alt} width="480" height={Math.round((480 * print.height) / print.width)} />
                 <span class="atlas-card-title">{print.title}</span>
-                <span class="concept-role">{print.provenanceStatus}. {print.publishedAt.pt}</span>
+                <span class="concept-role">{atlasStatusLine(print)}</span>
               </a>
             </li>
           ))
@@ -41,7 +41,7 @@ const unverified = unverifiedPrints();
               <a href={sitePath(atlasPath(print))}>
                 <img src={sitePath(print.thumb)} alt={print.alt} width="480" height={Math.round((480 * print.height) / print.width)} />
                 <span class="atlas-card-title">{print.title}</span>
-                <span class="concept-role">{print.provenanceStatus}</span>
+                <span class="concept-role">{atlasStatusLine(print)}</span>
               </a>
             </li>
           ))

@@ -3,6 +3,7 @@ import Base from "../layouts/Base.astro";
 import ApprovedBlocks from "../components/ApprovedBlocks.astro";
 import AtlasLinks from "../components/AtlasLinks.astro";
 import Channels from "../components/Channels.astro";
+import CorpusIndex from "../components/CorpusIndex.astro";
 import { pages, registry, ESSAY_TITLE, ESSAY_YEAR } from "../data/site.mjs";
 
 const meta = pages.writing;
@@ -32,6 +33,8 @@ function noteSegments(value) {
         Essays recorded from the publication’s own archive. Titles, subtitles, and dates are copied from that record. A field left blank was not verified.
       </p>
     </header>
+
+    <CorpusIndex heading="Index" labelledBy="index-heading" />
 
     <section class="band" aria-labelledby="articulations-heading">
       <h2 id="articulations-heading">Articulations</h2>

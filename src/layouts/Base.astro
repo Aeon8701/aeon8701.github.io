@@ -3,8 +3,11 @@ import "../styles/global.css";
 import "@fontsource/cormorant-garamond/latin-500.css";
 import "@fontsource/cormorant-garamond/latin-500-italic.css";
 import "@fontsource/cormorant-garamond/latin-600.css";
-import "@fontsource/source-serif-4/latin-400.css";
-import "@fontsource/source-serif-4/latin-400-italic.css";
+import "@fontsource/eb-garamond/latin-400.css";
+import "@fontsource/eb-garamond/latin-400-italic.css";
+import "@fontsource/eb-garamond/latin-500.css";
+import "@fontsource/ibm-plex-mono/latin-400.css";
+import "@fontsource/ibm-plex-mono/latin-500.css";
 import Hall from "../components/Hall.astro";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
@@ -28,6 +31,17 @@ interface Props {
 }
 
 const { title, description, path, indexed = true, kind = "page", book = null, image = null } = Astro.props;
+const atmosphere = {
+  home: "philosophy",
+  writing: "corpus",
+  atlas: "atlas",
+  books: "books",
+  book: "books",
+  phainesis: "philosophy",
+  profile: "philosophy",
+  contact: "philosophy",
+  page: "philosophy",
+}[kind] || "philosophy";
 const canonical = absoluteUrl(path);
 const graph = indexed ? jsonLd(buildGraph({ path, title, description, kind, book, image })) : "";
 const imageUrl = image ? absoluteUrl(image.contentUrl) : "";
@@ -42,7 +56,7 @@ const imageUrl = image ? absoluteUrl(image.contentUrl) : "";
     <meta name="description" content={description} />
     <meta name="author" content={PERSON_NAME} />
     <meta name="color-scheme" content="dark" />
-    <meta name="theme-color" content="#050506" />
+    <meta name="theme-color" content="#080809" />
     <meta name="format-detection" content="telephone=no" />
     {
       indexed ? (
@@ -74,7 +88,7 @@ const imageUrl = image ? absoluteUrl(image.contentUrl) : "";
     <!-- Public URL: SITE and BASE. See site.config.mjs and the README. -->
     {indexed && <script is:inline type="application/ld+json" set:html={graph} />}
   </head>
-  <body>
+  <body data-atmosphere={atmosphere}>
     <a class="skip" href="#content">Skip to content</a>
     <Hall />
     <div class="site">
