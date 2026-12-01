@@ -1720,13 +1720,13 @@ body[data-atmosphere="atlas"] .commentary { background: var(--surface); }
   .atlas-grid, .atlas-tiles { grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); }
 }
 @media (max-width: 360px) {
-  .wordmark { font-size: 11px; gap: .4rem; }
+  .wordmark { font-size: 12px; gap: .4rem; }
   .wordmark .mark { width: 1.9rem; }
   .pentagon { --node-size: 3rem; }
   .pentagon-label { font-size: 15px; }
 }
 @media (prefers-reduced-motion: reduce) { .pentagon-node .sphere { animation: none; } }
-@media (prefers-contrast: more) { .hall .ink { opacity: .04; } .pentagon-svg line, .pentagon-svg path { opacity: 1; } }
+@media (prefers-contrast: more) { .pentagon-svg line, .pentagon-svg path { opacity: 1; } }
 @media print {
   .research-card, .atlas-grid a, .atlas-tiles a, .pentagon-label { background: white; color: #111; }
   .pentagon-node, .pentagon-role, .eyebrow, .corpus-meta, .descriptor { color: #111 !important; }
