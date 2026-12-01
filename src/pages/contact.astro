@@ -1,7 +1,7 @@
 ---
 import Base from "../layouts/Base.astro";
 import Channels from "../components/Channels.astro";
-import { pages, SITE_NAME } from "../data/site.mjs";
+import { pages } from "../data/site.mjs";
 
 const meta = pages.contact;
 ---
@@ -9,10 +9,9 @@ const meta = pages.contact;
 <Base title={meta.title} description={meta.description} path={meta.path} kind={meta.kind}>
   <div class="wrap">
     <header class="page-intro">
-      <p class="eyebrow">{SITE_NAME}</p>
       <h1>Contact</h1>
       <p class="lede">
-        Correspondence is through the public channels below. This page has links only, and no contact form.
+        Correspondence is through the public channels below.
       </p>
     </header>
     <Channels />

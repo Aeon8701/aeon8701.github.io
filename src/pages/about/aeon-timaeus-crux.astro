@@ -1,6 +1,7 @@
 ---
 import Base from "../../layouts/Base.astro";
 import AtlasLinks from "../../components/AtlasLinks.astro";
+import { groupAttestations } from "../../data/provenance-display.mjs";
 import {
   pages,
   BIO_LEAD,
@@ -69,12 +70,22 @@ const biographySections = [
   { text: editorial[3], quotes: [passages[5]] },
 ];
 
+// Combine adjacent excerpts only when their registry entry and sources match.
+const biographyGroups = biographySections.map((section) => ({
+  text: section.text,
+  quotes: section.quotes.reduce((groups, quote) => {
+    const previous = groups[groups.length - 1];
+    if (previous && previous.id === quote.id) previous.texts.push(quote.text);
+    else groups.push({ ...quote, texts: [quote.text] });
+    return groups;
+  }, []),
+}));
+
 const timeline = registry.articulations.map((entry) => ({
   id: entry.id,
   name: entry.name,
   substantive: entry.attestations?.earliestSubstantive,
-  documented: entry.attestations?.earliestDocumented,
-  verifiable: entry.attestations?.earliestVerifiable,
+  evidence: groupAttestations(entry.attestations),
 })).filter((row) => row.substantive?.date && row.substantive?.url)
   .sort((a, b) => a.substantive.date.localeCompare(b.substantive.date));
 const groups = [...new Set(timeline.map((row) => row.substantive.date))].map((date) => ({
@@ -103,7 +114,7 @@ function isArchive(url) {
   return url.startsWith("https://philarchive.org/");
 }
 function sameAttestation(a, b) {
-  return a && b && a.date === b.date && a.url === b.url;
+  return a && b && a.date === b.date && a.url === b.url && a.title === b.title;
 }
 ---
 
@@ -117,12 +128,12 @@ function sameAttestation(a, b) {
     <section class="band biography" aria-labelledby="about-undertaking">
       <h2 id="about-undertaking">The philosophical undertaking</h2>
       <div class="prose">
-        {biographySections.map((section) => (
+        {biographyGroups.map((section) => (
           <>
             <p>{section.text}</p>
             {section.quotes.map((quote) => (
               <figure class="registry-excerpt" data-registry-excerpt={quote.id}>
-                <blockquote><p>{quote.text}</p></blockquote>
+                <blockquote>{quote.texts.map((text) => <p>{text}</p>)}</blockquote>
                 <figcaption class="concept-role">
                   <a href={sitePath("/writing/#" + quote.id)}>Approved Registry v2 — {quote.name}</a>
                   <span class="governing-links">
@@ -182,43 +193,47 @@ function sameAttestation(a, b) {
         {groups.map((group) => (
           <li class="development-group">
             <h3 class="development-date"><time datetime={group.date}>{formatPublished(group.date)}</time></h3>
+            {group.rows.some((row) => isArchive(row.substantive.url)) && (
+              <p class="concept-role">PhilArchive sources: dates of substantive evidence, not independently verified original publication dates.</p>
+            )}
+            {group.rows.some((row) => row.substantive.url === archivalRecord.url) && (
+              <p class="concept-role">{archivalRecord.revisionDateNote}</p>
+            )}
             <ul class="plain-list development-rows">
               {group.rows.map((row) => (
                 <li class="development-row" data-articulation={row.id}>
                   <h4><a href={sitePath("/writing/#" + row.id)}>{row.name}</a></h4>
-                  <p class="development-source">
-                    <a href={sourceHref(row.substantive.url)}><cite>{row.substantive.title}</cite></a>
-                    {row.substantive.detail && <span class="concept-role">{row.substantive.detail}</span>}
-                    {isArchive(row.substantive.url) && <span class="concept-role">PhilArchive record; date of substantive evidence, not an independently verified original publication date.</span>}
-                  </p>
-                  {row.substantive.url === archivalRecord.url && (
-                    <p class="concept-role">{archivalRecord.revisionDateNote}</p>
-                  )}
-                  <details class="development-evidence">
-                    <summary>Documented occurrence and publication evidence</summary>
-                    {row.documented?.date && (
-                      <p class="concept-role">
-                        Earliest documented occurrence{row.id === "externalization-analysis" ? " (conceptual ancestry of the operation)" : ""}:{" "}
-                        <time datetime={row.documented.date}>{formatPublished(row.documented.date)}</time>
-                        {" · "}<a href={sourceHref(row.documented.url)}>{row.documented.title}</a>
-                        {row.documented.detail && ` · ${row.documented.detail}`}
-                      </p>
-                    )}
-                    {row.verifiable?.date && (
-                      <p class="concept-role">
-                        {isArchive(row.verifiable.url) ? "Registry's verifiable archival evidence (original publication date not established here)" : "Earliest verifiable publication (registry)"}:{" "}
-                        <time datetime={row.verifiable.date}>{formatPublished(row.verifiable.date)}</time>
-                        {" · "}<a href={sourceHref(row.verifiable.url)}>{row.verifiable.title}</a>
-                        {row.verifiable.detail && ` · ${row.verifiable.detail}`}
-                      </p>
-                    )}
-                  </details>
-                  {row.documented && !sameAttestation(row.documented, row.substantive) && (
-                    <p class="concept-role">
-                      Earlier documented {row.id === "externalization-analysis" ? "conceptual ancestry" : "occurrence"}:{" "}
-                      <a href={sourceHref(row.documented.url)}>{formatPublished(row.documented.date)}</a>
-                    </p>
-                  )}
+                  {row.evidence
+                    .slice()
+                    .sort((a, b) => Number(sameAttestation(b, row.substantive)) - Number(sameAttestation(a, row.substantive)))
+                    .map((source) => (
+                      <div class="development-source">
+                        <p>
+                          {!sameAttestation(source, row.substantive) && source.date && (
+                            <><time datetime={source.date}>{formatPublished(source.date)}</time>{" · "}</>
+                          )}
+                          <a href={sourceHref(source.url)}><cite>{source.title}</cite></a>
+                        </p>
+                        <p class="concept-role">
+                          {source.roles.map((role) =>
+                            role === "Earliest documented occurrence" && row.id === "externalization-analysis"
+                              ? role + " (conceptual ancestry of the operation)"
+                              : role === "Earliest verifiable publication" && isArchive(source.url)
+                                ? "Registry's verifiable archival evidence"
+                                : role
+                          ).join(" · ")}
+                        </p>
+                        {source.details.map((detail) => (
+                          <p class="concept-role">
+                            {source.roles.length > 1 && detail.roles.length !== source.roles.length ? detail.roles.join(" / ") + ": " : ""}
+                            {detail.text}
+                          </p>
+                        ))}
+                        {!sameAttestation(source, row.substantive) && isArchive(source.url) && (
+                          <p class="concept-role">Archival evidence; original publication date not established here.</p>
+                        )}
+                      </div>
+                    ))}
                   {row.id === "externalization-analysis" && (
                     <div class="development-note">
                       <p class="concept-role">Earlier public methodological presentation</p>
@@ -226,7 +241,6 @@ function sameAttestation(a, b) {
                         <a href={methodologyCard.url}>{methodologyCard.source}</a>
                       </p>
                       <p class="concept-role">{methodologyCard.locator}</p>
-                      <p class="concept-role">Formal paper: {row.substantive.detail}.</p>
                     </div>
                   )}
                 </li>
@@ -302,8 +316,7 @@ function sameAttestation(a, b) {
   .development-row h4 { font-size: 1.4rem; font-weight: 500; margin: 0 0 .3rem; }
   .development-row h4 a { color: var(--ink, #eeeae2); }
   .development-row p { margin: .4rem 0; }
-  .development-evidence summary { cursor: pointer; min-height: 44px; padding: .55rem 0; font-size: .9rem; }
-  .development-evidence summary:focus-visible { outline: 2px solid var(--gold, #e4cea7); outline-offset: 3px; }
+  .development-source + .development-source { margin-top: .7rem; }
   .development-note, .development-governing {
     border: 1px solid var(--line, #393640);
     padding: clamp(1rem, 2.5vw, 1.5rem);
