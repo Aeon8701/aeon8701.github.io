@@ -140,7 +140,6 @@ const atlasFeature = atlasTitles.map((title) => prints.find((print) => print.tit
               <a href={sitePath(bookPath(book))}>
                 <span class={`sphere mini tone-${book.tone}`} aria-hidden="true"></span>
                 <span class="index-title" translate="no">{book.title}</span>
-                <time datetime={book.datePublished}>{book.datePublished.slice(0, 4)}</time>
               </a>
             </li>
           ))
