@@ -138,7 +138,7 @@ export const pages = {
   atlas: {
     path: "/atlas",
     title: titled("Visual Atlas"),
-    description: "Original prints, with verified Substack Note dates kept separate from unverified publication dates.",
+    description: "Original philosophical artwork, historical sources and commentary from the Visual Atlas.",
     kind: "atlas",
   },
   writing: {

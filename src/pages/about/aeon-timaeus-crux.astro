@@ -135,7 +135,7 @@ function sameAttestation(a, b) {
               <figure class="registry-excerpt" data-registry-excerpt={quote.id}>
                 <blockquote>{quote.texts.map((text) => <p>{text}</p>)}</blockquote>
                 <figcaption class="concept-role">
-                  <a href={sitePath("/writing/#" + quote.id)}>Approved Registry v2 — {quote.name}</a>
+                  <a href={sitePath("/writing/#" + quote.id)}>Provenance registry — {quote.name}</a>
                   <span class="governing-links">
                     Governing {quote.sources.length === 1 ? "publication" : "publications"}:
                     {" "}
@@ -149,8 +149,7 @@ function sameAttestation(a, b) {
                     ))}
                     {quote.id === "phainology" && (
                       <span class="date-qualification">
-                        Publication inventory records {formatPublished(programInventory.originalPublicationDate)} for {programSource.title};
-                        reconciliation of the date difference is unverified.
+                        The publication inventory gives {formatPublished(programInventory.originalPublicationDate)} for the same work; the dates differ.
                       </span>
                     )}
                   </span>
@@ -219,14 +218,14 @@ function sameAttestation(a, b) {
                             role === "Earliest documented occurrence" && row.id === "externalization-analysis"
                               ? role + " (conceptual ancestry of the operation)"
                               : role === "Earliest verifiable publication" && isArchive(source.url)
-                                ? "Registry's verifiable archival evidence"
+                                ? "Earliest verifiable archival record"
                                 : role
                           ).join(" · ")}
                         </p>
                         {source.details.map((detail) => (
                           <p class="concept-role">
                             {source.roles.length > 1 && detail.roles.length !== source.roles.length ? detail.roles.join(" / ") + ": " : ""}
-                            {detail.text}
+                            {detail.text.replace(/ No verbatim book quotation was supplied\./, "")}
                           </p>
                         ))}
                         {!sameAttestation(source, row.substantive) && isArchive(source.url) && (

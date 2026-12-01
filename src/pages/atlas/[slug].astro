@@ -12,9 +12,10 @@ export function getStaticPaths() {
 
 const { print } = Astro.props;
 const path = atlasPath(print);
-const description = print.publishedAt
-  ? `${print.title}. Published ${print.publishedAt.pt}. Provenance ${print.provenanceStatus}.`
-  : `${print.title}. Publication date unverified.`;
+const publicationDate = print.publishedAt?.pt.match(/^[A-Za-z]+ \d{1,2}, \d{4}/)?.[0];
+const description = publicationDate
+  ? `${print.title}. Original artwork published ${publicationDate}.`
+  : `${print.title}. Original artwork in the Visual Atlas.`;
 const image = {
   name: print.title,
   description,
@@ -88,32 +89,17 @@ const image = {
     <section class="band" aria-labelledby="provenance-heading">
       <h2 id="provenance-heading">Historical provenance</h2>
       <p>
-        Independently documented publication:{" "}
-        {print.publishedAt ? `${print.publishedAt.pt} (${print.publishedAt.utc}).` : "Unverified."}
-        {print.publishedAt && print.provenanceStatus !== "Verified" ? ` Provenance status: ${print.provenanceStatus}.` : ""}
+        {print.publishedAt && publicationDate ? (
+          <>
+            Published <time datetime={print.publishedAt.utc} title={print.publishedAt.pt}>{publicationDate}</time>.
+            {print.provenanceStatus !== "Verified" && " Publication date unverified."}
+          </>
+        ) : "Publication date unverified."}
       </p>
-      {
-        print.attestedCreation && (
-          <p>
-            Author attestation: {print.attestedCreation.status}. {print.attestedCreation.statement}.
-          </p>
-        )
-      }
-      <p>Added to the Atlas: {print.addedToAtlas}.</p>
-      {
-        print.notePermalink ? (
-          <p>
-            Substack Note: <a href={print.notePermalink}>{print.notePermalink}</a>
-          </p>
-        ) : null
-      }
-      {
-        print.noteText ? (
-          <blockquote class="note-text">{print.noteText}</blockquote>
-        ) : (
-          <p>No original Note text is recorded in the Atlas.</p>
-        )
-      }
+      {print.notePermalink && (
+        <p><a href={print.notePermalink}>Original Substack Note ↗</a></p>
+      )}
+      {print.noteText && <blockquote class="note-text">{print.noteText}</blockquote>}
       {
         print.relatedEarlier.length > 0 && (
           <ul class="plain-list">
@@ -121,9 +107,9 @@ const image = {
               <li>
                 <a href={item.url}>{item.label}</a>
                 <span class="concept-role">
-                  Posted {item.postedPt} ({item.postedUtc})
-                  {item.editedPt ? `. Edited ${item.editedPt} (${item.editedUtc})` : ""}
-                  . {item.detail}
+                  Posted <time datetime={item.postedUtc} title={item.postedPt}>{item.postedPt.split(/, (?=\d{1,2}:)/)[0]}, {item.postedUtc.slice(0, 4)}</time>.
+                  {item.editedUtc && <> Revised <time datetime={item.editedUtc} title={item.editedPt}>{item.editedPt}</time>.</>}
+                  {" "}{item.detail.replace(/ Body is empty\. Different image\./, " Different artwork.").replace(/ Note c-\d+\./, "").replace(/ Body: Phainology's Research Program Rough Draft\. Not edited\./, "")}
                 </span>
               </li>
             ))}
