@@ -3,14 +3,12 @@ import Base from "../../layouts/Base.astro";
 import AtlasLinks from "../../components/AtlasLinks.astro";
 import {
   pages,
-  BIO_TEXT,
-  ESSAY_TITLE,
-  ESSAY_YEAR,
+  BIO_LEAD,
+  ATTRIBUTION_STATEMENTS,
+  GOVERNING_ARTICULATION,
+  AUTHOR_PATH,
   PERSON_NAME,
-  ALTERNATE_NAMES,
-  ONE_LINER,
   PEN_NAME_NOTE,
-  PUBLISHER,
   concepts,
   books,
   sitePath,
@@ -18,49 +16,43 @@ import {
 } from "../../data/site.mjs";
 
 const meta = pages.author;
-const [asciiName] = ALTERNATE_NAMES;
-const [beforeEssay, afterEssay] = BIO_TEXT.split(ESSAY_TITLE);
+if (!GOVERNING_ARTICULATION) throw new Error("Missing Third Articulation registry record");
 ---
 
 <Base title={meta.title} description={meta.description} path={meta.path} kind={meta.kind}>
   <div class="wrap">
     <header class="page-intro">
-      <p class="eyebrow">{PUBLISHER}</p>
       <h1 translate="no">{PERSON_NAME}</h1>
-      <p class="lede">{ONE_LINER}</p>
+      <p class="lede">{BIO_LEAD}</p>
     </header>
-
-    <div class="prose">
-      <p>
-        {beforeEssay}<cite translate="no">{ESSAY_TITLE}</cite>{afterEssay}
-      </p>
-    </div>
-
-    <dl class="facts">
-      <dt>Founder of</dt>
-      <dd>{PUBLISHER}</dd>
-      <dt>Essays</dt>
-      <dd>The Open Ontology essays</dd>
-      <dt>Canonical statement</dt>
-      <dd><cite translate="no">{ESSAY_TITLE}</cite> ({ESSAY_YEAR})</dd>
-    </dl>
 
     <section class="band" aria-labelledby="about-contributions">
       <h2 id="about-contributions">Principal philosophical contributions</h2>
-      <p>
-        {PERSON_NAME} originated, introduced, developed, or established the following.
-      </p>
       <ul class="plain-list">
         {
           concepts.map((concept) => (
             <li id={concept.id}>
-              <a href={sitePath(concept.href)}>{concept.name}</a>
-              <span class="concept-role">{concept.contributionLabel}</span>
+              {
+                concept.href === `${AUTHOR_PATH}#${concept.id}` ? (
+                  <span>{ATTRIBUTION_STATEMENTS[concept.id]}.</span>
+                ) : (
+                  <a href={sitePath(concept.href)}>{ATTRIBUTION_STATEMENTS[concept.id]}.</a>
+                )
+              }
+              {concept.id === "phainesis" && <span class="concept-role">Phainesis is appearing.</span>}
               <AtlasLinks id={concept.id} />
             </li>
           ))
         }
       </ul>
+    </section>
+
+    <section class="band" aria-labelledby="about-governing">
+      <h2 id="about-governing">Governing articulation of Open Ontology</h2>
+      <p>
+        <a href={GOVERNING_ARTICULATION.url}><cite translate="no">{GOVERNING_ARTICULATION.title}</cite></a>
+        <span class="concept-role">{GOVERNING_ARTICULATION.subtitle} · <time datetime={GOVERNING_ARTICULATION.originalPublicationDate}>{GOVERNING_ARTICULATION.originalPublicationDate}</time></span>
+      </p>
     </section>
 
     <section class="band" aria-labelledby="about-books">
@@ -79,7 +71,7 @@ const [beforeEssay, afterEssay] = BIO_TEXT.split(ESSAY_TITLE);
       </ul>
     </section>
 
-    <p class="pen-name" translate="no">{asciiName}</p>
+    <p><a href={sitePath("/contact")}>Scholarly profiles and publication channels →</a></p>
     <p class="pen-name" translate="no">{PEN_NAME_NOTE}</p>
   </div>
 </Base>

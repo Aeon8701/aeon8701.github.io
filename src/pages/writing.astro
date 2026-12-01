@@ -2,12 +2,10 @@
 import Base from "../layouts/Base.astro";
 import ApprovedBlocks from "../components/ApprovedBlocks.astro";
 import AtlasLinks from "../components/AtlasLinks.astro";
-import Channels from "../components/Channels.astro";
 import CorpusIndex from "../components/CorpusIndex.astro";
-import { pages, registry, ESSAY_TITLE, ESSAY_YEAR } from "../data/site.mjs";
+import { pages, registry, sitePath } from "../data/site.mjs";
 
 const meta = pages.writing;
-const essays = registry.publications.filter((item) => item.venue === "Substack");
 
 const APHANE_TITLE = "To Aphane is not To Aphane but —";
 const APHANE_URL = "https://aeonthinks.substack.com/p/to-aphane-is-not-to-aphane-but";
@@ -34,7 +32,9 @@ function noteSegments(value) {
       </p>
     </header>
 
-    <CorpusIndex heading="Index" labelledBy="index-heading" />
+    <div id="essays-heading">
+      <CorpusIndex heading="Index" labelledBy="index-heading" />
+    </div>
 
     <section class="band" aria-labelledby="articulations-heading">
       <h2 id="articulations-heading">Articulations</h2>
@@ -134,31 +134,6 @@ function noteSegments(value) {
       }
     </section>
 
-    <section class="band" aria-labelledby="essays-heading">
-      <h2 id="essays-heading">Essays</h2>
-      <p class="band-note">
-        Canonical statement named on this site: <cite>{ESSAY_TITLE}</cite> ({ESSAY_YEAR}). The archive record is listed with the other essays.
-      </p>
-      <ol class="plain-list">
-        {
-          essays.map((essay) => (
-            <li>
-              <a href={essay.url}><span translate="no">{essay.title}</span></a>
-              {essay.subtitle ? <span class="concept-role">{essay.subtitle}</span> : null}
-              <span class="concept-role">
-                {essay.venue}
-                {essay.originalPublicationDate ? ` · ${essay.originalPublicationDate}` : ""}
-                {essay.revisionDate ? ` · revised ${essay.revisionDate}` : ""}
-              </span>
-            </li>
-          ))
-        }
-      </ol>
-    </section>
-
-    <section class="band" aria-labelledby="channels-heading">
-      <h2 id="channels-heading">Channels</h2>
-      <Channels />
-    </section>
+    <p id="channels-heading"><a href={sitePath("/contact")}>Scholarly profiles and publication channels →</a></p>
   </div>
 </Base>

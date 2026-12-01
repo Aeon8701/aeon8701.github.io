@@ -2,6 +2,7 @@ import { readFile, readdir } from "node:fs/promises";
 import { join } from "node:path";
 import {
   ALTERNATE_NAMES,
+  ATTRIBUTION_STATEMENTS,
   BIO_TEXT,
   ESSAY_TITLE,
   HOME_SENTENCE,
@@ -16,7 +17,9 @@ import {
   books,
   pages,
   profiles,
+  registry,
 } from "../src/data/site.mjs";
+import { corpusEntries, HOMEPAGE_CORPUS_TITLES } from "../src/data/corpus.mjs";
 
 const root = join(import.meta.dirname, "..");
 const dist = join(root, "dist");
@@ -93,7 +96,13 @@ for (const file of htmlFiles) {
   if (/Beaverton|Oregon/i.test(visible) || /Beaverton|Oregon/i.test(html)) {
     fail(`${rel} still mentions a location`);
   }
-  if (/<form[\s>]/i.test(html)) fail(`${rel} contains a form`);
+  const forms = [...html.matchAll(/<form\b[^>]*>/gi)];
+  if (rel === "/index.html") {
+    if (forms.length !== 1 || !forms[0][0].includes('method="get"') ||
+        !forms[0][0].includes('action="/writing/#index-heading"')) {
+      fail("Homepage must have only the GET corpus search form");
+    }
+  } else if (forms.length) fail(`${rel} contains an unexpected form`);
   if (/goodreads/i.test(html)) fail(`${rel} mentions Goodreads`);
   if (/mailto:/i.test(html)) fail(`${rel} contains a mailto link`);
 
@@ -131,8 +140,13 @@ for (const file of htmlFiles) {
 
   if (data["@context"] !== "https://schema.org") fail(`${rel} @context is not https://schema.org`);
   const people = findAll(data, (node) => typesOf(node).includes("Person") && node.name === PERSON_NAME);
-  if (people.length === 0) fail(`${rel} missing Person ${PERSON_NAME}`);
-  const person = people.find((node) => node["@id"] === IDS.person) ?? people[0];
+  const isAuthorProfile = rel.endsWith(join("about", "aeon-timaeus-crux", "index.html"));
+  if (isAuthorProfile && people.length !== 1) fail(`${rel} must define exactly one full Person`);
+  if (!isAuthorProfile && findAll(data, (node) => typesOf(node).includes("Person")).length) {
+    fail(`${rel} repeats the full Person node`);
+  }
+  if (!findAll(data, (node) => node["@id"] === IDS.person).length) fail(`${rel} missing stable Person reference`);
+  const person = people.find((node) => node["@id"] === IDS.person);
   if (person) {
     const names = person.alternateName;
     if (!Array.isArray(names) || ALTERNATE_NAMES.some((name) => !names.includes(name))) {
@@ -215,12 +229,68 @@ if (aboutPath) {
   if (/TODO|Portrait placeholder|Extended biography|An approved portrait/i.test(aboutVisible)) {
     fail("About page still shows a placeholder");
   }
+  for (const attribution of Object.values(ATTRIBUTION_STATEMENTS)) {
+    if (!aboutVisible.includes(attribution)) fail(`About missing approved attribution: ${attribution}`);
+  }
+  if (!aboutVisible.includes("Phainesis is appearing.")) fail("About missing governing Phainesis formulation");
+  if (aboutVisible.split(ESSAY_TITLE).length - 1 !== 1) fail("About must show the full Third Articulation title once");
   const notes = aboutVisible.split(PEN_NAME_NOTE).length - 1;
   if (notes !== 1) fail(`About page should show the pen-name note once, found ${notes}`);
 }
 if (contactPath && /TODO|placeholder/i.test(visibleText(await readFile(contactPath, "utf8")))) {
   fail("Contact page still shows a placeholder");
 }
+
+// Source and rendered parity checks protect the consolidated inventory.
+const entries = corpusEntries();
+const essays = registry.publications.filter((item) => item.venue === "Substack");
+for (const essay of essays) {
+  const matches = entries.filter((entry) => entry.id === essay.id);
+  const entry = matches[0];
+  if (matches.length !== 1 || entry.title !== essay.title ||
+      entry.subtitle !== (essay.subtitle || "") ||
+      entry.sortDate !== essay.originalPublicationDate || entry.url !== essay.url) {
+    fail("Corpus record parity mismatch: " + essay.id);
+  }
+  if (essay.revisionDate) fail("Corpus needs revision date support for: " + essay.id);
+}
+
+function decodeHtml(value) {
+  const named = { amp: "&", quot: '"', apos: "'", lt: "<", gt: ">", nbsp: " " };
+  return value.replace(/&(#x[0-9a-f]+|#\d+|amp|quot|apos|lt|gt|nbsp);/gi, (_, key) => {
+    if (key.startsWith("#x")) return String.fromCodePoint(parseInt(key.slice(2), 16));
+    if (key.startsWith("#")) return String.fromCodePoint(Number(key.slice(1)));
+    return named[key] ?? _;
+  });
+}
+function corpusRows(html) {
+  return [...html.matchAll(/<details\b([^>]*\bdata-corpus-row\b[^>]*)>([\s\S]*?)<\/details>/gi)].map(([, attrs, body]) => ({
+    id: decodeHtml(attrs.match(/\bdata-id="([^"]*)"/)?.[1] || ""),
+    date: decodeHtml(attrs.match(/\bdata-date="([^"]*)"/)?.[1] || ""),
+    title: decodeHtml(body.match(/<span\b[^>]*class="index-title"[^>]*>([\s\S]*?)<\/span>/)?.[1] || ""),
+    subtitle: decodeHtml(body.match(/<div\b[^>]*class="corpus-panel"[^>]*>\s*<p>([\s\S]*?)<\/p>/)?.[1] || ""),
+    url: decodeHtml(body.match(/<a\b[^>]*href="([^"]*)"[^>]*>Read/)?.[1] || ""),
+  }));
+}
+const homepageRows = corpusRows(home);
+if (homepageRows.length !== HOMEPAGE_CORPUS_TITLES.length ||
+    homepageRows.some((row, i) => row.title !== HOMEPAGE_CORPUS_TITLES[i])) {
+  fail("Homepage must server-render exactly the selected six corpus records in order");
+}
+const writing = await readFile(join(dist, "writing", "index.html"), "utf8");
+const writingRows = corpusRows(writing);
+if (writingRows.length !== entries.length) fail("Rendered Corpus record count mismatch");
+for (const entry of entries) {
+  const matches = writingRows.filter((row) => row.id === entry.id);
+  const row = matches[0];
+  if (matches.length !== 1 || row.title !== entry.title || row.subtitle !== entry.subtitle ||
+      row.date !== entry.date || row.url !== entry.url) fail("Rendered Corpus mismatch: " + entry.id);
+}
+if (writing.includes('aria-labelledby="essays-heading"') || writing.includes('aria-labelledby="channels-heading"')) {
+  fail("Writing still includes a duplicate Essays or Channels section");
+}
+if (books.some((book, i) => i && books[i - 1].datePublished > book.datePublished)) fail("Books are not in chronological order");
+console.log("Corpus parity: " + essays.length + " former essay records; " + entries.length + " index records.");
 
 const robots = await readFile(join(dist, "robots.txt"), "utf8");
 if (!robots.includes(`Sitemap: ${absoluteUrl("/sitemap.xml")}`)) fail("robots.txt sitemap URL is wrong");

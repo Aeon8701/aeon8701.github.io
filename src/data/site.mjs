@@ -71,13 +71,20 @@ export const ESSAY_TITLE = "Open Ontology | Phainesis and the Architecture of Ze
 export const ESSAY_YEAR = "2026";
 export const PEN_NAME_NOTE = "Æon Timæus Crux is the pen name of Richard Roberson.";
 
-export const BIO_LEAD =
-  "Æon Timæus Crux is an independent philosopher and author, founder of The Open-Ground Society, creator of Perpetualism and Phainology, and author of the Open Ontology essays.";
-
-export const BIO_TEXT = `${BIO_LEAD} The canonical statement is ${ESSAY_TITLE} (${ESSAY_YEAR}).`;
-
-export const PERSON_DESCRIPTION =
-  "Independent philosopher and author. Creator of Perpetualism and Phainology. Author of the Open Ontology essays. Founder of The Open-Ground Society.";
+// Approved public-facing attributions; keep the provenance registry unchanged.
+export const ATTRIBUTION_STATEMENTS = Object.freeze({
+  "perpetualism": "Perpetualism originated by Æon Timæus Crux",
+  "phainesis": "Phainesis philosophically introduced and developed by Æon Timæus Crux within Perpetualism",
+  "open-ontology": "Open Ontology developed by Æon Timæus Crux",
+  "phainology": "Phainology is the research program established by Æon Timæus Crux",
+  "externalization-analysis": "Externalization Analysis is the methodology developed by Æon Timæus Crux"
+});
+export const BIO_LEAD = `${ONE_LINER} Founder of ${SITE_NAME}.`;
+export const BIO_TEXT = `${BIO_LEAD} ${Object.values(ATTRIBUTION_STATEMENTS).join(". ")}. Phainesis is appearing.`;
+export const PERSON_DESCRIPTION = BIO_TEXT;
+export const GOVERNING_ARTICULATION = registry.publications.find(
+  (item) => item.title === ESSAY_TITLE && item.subtitle === "Third Articulation",
+);
 
 export const HOME_SENTENCE =
   "Æon Timæus Crux is an independent philosopher and author, founder of The Open-Ground Society, originator of Perpetualism and the philosophical articulation of Phainesis, developer of Open Ontology, and founder of the Phainological Research Program.";
@@ -118,7 +125,7 @@ export const pages = {
     path: "/writing",
     title: titled("Writing & Media"),
     description:
-      "Writing and media by Æon Timæus Crux: the Open Ontology essays, PhilPeople, Substack, ORCID, and the YouTube channel Phainology | The Black Aperture.",
+      "Publication index and intellectual provenance registry for Æon Timæus Crux.",
     kind: "writing",
   },
   author: {
@@ -131,7 +138,7 @@ export const pages = {
     path: PHAINESIS_PATH,
     title: titled("Phainesis"),
     description:
-      "Phainesis is appearing. Philosophical articulation originated by Æon Timæus Crux within Perpetualism.",
+      `Phainesis is appearing. ${ATTRIBUTION_STATEMENTS.phainesis}.`,
     kind: "phainesis",
   },
   contact: {
@@ -218,7 +225,7 @@ export const concepts = [
     id: "phainesis",
     name: "Phainesis",
     role: "Philosophically introduced and developed by Æon Timæus Crux within Perpetualism",
-    functionLabel: "Appearing",
+    functionLabel: "Phainesis is appearing",
     contributionLabel: "Philosophically introduced and developed within Perpetualism",
     tone: "mauve",
     href: PHAINESIS_PATH,
@@ -294,7 +301,7 @@ export const conceptEdges = [
   ["open-ontology", "externalization-analysis", true],
 ];
 
-/** Listed in the supplied order, not resorted. */
+/** Published volumes in ascending publication chronology; orb coordinates are retained. */
 export const books = [
   {
     id: "the-gestalt-shift",
@@ -381,7 +388,7 @@ export const books = [
     delay: "-7s",
     dur: "10.5s",
   },
-];
+].sort((a, b) => a.datePublished.localeCompare(b.datePublished));
 
 export const bookEdges = [
   ["the-gestalt-shift", "the-relational-constant", false],
@@ -529,7 +536,11 @@ export function buildGraph({ path, title, description, kind = "page", book = nul
       url: ROOT_URL,
       founder: { "@id": IDS.person },
     },
-    {
+  ];
+  // Define the Person only on the canonical author profile. Other graphs
+  // keep the same stable @id in their founder/author/creator references.
+  if (kind === "profile") {
+    graph.push({
       "@type": "Person",
       "@id": IDS.person,
       name: PERSON_NAME,
@@ -538,12 +549,12 @@ export function buildGraph({ path, title, description, kind = "page", book = nul
       description: BIO_TEXT,
       url: absoluteUrl(AUTHOR_PATH),
       sameAs: sameAsLinks,
-    },
-  ];
+    });
+  }
 
   const includeConcepts = kind === "home" || kind === "profile";
   const includeAllBooks = kind === "home" || kind === "books" || kind === "profile";
-  const includeMedia = kind === "writing" || kind === "contact" || kind === "profile";
+  const includeMedia = kind === "contact" || kind === "profile";
 
   if (includeConcepts || kind === "phainesis") {
     graph.push(lexiconNode());
