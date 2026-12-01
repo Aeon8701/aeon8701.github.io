@@ -554,7 +554,7 @@ export function buildGraph({ path, title, description, kind = "page", book = nul
 
   const includeConcepts = kind === "home" || kind === "profile";
   const includeAllBooks = kind === "home" || kind === "books" || kind === "profile";
-  const includeMedia = kind === "contact" || kind === "profile";
+  const includeMedia = kind === "writing" || kind === "contact" || kind === "profile";
 
   if (includeConcepts || kind === "phainesis") {
     graph.push(lexiconNode());
