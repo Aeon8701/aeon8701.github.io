@@ -20,6 +20,7 @@ import {
   registry,
 } from "../src/data/site.mjs";
 import { corpusEntries, HOMEPAGE_CORPUS_TITLES } from "../src/data/corpus.mjs";
+import { groupAttestations } from "../src/data/provenance-display.mjs";
 
 const root = join(import.meta.dirname, "..");
 const dist = join(root, "dist");
@@ -241,6 +242,24 @@ if (contactPath && /TODO|placeholder/i.test(visibleText(await readFile(contactPa
   fail("Contact page still shows a placeholder");
 }
 
+// Presentation grouping must preserve every role, title, date, URL and detail.
+for (const articulation of registry.articulations) {
+  const grouped = groupAttestations(articulation.attestations);
+  for (const [key, role] of [
+    ["earliestDocumented", "Earliest documented occurrence"],
+    ["earliestSubstantive", "Earliest substantive formulation"],
+    ["earliestVerifiable", "Earliest verifiable publication"],
+  ]) {
+    const source = articulation.attestations?.[key];
+    if (!source?.title) continue;
+    const matches = grouped.filter((item) => item.date === source.date &&
+      item.url === source.url && item.title === source.title && item.roles.includes(role));
+    if (matches.length !== 1 || (source.detail && !matches[0].details.some(
+      (detail) => detail.text === source.detail && detail.roles.includes(role)))) {
+      fail("Attestation presentation parity mismatch: " + articulation.id + " / " + key);
+    }
+  }
+}
 // Source and rendered parity checks protect the consolidated inventory.
 const entries = corpusEntries();
 const essays = registry.publications.filter((item) => item.venue === "Substack");

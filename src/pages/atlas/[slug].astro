@@ -1,6 +1,6 @@
 ---
 import Base from "../../layouts/Base.astro";
-import { prints, atlasPath, atlasStatusLine } from "../../data/atlas.mjs";
+import { prints, atlasPath } from "../../data/atlas.mjs";
 import { sitePath } from "../../data/site.mjs";
 
 export function getStaticPaths() {
@@ -47,8 +47,6 @@ const image = {
           />
         </a>
         <figcaption>
-          <p>{print.title}{print.printedSubtitle ? `. ${print.printedSubtitle}` : ""}</p>
-          {atlasStatusLine(print) ? <p>{atlasStatusLine(print)}</p> : null}
           <p>{print.philosophicalStatus}.</p>
           <p><a href={sitePath(print.master)}>Full-resolution original</a></p>
         </figcaption>
@@ -89,10 +87,10 @@ const image = {
 
     <section class="band" aria-labelledby="provenance-heading">
       <h2 id="provenance-heading">Historical provenance</h2>
-      <p>Provenance status: {print.provenanceStatus}.</p>
       <p>
         Independently documented publication:{" "}
         {print.publishedAt ? `${print.publishedAt.pt} (${print.publishedAt.utc}).` : "Unverified."}
+        {print.publishedAt && print.provenanceStatus !== "Verified" ? ` Provenance status: ${print.provenanceStatus}.` : ""}
       </p>
       {
         print.attestedCreation && (
@@ -113,7 +111,7 @@ const image = {
         print.noteText ? (
           <blockquote class="note-text">{print.noteText}</blockquote>
         ) : (
-          <p>Image only.</p>
+          <p>No original Note text is recorded in the Atlas.</p>
         )
       }
       {

@@ -119,9 +119,7 @@ const displayedEntries = preview ? previewEntries : entries;
               {entry.venue}
               {` · ${entry.date}`}
               {entry.dateNote ? ` · ${entry.dateNote}` : ""}
-              {` · ${entry.type}`}
-              {entry.domains.length ? ` · ${entry.domains.join(" · ")}` : ""}
-              {entry.affiliations.length ? ` · ${entry.affiliations.join(" · ")}` : ""}
+              {entry.domains.length ? ` · ${entry.type}` : ""}
             </p>
             <p><a href={entry.url}>Read →</a></p>
           </div>

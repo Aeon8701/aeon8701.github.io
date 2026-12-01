@@ -3,7 +3,6 @@ import Base from "../layouts/Base.astro";
 import Constellation from "../components/Constellation.astro";
 import {
   pages,
-  PUBLISHER,
   PERSON_NAME,
   books,
   bookEdges,
@@ -20,12 +19,12 @@ const meta = pages.books;
 <Base title={meta.title} description={meta.description} path={meta.path} kind={meta.kind}>
   <div class="wrap">
     <header class="page-intro">
-      <p class="eyebrow">{PUBLISHER}</p>
       <h1>Books</h1>
       <p class="lede">Five books by {PERSON_NAME}.</p>
     </header>
 
-    <Constellation orbs={bookOrbs()} edges={bookEdges} variant="books" />
+    <p class="diagram-note">Select a volume to explore its bibliographic record.</p>
+    <Constellation orbs={bookOrbs().map((orb) => ({ ...orb, href: `#${orb.id}` }))} edges={bookEdges} variant="books" />
 
     <div class="books">
       {
@@ -47,7 +46,6 @@ const meta = pages.books;
                   <span aria-hidden="true">·</span>
                   <span>ISBN <span translate="no">{book.isbn}</span></span>
                 </p>
-                <p class="book-pub">{PUBLISHER}</p>
                 <p>
                   <a class="amazon" href={book.amazon} rel="noopener noreferrer" target="_blank">
                     Amazon
