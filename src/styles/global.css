@@ -1732,3 +1732,24 @@ body[data-atmosphere="atlas"] .commentary { background: var(--surface); }
   .pentagon-node, .pentagon-role, .eyebrow, .corpus-meta, .descriptor { color: #111 !important; }
   .pentagon-node .sphere { animation: none; }
 }
+
+/* The homepage renders only its selected publications. Search submits
+   a normal GET to the full corpus, including when JavaScript is disabled. */
+.corpus-preview-search {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+.corpus-preview-search .corpus-search { flex: 1 1 22rem; min-width: 0; }
+.corpus-preview-search .mint-button {
+  min-height: 48px;
+  border: 1px solid var(--mint);
+  background: var(--mint);
+  color: #102019;
+  cursor: pointer;
+  font-family: var(--mono);
+}
+@media (max-width: 480px) {
+  .corpus-preview-search .corpus-search { flex-basis: 100%; }
+}

@@ -11,18 +11,38 @@ interface Props {
 
 const { heading, kicker = "", labelledBy = "corpus-heading", preview = false } = Astro.props;
 const entries = corpusEntries();
-const previewIds = HOMEPAGE_CORPUS_TITLES.map((title) => entries.find((entry) => entry.title === title)?.id).filter(Boolean);
+const previewEntries = HOMEPAGE_CORPUS_TITLES.map((title) => {
+  const entry = entries.find((record) => record.title === title);
+  if (!entry) throw new Error(`Missing homepage publication: ${title}`);
+  return entry;
+});
+const displayedEntries = preview ? previewEntries : entries;
 ---
 
 <section
   class="band section-corpus"
   data-corpus
   data-preview={preview ? "true" : "false"}
-  data-preview-ids={previewIds.join("|")}
   aria-labelledby={labelledBy}
 >
   {kicker && <p class="eyebrow">{kicker}</p>}
   <h2 id={labelledBy}>{heading}</h2>
+  {
+    preview ? (
+      <form class="corpus-tools corpus-preview-search" role="search" action={sitePath("/writing/#index-heading")} method="get">
+        <label class="corpus-search">
+          <span class="vh">Search the full corpus</span>
+          <span class="search-field">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="10.5" cy="10.5" r="6.25"></circle>
+              <path d="M15.2 15.2 L20 20"></path>
+            </svg>
+            <input type="search" name="q" placeholder="Title, articulation, research domain..." autocomplete="off" />
+          </span>
+        </label>
+        <button class="mint-button" type="submit">Search full corpus →</button>
+      </form>
+    ) : (
   <div class="corpus-tools" role="search">
     <label class="corpus-search">
       <span class="vh">Search</span>
@@ -65,10 +85,12 @@ const previewIds = HOMEPAGE_CORPUS_TITLES.map((title) => entries.find((entry) =>
       )
     }
   </div>
-  <p class="corpus-count" data-corpus-count aria-live="polite">{preview ? `${previewIds.length} entries` : `${entries.length} entries`}</p>
+    )
+  }
+  <p class="corpus-count" data-corpus-count aria-live="polite">{preview ? `${displayedEntries.length} of ${entries.length} entries` : `${entries.length} entries`}</p>
   <div class="corpus-list">
     {
-      entries.map((entry) => (
+      displayedEntries.map((entry) => (
         <details
           class="corpus-row"
           data-corpus-row
@@ -117,7 +139,7 @@ const previewIds = HOMEPAGE_CORPUS_TITLES.map((title) => entries.find((entry) =>
   }
 </section>
 <script>
-  const roots = document.querySelectorAll("[data-corpus]");
+  const roots = document.querySelectorAll('[data-corpus][data-preview="false"]');
   for (const root of roots) {
     const search = root.querySelector("[data-corpus-search]");
     const domainButtons = [...root.querySelectorAll("[data-corpus-domain]")];
@@ -128,8 +150,8 @@ const previewIds = HOMEPAGE_CORPUS_TITLES.map((title) => entries.find((entry) =>
     const rows = [...root.querySelectorAll("[data-corpus-row]")];
     const empty = root.querySelector("[data-corpus-empty]");
     const count = root.querySelector("[data-corpus-count]");
-    const preview = root.dataset.preview === "true";
-    const previewIds = (root.dataset.previewIds || "").split("|").filter(Boolean);
+    const initialQuery = new URLSearchParams(window.location.search).get("q");
+    if (initialQuery !== null) search.value = initialQuery;
     let domain = "All";
     let type = "All";
     let affiliation = "All";
@@ -145,19 +167,13 @@ const previewIds = HOMEPAGE_CORPUS_TITLES.map((title) => entries.find((entry) =>
     }
 
     function orderRows() {
-      const rank = new Map(previewIds.map((id, index) => [id, index]));
       const items = [...rows];
-      const previewDefault = preview && !search.value.trim() && domain === "All" && type === "All" && affiliation === "All";
-      items.sort((a, b) => {
-        if (previewDefault) return (rank.get(a.dataset.id) ?? 99) - (rank.get(b.dataset.id) ?? 99);
-        return byOriginalDate(a, b, sortMode === "newest" ? -1 : 1);
-      });
+      items.sort((a, b) => byOriginalDate(a, b, sortMode === "newest" ? -1 : 1));
       for (const item of items) list.append(item);
     }
 
     function apply() {
       const query = search.value.trim().toLowerCase();
-      const narrowed = Boolean(query) || domain !== "All" || type !== "All" || affiliation !== "All";
       let shown = 0;
       orderRows();
       for (const row of rows) {
@@ -168,8 +184,7 @@ const previewIds = HOMEPAGE_CORPUS_TITLES.map((title) => entries.find((entry) =>
         const typeOk = type === "All" || row.dataset.type === type;
         const affiliationOk = affiliation === "All" || affiliations.includes(affiliation);
         const textOk = !query || text.includes(query);
-        let visible = domainOk && typeOk && affiliationOk && textOk;
-        if (preview && !narrowed) visible = visible && previewIds.includes(row.dataset.id);
+        const visible = domainOk && typeOk && affiliationOk && textOk;
         row.hidden = !visible;
         if (!visible) row.open = false;
         if (visible) shown += 1;
