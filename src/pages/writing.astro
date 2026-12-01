@@ -60,7 +60,7 @@ function noteSegments(value) {
                   <p class="concept-role">{source.roles.join(" · ")}</p>
                   {source.details.map((detail) => (
                     <p class="concept-role">
-                      {source.roles.length > 1 && detail.roles.length !== source.roles.length ? detail.roles.join(" / ") + ": " : ""}
+                      {source.roles.length > 1 && detail.roles.length !== source.roles.length ? detail.roles.join(" | ") + ": " : ""}
                       {detail.text.replace(/ No verbatim book quotation was supplied\./, "")}
                     </p>
                   ))}
