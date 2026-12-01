@@ -10,7 +10,7 @@
 .statement-article section h2 { margin-top: .5rem; }
 .statement-article section .eyebrow { color: var(--gold); }
 .statement-article sup a { color: var(--lavender); padding-inline: .15em; }
-.statement-article .closing-invitation { margin-top: 3rem; font-family: "Cormorant Garamond", Georgia, serif; font-size: clamp(2rem, 4vw, 3rem); color: var(--gold); }
+.statement-article .closing-invitation { margin-top: 3rem; font-family: "Cormorant Garamond", Georgia, serif; font-size: clamp(2rem, 4vw, 3rem); color: var(--lavender); }
 .institutional-references ol { max-width: 70ch; padding-inline-start: 1.5rem; }
 .institutional-references li { margin: .8rem 0; overflow-wrap: anywhere; scroll-margin-top: 2rem; }
 .institutional-next a { display: inline-flex; align-items: center; min-height: 44px; margin: .6rem 1rem .4rem 0; }
