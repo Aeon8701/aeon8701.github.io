@@ -69,7 +69,7 @@ const displayedEntries = preview ? previewEntries : entries;
       ))}
     </div>
     <div class="corpus-filters" role="group" aria-label="Research field, framework, and theme">
-      <p class="filter-heading" aria-hidden="true">Research field / framework / theme</p>
+      <p class="filter-heading" aria-hidden="true">Research field | framework | theme</p>
       <button type="button" class="chip" data-corpus-affiliation="All" aria-pressed="true">All affiliations</button>
       {AFFILIATION_FILTERS.map((filter) => (
         <button type="button" class="chip" data-corpus-affiliation={filter} aria-pressed="false">{filter}</button>
