@@ -1,0 +1,37 @@
+/* Institutional pages inherit the established Garamond / mono palette and hall. */
+.institutional-page .page-intro { max-width: 78ch; }
+.institutional-page .lede { max-width: 65ch; }
+.statement-contents { margin: 2rem 0 3rem; max-width: 72ch; border-block: 1px solid var(--line); padding: 1rem 0; }
+.statement-contents ol { margin: 0; padding-inline-start: 1.5rem; columns: 2; column-gap: 2rem; }
+.statement-contents li { break-inside: avoid; }
+.statement-contents a { display: inline-flex; align-items: center; min-height: 44px; padding: .3rem 0; color: var(--ink-soft); font: 400 .8rem/1.5 var(--mono); overflow-wrap: anywhere; }
+.statement-article { max-width: 70ch; }
+.statement-article section { margin-block: 0 3.5rem; scroll-margin-top: 2rem; }
+.statement-article section h2 { margin-top: .5rem; }
+.statement-article section .eyebrow { color: var(--gold); }
+.statement-article sup a { color: var(--lavender); padding-inline: .15em; }
+.statement-article .closing-invitation { margin-top: 3rem; font-family: "Cormorant Garamond", Georgia, serif; font-size: clamp(2rem, 4vw, 3rem); color: var(--gold); }
+.institutional-references ol { max-width: 70ch; padding-inline-start: 1.5rem; }
+.institutional-references li { margin: .8rem 0; overflow-wrap: anywhere; scroll-margin-top: 2rem; }
+.institutional-next a { display: inline-flex; align-items: center; min-height: 44px; margin: .6rem 1rem .4rem 0; }
+.support-panel { max-width: 760px; margin-top: 2rem; padding: clamp(1rem, 4vw, 2.5rem); border: 1px solid var(--line); background: var(--surface); }
+.support-panel h2 { margin-top: .5rem; }
+.support-constellation { position: relative; height: 100px; color: var(--muted); }
+.support-constellation svg { position: absolute; inset: 0; width: 100%; height: 85px; }
+.support-orb { position: absolute; transform: translate(-50%, -50%); width: 32px; height: 32px; }
+.support-orb:nth-of-type(1) { left: 9.375%; top: 47px; width: 24px; height: 24px; }
+.support-orb:nth-of-type(2) { left: 33.125%; top: 29px; width: 40px; height: 40px; }
+.support-orb:nth-of-type(3) { left: 62.1875%; top: 57px; }
+.support-orb:nth-of-type(4) { left: 90.9375%; top: 25px; width: 25px; height: 25px; }
+.support-options { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 1rem; margin: 1.4rem 0; }
+.support-options > div { border: 1px solid var(--line); padding: 1rem; }
+.support-options h3, .support-purpose h3 { margin: 0 0 .25rem; font-size: 1.4rem; }
+.support-options p, .support-purpose p { margin: 0; color: var(--ink-soft); }
+.support-status { border-inline-start: 2px solid var(--mint); padding-inline-start: 1rem; color: var(--ink-soft); }
+.support-purpose-list { max-width: 70ch; }
+.support-purpose { display: grid; grid-template-columns: 1.5rem 1fr; gap: 1rem; border-bottom: 1px solid var(--line); padding: 1rem 0; }
+.support-purpose .sphere { align-self: start; margin-top: .4rem; }
+@media (max-width: 600px) {
+  .statement-contents ol { columns: 1; }
+  .support-options { grid-template-columns: 1fr; }
+}

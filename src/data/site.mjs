@@ -91,10 +91,12 @@ export const HOME_SENTENCE =
 
 export const nav = [
   { href: sitePath("/"), label: "Home" },
+  { href: sitePath("/statement"), label: "Statement" },
   { href: sitePath("/books"), label: "Books" },
   { href: sitePath("/writing"), label: "Writing & Media" },
   { href: sitePath("/atlas"), label: "Visual Atlas" },
   { href: sitePath(AUTHOR_PATH), label: "About the Founder" },
+  { href: sitePath("/support"), label: "Support" },
   { href: sitePath("/contact"), label: "Contact" },
 ];
 
@@ -108,6 +110,24 @@ export const pages = {
     title: SITE_NAME,
     description: HOME_SENTENCE,
     kind: "home",
+  },
+  statement: {
+    path: "/statement",
+    title: titled("The Founding Statement"),
+    description: "The Society's institutional purpose: philosophy as orientation, intellectual independence, and the cultivation of Black and Indigenous intellectual life.",
+    kind: "statement",
+  },
+  support: {
+    path: "/support",
+    title: titled("Support the Society"),
+    description: "The intended purposes of institutional patronage and the current status of contributions.",
+    kind: "support",
+  },
+  stewardship: {
+    path: "/stewardship",
+    title: titled("Stewardship & Accountability"),
+    description: "The forthcoming institutional record of stewardship, governance and accountability.",
+    kind: "stewardship",
   },
   books: {
     path: "/books",
@@ -646,7 +666,7 @@ export function buildGraph({ path, title, description, kind = "page", book = nul
       description,
       inLanguage: "en",
       isPartOf: { "@id": IDS.website },
-      about: { "@id": IDS.person },
+      about: { "@id": ["statement", "support", "stewardship"].includes(kind) ? IDS.organization : IDS.person },
     });
   }
 

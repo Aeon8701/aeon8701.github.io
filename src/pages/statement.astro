@@ -1,0 +1,142 @@
+---
+import Base from "../layouts/Base.astro";
+import { pages, sitePath } from "../data/site.mjs";
+import "../styles/institutional.css";
+const meta = pages.statement;
+const references = [
+  {
+    "title": "Philosophy Departments: A Profile",
+    "publisher": "American Academy of Arts and Sciences · Humanities Indicators, 2024 survey",
+    "url": "https://www.amacad.org/humanities-indicators/philosophy-departments-profile"
+  },
+  {
+    "title": "Diversity in Philosophy Departments: Introduction",
+    "publisher": "Blog of the American Philosophical Association, June 11, 2020",
+    "url": "https://blog.apaonline.org/2020/06/11/diversity-in-philosophy-departments-introduction/"
+  },
+  {
+    "title": "The Global Risks Report 2026",
+    "publisher": "World Economic Forum, 2026",
+    "url": "https://www.weforum.org/publications/global-risks-report-2026"
+  },
+  {
+    "title": "CARE Principles for Indigenous Data Governance",
+    "publisher": "Global Indigenous Data Alliance",
+    "url": "https://www.gida-global.org/careprinciples"
+  },
+  {
+    "title": "Statement on Valuing Public Philosophy",
+    "publisher": "American Philosophical Association, 2017",
+    "url": "https://www.apaonline.org/page/publicphilosophy"
+  }
+];
+---
+
+<Base title={meta.title} description={meta.description} path={meta.path} kind={meta.kind}>
+  <div class="wrap institutional-page">
+    <header class="page-intro">
+      <p class="eyebrow">Institutional purpose</p>
+      <h1>The Founding Statement</h1>
+      <p class="lede">Attuned inquiry. No spectacle. No closure.</p>
+    </header>
+    <nav class="statement-contents" aria-label="Founding Statement contents">
+      <ol>
+        <li><a href="#necessity">The Necessity of Open Ground</a></li>
+        <li><a href="#inquiry">The Character of Inquiry</a></li>
+        <li><a href="#independence">Philosophical Independence</a></li>
+        <li><a href="#autonomy">The Cultivation of Intellectual Autonomy</a></li>
+        <li><a href="#research">Research and Generative Method</a></li>
+        <li><a href="#cultural-stewardship">Intellectual and Cultural Stewardship</a></li>
+        <li><a href="#civilization">Civilizational Responsibility</a></li>
+        <li><a href="#institutional-independence">Institutional Independence</a></li>
+        <li><a href="#perpetuity">Perpetuity</a></li>
+      </ol>
+    </nav>
+    <article class="statement-article prose" aria-label="Founding declaration">
+      <section id="necessity" aria-labelledby="necessity-heading">
+        <p class="eyebrow">I</p>
+        <h2 id="necessity-heading">The Necessity of Open Ground</h2>
+        <p>The Open-Ground Society proceeds from the conviction that the continuation of philosophical life cannot be entrusted exclusively to the institutions through which philosophy has acquired professional recognition. The conditions that sustain inquiry are neither incidental to its possibility nor exhausted by the excellence of individual thinkers. They include the time to undertake difficult investigations, access to intellectual resources, freedom to question inherited determinations, and institutions capable of preserving work beyond the circumstances of its production. We seek to cultivate those conditions, with a particular commitment to Black and Indigenous intellectual life and to the capacity of these distinct peoples and traditions to determine the directions of their own intellectual development.</p>
+        <p>The contemporary circumstances warrant this undertaking. The American Academy of Arts and Sciences' 2024 departmental survey found that an estimated 39 percent of philosophy department chairs reported a decline in tenure-line faculty between fall 2020 and fall 2023, while 17 percent reported an increase.<sup><a href="#reference-1" aria-label="Reference 1">1</a></sup> These findings neither establish the disappearance of philosophy nor diminish the continuing work of universities. They disclose the vulnerability of an intellectual culture whose material opportunities are concentrated within particular institutional arrangements. Earlier demographic research, published in 2020, also documented the underrepresentation of Black students and American Indian and Alaska Native students at the doctoral level in American philosophy.<sup><a href="#reference-2" aria-label="Reference 2">2</a></sup> These measures cannot exhaust the extent of philosophical activity outside universities or the diversity of Black and Indigenous traditions. They establish a reason to take the conditions of intellectual participation seriously.</p>
+        <p>The uncertainty in which these conditions obtain extends considerably beyond the profession. The 2026 Global Risks Report identifies economic confrontation, conflict, misinformation, societal polarization and technological risks among the concerns of its respondents.<sup><a href="#reference-3" aria-label="Reference 3">3</a></sup> The report is an assessment of perceived risks, not an exhaustive determination of the future. Yet the problem of orientation is brought into particular relief when the institutions, vocabularies and practices by which people understand their circumstances are themselves undergoing change. Where the conditions of judgment become uncertain, the demand for an assured position may intensify precisely when the warrant for such assurance has become less secure. The Society undertakes philosophy not as an apparatus for eliminating this uncertainty, but as an intellectual practice through which human beings may learn to orient themselves within it.</p>
+      </section>
+
+      <section id="inquiry" aria-labelledby="inquiry-heading">
+        <p class="eyebrow">II</p>
+        <h2 id="inquiry-heading">The Character of Inquiry</h2>
+        <p>Orientation is not a lesser form of certainty. It concerns the relation of a finite understanding to the conditions of its inquiry, the grounds upon which it proceeds, the limits of what it has established and the consequences for which it remains responsible. Finite understanding cannot fully possess the conditions through which anything becomes intelligible. This is a constraint upon inquiry, not a declaration that reality is unknowable or that all judgments are equally warranted. The distinction permits us to make determinations without confusing their adequacy within a disclosed jurisdiction with possession of the totality from which they have become possible.</p>
+        <p>Philosophical orientation therefore does not require indefinite suspension of judgment. It requires that judgment remain answerable to the conditions under which it acquires warrant. It concerns the capacity to act when complete knowledge is unavailable, to recognize when the question itself requires reconstruction, and to revise an understanding when its previously undisclosed dependencies become legible. Philosophy cannot responsibly promise the removal of every uncertainty; it can contribute to the cultivation of the discernment through which uncertainty is neither an invitation to arbitrary conviction nor an excuse for intellectual paralysis.</p>
+        <p>The Society accordingly values attuned inquiry over spectacle, derivational accountability over the mere possession of a conclusion, and disciplined correction over the preservation of intellectual position. Neither popularity nor institutional proximity is a substitute for the examination of an argument. These standards apply equally to the work through which the Society received its originating philosophical orientation.</p>
+      </section>
+
+      <section id="independence" aria-labelledby="independence-heading">
+        <p class="eyebrow">III</p>
+        <h2 id="independence-heading">Philosophical Independence</h2>
+        <p>The Society is peripherally shaped by Perpetualism. The philosophical framework originated by its founder and the research program established as Phainology belong to the intellectual history of this undertaking, but neither exhausts the inquiries the Society seeks to make possible. An institution founded in recognition of the limits of finite understanding would contradict its originating orientation were it to place that orientation beyond examination. The Society shall seek to make intellectual participation possible without requiring allegiance to the philosophical conclusions of its founder.</p>
+        <p>Philosophical independence entails the ability to interrogate not only competing answers but also the conceptual arrangements through which a question has been constituted. It includes the capacity of Black and Indigenous thinkers to pursue questions that do not originate in the problems already recognized by dominant intellectual traditions. No participant should have to abandon a tradition, translate an entire intellectual inheritance into an externally imposed vocabulary or affirm a predetermined conclusion as the price of serious encounter. Disagreement conducted with care, accountability and rigor belongs to the life of this institution.</p>
+      </section>
+
+      <section id="autonomy" aria-labelledby="autonomy-heading">
+        <p class="eyebrow">IV</p>
+        <h2 id="autonomy-heading">The Cultivation of Intellectual Autonomy</h2>
+        <p>The Open-Ground Society maintains a particular commitment to the cultivation, preservation and advancement of Black and Indigenous intellectual life. This commitment arises not merely from the historical exclusion of these minds from established institutions of knowledge, but from the necessity of sustaining intellectual environments in which their contributions need not first acquire legitimacy through recognition by those institutions.</p>
+        <p>The Society understands intellectual autonomy as something more substantial than representation within inherited structures. It concerns the capacity to originate philosophical frameworks, develop methodologies, interrogate inherited categories, establish institutions of knowledge and participate in the determination of civilizational possibility. Black and Indigenous minds must be encountered not merely as objects of intellectual investigation, nor as respondents to questions formulated elsewhere, but as originators of the questions, frameworks and intellectual traditions through which the world itself becomes intelligible.</p>
+        <p>This commitment neither diminishes the universality of the Society's invitation nor requires philosophical allegiance among those who enter it. Rather, it acknowledges that intellectual openness cannot be responsibly cultivated while remaining indifferent to the historical and institutional conditions under which intellectual participation becomes possible.</p>
+        <p>The designation of these commitments together must not efface their distinctions. Black intellectual life encompasses diverse African and diasporic histories, traditions and orientations. Indigenous peoples possess distinct intellectual inheritances, relationships to land, and forms of communal authority. The Society does not claim to speak for them or to assimilate those inheritances into a single philosophy. Where an inquiry concerns Indigenous knowledge, the authority of the relevant peoples over access, interpretation, use and transmission must be respected. The CARE Principles for Indigenous Data Governance provide one relevant articulation of this responsibility.<sup><a href="#reference-4" aria-label="Reference 4">4</a></sup> Openness is a responsibility of our inquiry, not an entitlement to the knowledge of others.</p>
+      </section>
+
+      <section id="research" aria-labelledby="research-heading">
+        <p class="eyebrow">V</p>
+        <h2 id="research-heading">Research and Generative Method</h2>
+        <p>The Society seeks to cultivate research whose significance is not exhausted by its participation in an established disciplinary conversation. Specialization has made considerable intellectual achievements possible; it need not constitute the final jurisdiction of every question. An inquiry may disclose that a problem persists because the relations through which it was constituted have been divided among disciplines, or because a determination abstracted for one purpose has been granted explanatory authority over conditions it cannot account for. The task of research is not merely to produce a new position within such an arrangement but to determine whether the arrangement itself is adequate to what is being investigated.</p>
+        <p>Phainology and the development of Externalization Analysis provide originating instances of this research orientation. Their adequacy, scope and limitations remain subject to examination. The Society seeks to encourage work in philosophy, the sciences, education, cultural inquiry and other domains where such investigation is warranted, without presupposing that one methodology can govern them all. It aspires to sustain research through accessible publication, meaningful criticism, intellectual collaboration and, as resources and governance permit, opportunities for independent scholars. These are institutional commitments to be realized through work, not claims that a fully developed research or fellowship infrastructure already exists.</p>
+      </section>
+
+      <section id="cultural-stewardship" aria-labelledby="cultural-stewardship-heading">
+        <p class="eyebrow">VI</p>
+        <h2 id="cultural-stewardship-heading">Intellectual and Cultural Stewardship</h2>
+        <p>Intellectual production does not end when an idea is articulated. It remains dependent upon conditions through which the work can be encountered, attributed, evaluated, transmitted and, where necessary, corrected. The loss or obscuration of these conditions can interrupt a tradition even when fragments of its production remain available. The Society understands preservation as an intellectual responsibility: to maintain records through which the development of a work can be examined without conflating its earliest documented occurrence, its subsequent formulation and the authority of its present articulation.</p>
+        <p>This responsibility acquires particular force in relation to Black and Indigenous intellectual traditions whose continuities cannot be presumed to have been adequately secured by institutions external to them. Preservation must be undertaken with respect for authorship, consent, context and the authority of the communities concerned. It is not sufficient to collect what has been produced if the conditions that permit further production remain neglected. The Society seeks to contribute to the continuity of intellectual life through responsible documentation, cultural programming and the cultivation of environments in which the next generation may inherit both knowledge and the capacity to extend it.</p>
+      </section>
+
+      <section id="civilization" aria-labelledby="civilization-heading">
+        <p class="eyebrow">VII</p>
+        <h2 id="civilization-heading">Civilizational Responsibility</h2>
+        <p>Philosophy as orientation cannot be confined to the clarification of positions held within philosophy. Human beings encounter uncertainty through their relations to law, technology, education, economic life, cultural inheritance and the institutions that govern the possibilities of their participation. These conditions are not external illustrations of philosophical problems; they are among the circumstances in which judgments acquire consequence. The Society seeks to develop a sustained relationship between philosophical inquiry and these domains, attending both to the adequacy of an understanding and to the responsibilities that follow when that understanding is brought into action.</p>
+        <p>The American Philosophical Association has recognized public philosophy as a valuable dimension of professional philosophical activity.<sup><a href="#reference-5" aria-label="Reference 5">5</a></sup> Our undertaking shares that recognition while aspiring to cultivate further conditions of civilizational literacy: the capacity to encounter the institutions that shape life as intelligible, historically formed and open to responsible interrogation. This ambition informs our exploration of public scholarship, educational resources and applied inquiry. It does not authorize the Society to determine the political, cultural or intellectual destiny of the communities with whom it seeks to work. Their capacity to orient and develop their own futures belongs to the purpose of the undertaking.</p>
+      </section>
+
+      <section id="institutional-independence" aria-labelledby="institutional-independence-heading">
+        <p class="eyebrow">VIII</p>
+        <h2 id="institutional-independence-heading">Institutional Independence</h2>
+        <p>The material conditions of inquiry must themselves remain subject to accountability. Intellectual work requires sustenance, and the Society seeks to develop forms of financial and institutional support that enlarge its capacity without transferring authority over its conclusions to those who provide that support. A contribution may sustain research; it cannot purchase its findings. Neither financial patronage, political affiliation, institutional prestige nor the authority of the founder shall be treated as a warrant for a philosophical determination.</p>
+        <p>The Society accordingly commits to developing transparent arrangements for stewardship, the disclosure and management of conflicts of interest, and the responsible administration of resources. These arrangements must be capable of scrutiny and correction. Their public articulation will develop alongside the institutional infrastructure required to give them effect. The pursuit of independence is not a claim to exemption from the conditions on which the Society depends; it is a commitment to account for those dependencies rather than conceal them.</p>
+      </section>
+
+      <section id="perpetuity" aria-labelledby="perpetuity-heading">
+        <p class="eyebrow">IX</p>
+        <h2 id="perpetuity-heading">Perpetuity</h2>
+        <p>The measure of an enduring intellectual institution is not the indefinite preservation of the position from which it began. It is the capacity to sustain the conditions of responsible inquiry through circumstances its founders could not have anticipated. The Society seeks to preserve its originating history without mistaking fidelity to that history for the obligation to reproduce its conclusions. Its continuity must be capable of encompassing correction, new intellectual traditions, new forms of participation and developments for which the present cannot furnish a complete design.</p>
+        <p>The Open-Ground Society is an invitation to undertake that responsibility. It is an undertaking in which Black and Indigenous intellectual life holds particular significance, in which philosophical rigor is not made contingent upon institutional recognition, and in which openness is neither the absence of standards nor the promise of final certainty. We seek to cultivate the conditions under which minds may orient themselves, originate what has not yet been articulated and bear responsibility for what their articulations make possible. The institution must remain answerable to this purpose in the very manner through which it develops.</p>
+      </section>
+      <p class="closing-invitation">Walk the Open Ground.</p>
+    </article>
+    <section class="band institutional-references" aria-labelledby="references-heading">
+      <h2 id="references-heading">References and contemporary context</h2>
+      <p class="band-note">These sources inform the circumstances considered in the statement; they do not constitute endorsements of the Society.</p>
+      <ol>
+        {references.map((source, index) => (
+          <li id={"reference-" + (index + 1)}>
+            <a href={source.url}><cite>{source.title}</cite></a>
+            <span class="concept-role">{source.publisher}</span>
+          </li>
+        ))}
+      </ol>
+    </section>
+    <section class="band institutional-next" aria-labelledby="institutional-next-heading">
+      <h2 id="institutional-next-heading">Sustaining the undertaking</h2>
+      <a class="mint-button" href={sitePath("/support")}>Support the Society →</a>
+      <a class="lavender-link" href={sitePath("/stewardship")}>Stewardship &amp; Accountability</a>
+    </section>
+  </div>
+</Base>
