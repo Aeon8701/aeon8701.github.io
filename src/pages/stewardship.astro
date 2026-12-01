@@ -1,0 +1,24 @@
+---
+import Base from "../layouts/Base.astro";
+import { pages, sitePath } from "../data/site.mjs";
+import "../styles/institutional.css";
+const meta = pages.stewardship;
+---
+
+<Base title={meta.title} description={meta.description} path={meta.path} kind={meta.kind}>
+  <div class="wrap institutional-page">
+    <header class="page-intro">
+      <p class="eyebrow">Coming soon</p>
+      <h1>Stewardship &amp; Accountability</h1>
+      <p class="lede">Institutional independence requires that the conditions which sustain inquiry remain open to responsible scrutiny.</p>
+    </header>
+    <section class="band prose" aria-labelledby="stewardship-purpose">
+      <h2 id="stewardship-purpose">A developing institutional record</h2>
+      <p>This resource is intended to document the Society's governance, financial stewardship, the responsible handling of intellectual and cultural materials, management of conflicts of interest, and the independence of research from patronage. Its development will proceed alongside the arrangements that give these commitments practical effect.</p>
+      <p>Future disclosures are intended to identify the receiving entity and applicable contribution terms, the use of funds, the allocation of institutional responsibilities, and appropriate reporting mechanisms. No completed governance structure, charitable status, financial report or operational program is represented here.</p>
+      <p>The Founding Statement establishes the orientation to which these arrangements must remain accountable. The Support page explains the intended purposes of contributions and their current availability.</p>
+      <p><a href={sitePath("/statement")}>The Founding Statement →</a></p>
+      <p><a href={sitePath("/support")}>Support the Society →</a></p>
+    </section>
+  </div>
+</Base>

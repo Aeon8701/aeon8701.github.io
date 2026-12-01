@@ -1,0 +1,62 @@
+---
+import Base from "../layouts/Base.astro";
+import { pages, sitePath } from "../data/site.mjs";
+import "../styles/institutional.css";
+const meta = pages.support;
+const purposes = [
+  { title: "Independent research", tone: "lavender", text: "Research materials, sustained philosophical investigation, publication and opportunities for rigorous intellectual exchange." },
+  { title: "Intellectual autonomy", tone: "rose", text: "The development of environments in which Black and Indigenous thinkers can originate, examine and transmit intellectual work on their own terms." },
+  { title: "Preservation and cultural stewardship", tone: "gold", text: "Documentation, attribution, accessible archives and the responsible preservation of intellectual and cultural materials." },
+  { title: "Civilizational literacy", tone: "teal", text: "The development of public scholarship and educational resources that support responsible orientation within changing institutional conditions." },
+  { title: "Institutional continuity", tone: "olive", text: "The infrastructure, administration and future scholar-support initiatives necessary for the Society to develop responsibly over time." },
+];
+---
+
+<Base title={meta.title} description={meta.description} path={meta.path} kind={meta.kind}>
+  <div class="wrap institutional-page">
+    <header class="page-intro">
+      <p class="eyebrow">Intellectual stewardship</p>
+      <h1>Sustain the Open Ground.</h1>
+      <p class="lede">Help cultivate an independent intellectual environment for philosophical orientation, research, and the continuity of Black and Indigenous intellectual life.</p>
+    </header>
+    <section class="support-panel" aria-labelledby="contributions-heading">
+      <div class="support-constellation" aria-hidden="true">
+        <svg viewBox="0 0 320 85" preserveAspectRatio="none">
+          <path d="M30 47 L106 29 L199 57 L291 25 M30 47 L199 57 M106 29 L291 25" fill="none" stroke="currentColor" stroke-width=".7"/>
+        </svg>
+        <span class="sphere support-orb tone-rose"></span>
+        <span class="sphere support-orb tone-lavender"></span>
+        <span class="sphere support-orb tone-gold"></span>
+        <span class="sphere support-orb tone-teal"></span>
+      </div>
+      <p class="eyebrow">Contribution apparatus · Coming soon</p>
+      <h2 id="contributions-heading">Institutional patronage</h2>
+      <p>We intend to make one-time and recurring contributions available once the receiving entity, payment arrangements and required disclosures have been confirmed.</p>
+      <div class="support-options">
+        <div><h3>One-time support</h3><p>Planned flexible contribution.</p></div>
+        <div><h3>Recurring support</h3><p>Planned monthly stewardship.</p></div>
+      </div>
+      <p class="support-status" role="status">Contributions are not currently open. No payments or payment information are collected on this site. No tax-deductibility is represented.</p>
+      <p><a class="lavender-link" href={sitePath("/contact")}>Public correspondence channels →</a></p>
+    </section>
+    <section class="band" aria-labelledby="purposes-heading">
+      <h2 id="purposes-heading">What support is intended to sustain</h2>
+      <p class="band-note">The following are intended institutional purposes, not claims of funded or operating programs.</p>
+      <div class="support-purpose-list">
+        {purposes.map((purpose) => (
+          <article class="support-purpose">
+            <span class={"sphere mini tone-" + purpose.tone} aria-hidden="true"></span>
+            <div><h3>{purpose.title}</h3><p>{purpose.text}</p></div>
+          </article>
+        ))}
+      </div>
+    </section>
+    <section class="band prose" aria-labelledby="patronage-heading">
+      <h2 id="patronage-heading">Independence through stewardship</h2>
+      <p>Financial support does not confer authority over the Society's research, publications or philosophical conclusions. The arrangements through which the undertaking is sustained must remain accountable to its purpose, including the preservation of intellectual independence and the appropriate authority of the communities whose knowledge is concerned.</p>
+      <p>Before contributions open, the authorized receiving entity, applicable tax disclosures, payment terms and essential financial arrangements will be identified. The Society will develop further public reporting as its institutional capacity permits.</p>
+      <p><a href={sitePath("/stewardship")}>Stewardship &amp; Accountability — Coming soon</a></p>
+      <p><a href={sitePath("/statement")}>Read the Founding Statement →</a></p>
+    </section>
+  </div>
+</Base>
