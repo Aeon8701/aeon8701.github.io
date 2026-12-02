@@ -16,6 +16,8 @@ import {
   bookPath,
   registry,
   formatPublished,
+  historicalPrintSource,
+  splitTitle,
 } from "../../data/site.mjs";
 
 const meta = pages.author;
@@ -211,7 +213,9 @@ function sameAttestation(a, b) {
                           {!sameAttestation(source, row.substantive) && source.date && (
                             <><time datetime={source.date}>{formatPublished(source.date)}</time>{" · "}</>
                           )}
-                          <a href={sourceHref(source.url)}><cite>{source.title}</cite></a>
+                          {historicalPrintSource(source)
+                            ? <cite>{splitTitle(historicalPrintSource(source).title).heading} (historical print edition)</cite>
+                            : <a href={sourceHref(source.url)}><cite>{source.title}</cite></a>}
                         </p>
                         <p class="concept-role">
                           {source.roles.map((role) =>

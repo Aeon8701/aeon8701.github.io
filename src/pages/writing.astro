@@ -4,7 +4,7 @@ import ApprovedBlocks from "../components/ApprovedBlocks.astro";
 import AtlasLinks from "../components/AtlasLinks.astro";
 import CorpusIndex from "../components/CorpusIndex.astro";
 import { groupAttestations } from "../data/provenance-display.mjs";
-import { pages, registry, sitePath } from "../data/site.mjs";
+import { pages, registry, sitePath, historicalPrintSource, splitTitle } from "../data/site.mjs";
 
 const meta = pages.writing;
 
@@ -55,7 +55,9 @@ function noteSegments(value) {
                 <div class="quiet attestation-group">
                   <p>
                     {source.date}:{" "}
-                    {source.url ? <a href={source.url.startsWith("/") ? sitePath(source.url) : source.url}>{source.title}</a> : source.title}
+                    {historicalPrintSource(source)
+                      ? `${splitTitle(historicalPrintSource(source).title).heading} (historical print edition)`
+                      : source.url ? <a href={source.url.startsWith("/") ? sitePath(source.url) : source.url}>{source.title}</a> : source.title}
                   </p>
                   <p class="concept-role">{source.roles.join(" · ")}</p>
                   {source.details.map((detail) => (

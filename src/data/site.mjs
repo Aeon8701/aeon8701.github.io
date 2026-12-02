@@ -413,6 +413,18 @@ export const books = [
   },
 ].sort((a, b) => a.datePublished.localeCompare(b.datePublished));
 
+// Resolve current work labels without rewriting historical edition attestations.
+export function historicalPrintSource(source) {
+  return books.find((book) =>
+    book.printEditionTitle && source.title === book.printEditionTitle &&
+    source.url === bookPath(book)
+  );
+}
+
+export function currentBookSourceTitle(source) {
+  return historicalPrintSource(source)?.title ?? source.title;
+}
+
 export const bookEdges = [
   ["the-gestalt-shift", "the-relational-constant", false],
   ["the-relational-constant", "the-triune-recursion", false],
