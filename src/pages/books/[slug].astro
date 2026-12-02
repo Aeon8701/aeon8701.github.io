@@ -17,7 +17,7 @@ const path = bookPath(book);
 
 <Base
   title={`${book.title} — ${SITE_NAME}`}
-  description={`${book.title}. Published by ${SITE_NAME}.`}
+  description={book.spotify ? `${book.title}. Listen on Spotify.` : `${book.title}. Published by ${SITE_NAME}.`}
   path={path}
   kind="book"
   book={book}
@@ -35,14 +35,14 @@ const path = bookPath(book);
       <span class={`sphere mark tone-${book.tone}`} aria-hidden="true"></span>
       <div>
         <p class="book-meta">
-          <span>ISBN <span translate="no">{book.isbn}</span></span>
+          {book.spotify ? <span>Audiobook</span> : <span>ISBN <span translate="no">{book.isbn}</span></span>}
         </p>
-        <p class="book-pub">{SITE_NAME}</p>
+        {!book.spotify && <p class="book-pub">{SITE_NAME}</p>}
         <AtlasLinks id={book.id} />
         <p>
-          <a class="amazon" href={book.amazon} rel="noopener noreferrer" target="_blank">
-            Amazon
-            <span class="vh"> page for {book.title} (opens in a new tab)</span>
+          <a class="amazon" href={book.spotify || book.amazon} rel="noopener noreferrer" target="_blank">
+            {book.spotify ? "Listen on Spotify" : "Amazon"}
+            <span class="vh"> — {book.title} (opens in a new tab)</span>
           </a>
         </p>
       </div>

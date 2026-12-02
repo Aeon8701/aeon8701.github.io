@@ -41,12 +41,12 @@ const meta = pages.books;
                   </a>
                 </h2>
                 <p class="book-meta">
-                  <span>ISBN <span translate="no">{book.isbn}</span></span>
+                  {book.spotify ? <span>Audiobook</span> : <span>ISBN <span translate="no">{book.isbn}</span></span>}
                 </p>
                 <p>
-                  <a class="amazon" href={book.amazon} rel="noopener noreferrer" target="_blank">
-                    Amazon
-                    <span class="vh"> page for {book.title} (opens in a new tab)</span>
+                  <a class="amazon" href={book.spotify || book.amazon} rel="noopener noreferrer" target="_blank">
+                    {book.spotify ? "Listen on Spotify" : "Amazon"}
+                    <span class="vh"> — {book.title} (opens in a new tab)</span>
                   </a>
                 </p>
               </div>
