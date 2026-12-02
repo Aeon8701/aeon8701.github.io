@@ -13,6 +13,7 @@ import {
   SITE_NAME,
   SITE_ORIGIN,
   absoluteUrl,
+  bookId,
   sameAsLinks,
   books,
   pages,
@@ -182,12 +183,21 @@ for (const file of htmlFiles) {
   }
   for (const node of bookNodes) {
     if (node.author?.["@id"] !== IDS.person) fail(`${rel} book author is not a reference to #person`);
-    const confirmed = books.find((book) => node.isbn === book.isbn)?.publisherConfirmed === true;
-    if (confirmed && node.publisher?.["@id"] !== IDS.organization) {
-      fail(`${rel} confirmed book publisher is not a reference to #organization`);
+    const record = books.find((book) => bookId(book) === node["@id"]);
+    if (!record) fail(`${rel} book does not match a catalog record`);
+    if (record?.spotify) {
+      if (node.bookFormat !== "https://schema.org/AudiobookFormat" || node.sameAs !== record.spotify ||
+          node.name !== record.title || "isbn" in node || "datePublished" in node || "publisher" in node) {
+        fail(`${rel} audiobook metadata must not inherit print edition metadata`);
+      }
+    } else {
+      const confirmed = record?.publisherConfirmed === true;
+      if (confirmed && node.publisher?.["@id"] !== IDS.organization) {
+        fail(`${rel} confirmed book publisher is not a reference to #organization`);
+      }
+      if (!confirmed && node.publisher) fail(`${rel} book publisher is set without a confirmed edition`);
+      if (typeof node.isbn !== "string" || node.isbn !== record?.isbn) fail(`${rel} isbn does not match the print record`);
     }
-    if (!confirmed && node.publisher) fail(`${rel} book publisher is set without a confirmed edition`);
-    if (typeof node.isbn !== "string") fail(`${rel} isbn is not a string`);
     if (node["@id"] && node.author?.name) fail(`${rel} book duplicates the author object`);
   }
   if (rel.endsWith(`${join("philosophy", "phainesis", "index.html")}`)) {

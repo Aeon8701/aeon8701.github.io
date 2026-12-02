@@ -342,7 +342,10 @@ export const books = [
   },
   {
     id: "the-relational-constant",
-    title: "The Relational Constant: Redefining Universality",
+    title: "The Relational Constant: An Aeonian Traversal of the Platonic Bridge",
+    spotify: "https://open.spotify.com/show/1UmkcG9owmy5i8vddhtpxQ",
+    // Historical print edition: retain for provenance and chronology only.
+    printEditionTitle: "The Relational Constant: Redefining Universality",
     isbn: "9798278470496",
     publisherConfirmed: true,
     datePublished: "2025-12-12",
@@ -493,12 +496,16 @@ function bookNode(book) {
     "@type": "Book",
     "@id": bookId(book),
     name: book.title,
-    isbn: book.isbn,
-    datePublished: book.datePublished,
     url: absoluteUrl(bookPath(book)),
     author: { "@id": IDS.person },
-    ...(book.publisherConfirmed ? { publisher: { "@id": IDS.organization } } : {}),
-    sameAs: book.amazon,
+    ...(book.spotify
+      ? { bookFormat: "https://schema.org/AudiobookFormat", sameAs: book.spotify }
+      : {
+          isbn: book.isbn,
+          datePublished: book.datePublished,
+          ...(book.publisherConfirmed ? { publisher: { "@id": IDS.organization } } : {}),
+          sameAs: book.amazon,
+        }),
   };
 }
 
