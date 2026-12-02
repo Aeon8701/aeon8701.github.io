@@ -344,6 +344,7 @@ export const books = [
     id: "the-relational-constant",
     title: "The Relational Constant: An Aeonian Traversal of the Platonic Bridge",
     spotify: "https://open.spotify.com/show/1UmkcG9owmy5i8vddhtpxQ",
+    cover: "/the-relational-constant-cover.png",
     // Historical print edition: retain for provenance and chronology only.
     printEditionTitle: "The Relational Constant: Redefining Universality",
     isbn: "9798278470496",
@@ -412,6 +413,18 @@ export const books = [
     dur: "10.5s",
   },
 ].sort((a, b) => a.datePublished.localeCompare(b.datePublished));
+
+// Resolve current work labels without rewriting historical edition attestations.
+export function historicalPrintSource(source) {
+  return books.find((book) =>
+    book.printEditionTitle && source.title === book.printEditionTitle &&
+    source.url === bookPath(book)
+  );
+}
+
+export function currentBookSourceTitle(source) {
+  return historicalPrintSource(source)?.title ?? source.title;
+}
 
 export const bookEdges = [
   ["the-gestalt-shift", "the-relational-constant", false],

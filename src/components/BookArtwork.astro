@@ -1,0 +1,19 @@
+---
+import { existsSync } from "node:fs";
+import { join } from "node:path";
+import { sitePath } from "../data/site.mjs";
+const { book, variant = "catalogue" } = Astro.props;
+// Keep existing sphere until the original artwork is present at build time.
+const hasCover = book.cover && existsSync(join(process.cwd(), "public", book.cover.replace(/^\//, "")));
+---
+{hasCover ? (
+  <img class={`book-cover book-cover--${variant}`} src={sitePath(book.cover)} width="500" height="500" alt="" loading={variant === "detail" ? "eager" : "lazy"} decoding="async" />
+) : (
+  <span class={`sphere ${variant === "thumbnail" ? "mini" : "mark"} tone-${book.tone}`} aria-hidden="true"></span>
+)}
+<style>
+  .book-cover { display: block; height: auto; aspect-ratio: 1; object-fit: contain; border: 1px solid var(--line); }
+  .book-cover--thumbnail { width: 3.5rem; max-width: 100%; }
+  .book-cover--catalogue { width: min(100%, 9rem); }
+  .book-cover--detail { width: min(100%, 20rem); }
+</style>

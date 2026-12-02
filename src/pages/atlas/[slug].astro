@@ -1,7 +1,7 @@
 ---
 import Base from "../../layouts/Base.astro";
 import { prints, atlasPath } from "../../data/atlas.mjs";
-import { sitePath } from "../../data/site.mjs";
+import { sitePath, currentBookSourceTitle } from "../../data/site.mjs";
 
 export function getStaticPaths() {
   return prints.map((print) => ({
@@ -124,7 +124,7 @@ const image = {
         {
           print.governingSources.map((source) => (
             <li>
-              <a href={source.url}>{source.title}</a>
+              <a href={source.url.startsWith("/") ? sitePath(source.url) : source.url}>{currentBookSourceTitle(source)}</a>
             </li>
           ))
         }

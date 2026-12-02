@@ -1,5 +1,6 @@
 ---
 import Base from "../../layouts/Base.astro";
+import BookArtwork from "../../components/BookArtwork.astro";
 import AtlasLinks from "../../components/AtlasLinks.astro";
 import { books, bookPath, sitePath, splitTitle, SITE_NAME, PERSON_NAME } from "../../data/site.mjs";
 
@@ -32,7 +33,7 @@ const path = bookPath(book);
       <p class="lede" translate="no">by {PERSON_NAME}</p>
     </header>
     <article class="book">
-      <span class={`sphere mark tone-${book.tone}`} aria-hidden="true"></span>
+      <BookArtwork book={book} variant="detail" />
       <div>
         <p class="book-meta">
           {book.spotify ? <span>Audiobook</span> : <span>ISBN <span translate="no">{book.isbn}</span></span>}
