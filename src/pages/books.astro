@@ -1,5 +1,6 @@
 ---
 import Base from "../layouts/Base.astro";
+import BookArtwork from "../components/BookArtwork.astro";
 import Constellation from "../components/Constellation.astro";
 import {
   pages,
@@ -31,7 +32,7 @@ const meta = pages.books;
           const parts = splitTitle(book.title);
           return (
             <article class="book" id={book.id}>
-              <span class={`sphere mark tone-${book.tone}`} aria-hidden="true"></span>
+              <BookArtwork book={book} variant="catalogue" />
               <div>
                 <h2 translate="no">
                   <a href={sitePath(bookPath(book))}>

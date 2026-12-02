@@ -344,6 +344,7 @@ export const books = [
     id: "the-relational-constant",
     title: "The Relational Constant: An Aeonian Traversal of the Platonic Bridge",
     spotify: "https://open.spotify.com/show/1UmkcG9owmy5i8vddhtpxQ",
+    cover: "/the-relational-constant-cover.png",
     // Historical print edition: retain for provenance and chronology only.
     printEditionTitle: "The Relational Constant: Redefining Universality",
     isbn: "9798278470496",

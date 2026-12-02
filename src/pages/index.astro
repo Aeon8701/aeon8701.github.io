@@ -1,5 +1,6 @@
 ---
 import Base from "../layouts/Base.astro";
+import BookArtwork from "../components/BookArtwork.astro";
 import ArchitectureDiagram from "../components/ArchitectureDiagram.astro";
 import CorpusIndex from "../components/CorpusIndex.astro";
 import { prints, atlasPath, atlasStatusLine } from "../data/atlas.mjs";
@@ -148,7 +149,7 @@ const atlasFeature = atlasTitles.map((title) => prints.find((print) => print.tit
           books.map((book) => (
             <li>
               <a href={sitePath(bookPath(book))}>
-                <span class={`sphere mini tone-${book.tone}`} aria-hidden="true"></span>
+                <BookArtwork book={book} variant="thumbnail" />
                 <span class="index-title" translate="no">{book.title}</span>
               </a>
             </li>
