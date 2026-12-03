@@ -7,7 +7,7 @@ const { book, variant = "catalogue" } = Astro.props;
 const hasCover = book.cover && existsSync(join(process.cwd(), "public", book.cover.replace(/^\//, "")));
 ---
 {hasCover ? (
-  <img class={`book-cover book-cover--${variant}`} src={sitePath(book.cover)} width="500" height="500" alt="" loading={variant === "detail" ? "eager" : "lazy"} decoding="async" />
+  <img class={`book-cover book-cover--${variant}`} src={sitePath(book.cover)} width={book.coverSize ?? 500} height={book.coverSize ?? 500} alt="" loading={variant === "detail" ? "eager" : "lazy"} decoding="async" />
 ) : (
   <span class={`sphere ${variant === "thumbnail" ? "mini" : "mark"} tone-${book.tone}`} aria-hidden="true"></span>
 )}
