@@ -325,8 +325,8 @@ export const conceptEdges = [
 export const books = [
   {
     id: "the-gestalt-shift",
-    cover: "/the-gestalt-shift-cover.webp",
-    coverSize: 1536,
+    cover: "/the-gestalt-shift-cover.png",
+    coverSize: 2400,
     title: "The Gestalt Shift: From Externalization to Relation",
     isbn: "9798276864570",
     publisherConfirmed: true,
@@ -365,8 +365,8 @@ export const books = [
   },
   {
     id: "the-triune-recursion",
-    cover: "/the-triune-recursion-cover.webp",
-    coverSize: 1536,
+    cover: "/the-triune-recursion-cover.png",
+    coverSize: 2400,
     title: "The Triune Recursion: The Irreducible Continuity",
     isbn: "9798241328939",
     publisherConfirmed: true,
@@ -384,8 +384,8 @@ export const books = [
   },
   {
     id: "of-isness-and-suchness",
-    cover: "/of-isness-and-suchness-cover.webp",
-    coverSize: 1536,
+    cover: "/of-isness-and-suchness-cover.png",
+    coverSize: 2400,
     title: "Of Isness & Suchness: A Performed Aporia",
     isbn: "9798242215559",
     publisherConfirmed: true,
