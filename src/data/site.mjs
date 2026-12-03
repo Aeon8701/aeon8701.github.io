@@ -331,7 +331,7 @@ export const books = [
     isbn: "9798276864570",
     publisherConfirmed: true,
     datePublished: "2025-12-01",
-    amazon: "https://www.amazon.com/dp/B0G4M46M38",
+    amazon: "https://a.co/d/0aZYjLt1",
     tone: "rose",
     size: 11,
     mobileSize: 78,
