@@ -8,7 +8,7 @@
   },
   "scripts": {
     "dev": "astro dev --host 127.0.0.1 --port 4327",
-    "build": "astro build",
+    "build": "astro build && node scripts/strip-cover-metadata.mjs",
     "preview": "astro preview --host 127.0.0.1 --port 4327",
     "validate": "node scripts/validate-jsonld.mjs",
     "astro": "astro"

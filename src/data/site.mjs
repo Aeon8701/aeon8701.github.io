@@ -325,6 +325,8 @@ export const conceptEdges = [
 export const books = [
   {
     id: "the-gestalt-shift",
+    cover: "/the-gestalt-shift-cover.png",
+    coverSize: 2400,
     title: "The Gestalt Shift: From Externalization to Relation",
     isbn: "9798276864570",
     publisherConfirmed: true,
@@ -363,6 +365,8 @@ export const books = [
   },
   {
     id: "the-triune-recursion",
+    cover: "/the-triune-recursion-cover.png",
+    coverSize: 2400,
     title: "The Triune Recursion: The Irreducible Continuity",
     isbn: "9798241328939",
     publisherConfirmed: true,
@@ -380,6 +384,8 @@ export const books = [
   },
   {
     id: "of-isness-and-suchness",
+    cover: "/of-isness-and-suchness-cover.png",
+    coverSize: 2400,
     title: "Of Isness & Suchness: A Performed Aporia",
     isbn: "9798242215559",
     publisherConfirmed: true,
@@ -397,7 +403,13 @@ export const books = [
   },
   {
     id: "the-aristotelian-periphery",
+    cover: "/the-aristotelian-periphery-cover.png",
+    coverSize: 2400,
     title: "The Aristotelian Periphery: The Divine & the Determined",
+    spotify: "https://open.spotify.com/show/54zUDxa209DiFBLZa79NhE",
+    audiobook: true,
+    // Retain print edition metadata for historical provenance only.
+    printEditionTitle: "The Aristotelian Periphery: The Divine & the Determined",
     isbn: "9798340198396",
     publisherConfirmed: true,
     datePublished: "2024-10-01",
@@ -511,8 +523,8 @@ function bookNode(book) {
     name: book.title,
     url: absoluteUrl(bookPath(book)),
     author: { "@id": IDS.person },
-    ...(book.spotify
-      ? { bookFormat: "https://schema.org/AudiobookFormat", sameAs: book.spotify }
+    ...(book.spotify || book.audiobook
+      ? { bookFormat: "https://schema.org/AudiobookFormat", ...(book.spotify ? { sameAs: book.spotify } : {}) }
       : {
           isbn: book.isbn,
           datePublished: book.datePublished,

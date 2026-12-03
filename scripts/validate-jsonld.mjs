@@ -185,7 +185,7 @@ for (const file of htmlFiles) {
     if (node.author?.["@id"] !== IDS.person) fail(`${rel} book author is not a reference to #person`);
     const record = books.find((book) => bookId(book) === node["@id"]);
     if (!record) fail(`${rel} book does not match a catalog record`);
-    if (record?.spotify) {
+    if (record?.spotify || record?.audiobook) {
       if (node.bookFormat !== "https://schema.org/AudiobookFormat" || node.sameAs !== record.spotify ||
           node.name !== record.title || "isbn" in node || "datePublished" in node || "publisher" in node) {
         fail(`${rel} audiobook metadata must not inherit print edition metadata`);
