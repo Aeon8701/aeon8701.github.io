@@ -406,7 +406,7 @@ export const books = [
     cover: "/the-aristotelian-periphery-cover.png",
     coverSize: 2400,
     title: "The Aristotelian Periphery: The Divine & the Determined",
-    // Author confirms Spotify release; direct show/book URL still required.
+    spotify: "https://open.spotify.com/show/54zUDxa209DiFBLZa79NhE",
     audiobook: true,
     // Retain print edition metadata for historical provenance only.
     printEditionTitle: "The Aristotelian Periphery: The Divine & the Determined",
