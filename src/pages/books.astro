@@ -11,6 +11,19 @@ import {
 } from "../data/site.mjs";
 
 const meta = pages.books;
+
+const traversal = [
+  { id: "the-aristotelian-periphery", number: "01", stage: "Encounter", description: "The generative incompletion of philosophical systems", role: "Historical-methodological" },
+  { id: "the-gestalt-shift", number: "02", stage: "Recognition", description: "The operation of Externalization", role: "Diagnostic" },
+  { id: "the-triune-recursion", number: "03", stage: "Articulation", description: "The irreducible architecture of relational differentiation", role: "Structural" },
+  { id: "the-relational-constant", number: "04", stage: "Enactment", description: "Ethical and relational existence", role: "Ethical-relational" },
+  { id: "of-isness-and-suchness", number: "05", stage: "Embodiment", description: "The lived predicament of articulation", role: "Phenomenological-performative" },
+];
+const catalogue = traversal.map((entry) => {
+  const book = books.find((volume) => volume.id === entry.id);
+  if (!book) throw new Error(`Missing corpus volume: ${entry.id}`);
+  return { ...entry, book };
+});
 ---
 
 <Base title={meta.title} description={meta.description} path={meta.path} kind={meta.kind}>
@@ -20,14 +33,25 @@ const meta = pages.books;
       <p class="lede">Five books by {PERSON_NAME}.</p>
     </header>
 
-    <div class="books">
+    <section class="corpus-architecture prose" aria-labelledby="architecture-heading">
+      <h2 id="architecture-heading">The Architecture of the Corpus</h2>
+      <p>The works constitute distinct yet mutually illuminating investigations within Perpetualism. From the generative incompletion of inherited philosophical systems in The Aristotelian Periphery, through the recognition of Externalization in The Gestalt Shift and the structural articulation of irreducible continuity in The Triune Recursion, the corpus traverses the conditions through which philosophical understanding becomes intelligible. The Relational Constant extends this investigation into the recurrence of universality within human relation, while Of Isness & Suchness inhabits the predicament of appearing and articulation through a performed aporia. These works may be encountered independently, but their arrangement reflects a philosophical orientation rather than publication chronology. Together with Open Ontology and the continuing investigations of Phainology, they participate in an undertaking whose coherence does not require its completion.</p>
+    </section>
+
+    <section class="corpus-orientation prose" aria-labelledby="traversal-heading">
+      <h2 id="traversal-heading">Recommended Philosophical Traversal</h2>
+      <p>Recommended philosophical traversal, not a claim of strict derivational dependence. Following Articulation, Enactment and Embodiment constitute distinct movements rather than a necessary sequence.</p>
+    </section>
+
+    <div class="books" aria-label="Books in recommended philosophical order">
       {
-        books.map((book) => {
+        catalogue.map(({ book, number, stage, description, role }) => {
           const parts = splitTitle(book.title);
           return (
             <article class="book" id={book.id}>
               <BookArtwork book={book} variant="catalogue" />
-              <div>
+              <div class="corpus-volume">
+                <p class="corpus-stage">{number} · {stage}</p>
                 <h2 translate="no">
                   <a href={sitePath(bookPath(book))}>
                     {parts.heading}
@@ -35,6 +59,8 @@ const meta = pages.books;
                     {parts.subtitle && <span class="sub">{parts.subtitle}</span>}
                   </a>
                 </h2>
+                <p class="corpus-description">{description}</p>
+                <p class="corpus-function"><span>Function within the corpus:</span> {role}</p>
                 <p class="book-meta">
                   {book.spotify || book.audiobook ? <span>Audiobook</span> : <span>ISBN <span translate="no">{book.isbn}</span></span>}
                 </p>
@@ -54,5 +80,53 @@ const meta = pages.books;
         })
       }
     </div>
+
+    <section class="corpus-orientation prose" aria-labelledby="ontology-heading">
+      <h2 id="ontology-heading">Their Relationship to Open Ontology</h2>
+      <p>We should be careful not to imply that the five books collectively constitute the complete derivation of Open Ontology. Some of the books already presuppose earlier ontological articulations, while others contribute to their subsequent development.</p>
+    </section>
   </div>
 </Base>
+
+<style>
+  .corpus-architecture,
+  .corpus-orientation {
+    max-width: 72ch;
+    margin-top: clamp(1.8rem, 4vw, 3rem);
+  }
+  .corpus-architecture h2,
+  .corpus-orientation h2 {
+    font-size: clamp(1.9rem, 4vw, 2.8rem);
+    line-height: 1.05;
+    color: var(--ink);
+  }
+  .corpus-architecture p,
+  .corpus-orientation p {
+    line-height: 1.65;
+  }
+  .corpus-volume {
+    min-width: 0;
+  }
+  .corpus-stage {
+    font-family: var(--mono);
+    font-size: 0.82rem;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin: 0 0 0.65rem;
+  }
+  .corpus-description {
+    color: var(--ink);
+    margin: 0.85rem 0 0.25rem;
+    line-height: 1.5;
+  }
+  .corpus-function {
+    color: var(--ink-soft);
+    margin: 0 0 0.75rem;
+    overflow-wrap: anywhere;
+    line-height: 1.5;
+  }
+  .corpus-function span {
+    color: var(--muted);
+  }
+</style>
