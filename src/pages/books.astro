@@ -3,7 +3,6 @@ import Base from "../layouts/Base.astro";
 import BookArtwork from "../components/BookArtwork.astro";
 import {
   pages,
-  PERSON_NAME,
   books,
   bookPath,
   sitePath,
@@ -17,7 +16,7 @@ const traversal = [
   { id: "the-gestalt-shift", number: "02", stage: "Recognition", description: "The operation of Externalization", role: "Diagnostic" },
   { id: "the-triune-recursion", number: "03", stage: "Articulation", description: "The irreducible architecture of relational differentiation", role: "Structural" },
   { id: "the-relational-constant", number: "04", stage: "Enactment", description: "Ethical and relational existence", role: "Ethical-relational" },
-  { id: "of-isness-and-suchness", number: "05", stage: "Embodiment", description: "The lived predicament of articulation", role: "Phenomenological-performative" },
+  { id: "of-isness-and-suchness", number: "05", stage: "Embodiment", description: "The lived predicament of articulation", role: "Phainological-performative" },
 ];
 const catalogue = traversal.map((entry) => {
   const book = books.find((volume) => volume.id === entry.id);
@@ -30,7 +29,6 @@ const catalogue = traversal.map((entry) => {
   <div class="wrap">
     <header class="page-intro">
       <h1>Books</h1>
-      <p class="lede">Five books by {PERSON_NAME}.</p>
     </header>
 
     <section class="corpus-architecture prose" aria-labelledby="architecture-heading">
