@@ -1,13 +1,10 @@
 ---
 import Base from "../layouts/Base.astro";
 import BookArtwork from "../components/BookArtwork.astro";
-import Constellation from "../components/Constellation.astro";
 import {
   pages,
   PERSON_NAME,
   books,
-  bookEdges,
-  bookOrbs,
   bookPath,
   sitePath,
   splitTitle,
@@ -22,9 +19,6 @@ const meta = pages.books;
       <h1>Books</h1>
       <p class="lede">Five books by {PERSON_NAME}.</p>
     </header>
-
-    <p class="diagram-note">Select a volume to explore its bibliographic record.</p>
-    <Constellation orbs={bookOrbs().map((orb) => ({ ...orb, href: `#${orb.id}` }))} edges={bookEdges} variant="books" />
 
     <div class="books">
       {
