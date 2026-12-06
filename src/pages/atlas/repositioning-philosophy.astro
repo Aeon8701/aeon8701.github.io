@@ -1,0 +1,81 @@
+---
+import Base from "../../layouts/Base.astro";
+import RepositioningBlackprint from "../../components/RepositioningBlackprint.astro";
+import { pages, sitePath } from "../../data/site.mjs";
+const meta = pages.repositioning;
+const original = [
+  "PHAINESIS",
+  "Appearing.",
+  "The primitive activity.",
+  "Not subject, object, consciousness, Being, or phenomenon.",
+  "PHAINOLOGY",
+  "The disciplined inquiry proper to Phainesis.",
+  "Inquiry from within appearing.",
+  "Investigates differentiation, mediation, coherence, and consequence.",
+  "Tests against externalization.",
+  "PHILOSOPHY AS A FIELD",
+  "A downstream regional articulation within appearing.",
+  "Historically begins after key distinctions have stabilized.",
+  "Usually investigates what has already become available as conceptually legible.",
+  "ITS MAJOR REGIONS",
+  "Ontology",
+  "Epistemology",
+  "Phenomenology",
+  "Ethics",
+  "Logic",
+  "Political Philosophy",
+  "Philosophy of Mind",
+  "Philosophy of Language",
+  "PHAINOLOGY'S REPOSITIONING OF PHILOSOPHY",
+  "Philosophy is not outside appearing.",
+  "Its concepts arise within Phainesis.",
+  "Its inquiries are mediated by Triune Recursion.",
+  "Its regions are open to recursive revision.",
+  "It remains answerable to the externalization test.",
+  "RELATIVE ORDER",
+  "Phainesis",
+  "↓",
+  "Phainology",
+  "↓",
+  "Philosophy as a Field",
+  "↓",
+  "Regional Philosophical Disciplines",
+  "ITS AIM",
+  "To show philosophy as a regional practice within appearing, not the final external ground from which appearing is judged."
+];
+---
+<Base title={meta.title} description={meta.description} path={meta.path} kind={meta.kind}>
+  <div class="wrap">
+    <header class="page-intro">
+      <p class="eyebrow"><a href={sitePath("/atlas")}>Visual Atlas</a> | Blackprints</p>
+      <h1>The Repositioning of Philosophy</h1>
+      <p class="lede">Philosophy as a practice within appearing.</p>
+    </header>
+    <RepositioningBlackprint />
+    <section class="band prose" aria-labelledby="revision-heading">
+      <h2 id="revision-heading">Contemporary articulation</h2>
+      <p>This edition retains the argument of the supplied historical Blackprint while restricting its claims in accordance with the subsequent development of the corpus. Phainesis is appearing, rather than an independently identified primitive activity or foundation. Phainology is inquiry from within appearing; the conceptual order does not grant it authority over all philosophy.</p>
+      <p>Triune Recursion is not a universal architecture of reality or a ground of appearing. Its applicability requires a demonstration of its conditions in the encounter under examination. Externalization Analysis likewise remains a limited diagnostic, not a universal test that presupposes every inquiry has externalized its determinations. Neither philosophy nor Phainology is exempt from accountability for its own claims.</p>
+    </section>
+    <section class="band prose" aria-labelledby="historical-heading">
+      <h2 id="historical-heading">Historical record</h2>
+      <p>The earlier Blackprint was supplied by the founder. Its original publication date has not been independently verified. The transcript below preserves the wording of that supplied image, including formulations subsequently qualified. It is a historical record, not the governing articulation.</p>
+      <details class="historical-blackprint">
+        <summary>Read the original Blackprint transcript</summary>
+        <div class="transcript">{original.map(line => <p>{line}</p>)}</div>
+      </details>
+    </section>
+    <section class="band" aria-labelledby="sources-heading">
+      <h2 id="sources-heading">Governing sources</h2>
+      <ul class="plain-list">
+        <li><a href="https://aeonthinks.substack.com/p/phainology">Phainology</a></li>
+        <li><a href="https://aeonthinks.substack.com/p/phainology-as-a-research-program">Phainology as a Research Program</a></li>
+        <li><a href="https://aeonthinks.substack.com/p/open-ontology-phainesis-and-the-architecture">Open Ontology | Phainesis and the Architecture of Zero Ground — Third Articulation</a></li>
+        <li><a href="https://aeonthinks.substack.com/p/the-triune-recursion-iii-the-recursive">The Triune Recursion III | The Recursive Condition of Determinate Encounter</a></li>
+        <li><a href="https://aeonthinks.substack.com/p/externalization">Externalization</a></li>
+      </ul>
+      <p><a href={sitePath("/writing/#phainology")}>Phainology and the corpus record →</a></p>
+      <p><a href={sitePath("/atlas")}>Return to the Visual Atlas →</a></p>
+    </section>
+  </div>
+</Base>

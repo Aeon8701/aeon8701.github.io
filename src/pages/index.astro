@@ -1,7 +1,7 @@
 ---
 import Base from "../layouts/Base.astro";
 import BookArtwork from "../components/BookArtwork.astro";
-import ArchitectureDiagram from "../components/ArchitectureDiagram.astro";
+import RepositioningBlackprint from "../components/RepositioningBlackprint.astro";
 import CorpusIndex from "../components/CorpusIndex.astro";
 import { prints, atlasPath, atlasStatusLine } from "../data/atlas.mjs";
 import {
@@ -82,9 +82,13 @@ const atlasFeature = atlasTitles.map((title) => prints.find((print) => print.tit
 
     <section class="band section-architecture" id="architecture" aria-labelledby="architecture-heading">
       <p class="eyebrow">The intellectual architecture</p>
-      <h2 id="architecture-heading">The field. The system. The inquiry.</h2>
-      <p class="diagram-note">A navigational diagram, not a formal derivation.</p>
-      <ArchitectureDiagram />
+      <h2 id="architecture-heading">The Repositioning of Philosophy.</h2>
+      <div class="repositioning-intro prose">
+        <p>Philosophy does not stand outside the conditions through which its own inquiries become intelligible. Phainology begins from appearing and interrogates the conditions through which philosophical distinctions, disciplines and determinations become possible.</p>
+      </div>
+      <RepositioningBlackprint />
+      <p class="diagram-note">A proposed repositioning of inquiry, not an ontological hierarchy or a claim of disciplinary supremacy.</p>
+      <p><a class="lavender-link" href={sitePath("/atlas/repositioning-philosophy")}>Explore the Blackprint and its development →</a></p>
     </section>
 
     <section class="band section-start" id="start-here" aria-labelledby="start-heading">

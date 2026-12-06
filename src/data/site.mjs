@@ -148,6 +148,12 @@ export const pages = {
     description: "Original philosophical artwork, historical sources and commentary from the Visual Atlas.",
     kind: "atlas",
   },
+  repositioning: {
+    path: "/atlas/repositioning-philosophy",
+    title: titled("The Repositioning of Philosophy"),
+    description: "A contemporary Blackprint of Phainology's proposed repositioning of philosophy within appearing, with historical transcript and governing sources.",
+    kind: "atlas",
+  },
   writing: {
     path: "/writing",
     title: titled("Writing & Media"),

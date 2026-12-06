@@ -1,0 +1,57 @@
+/* The Blackprint retains the monochrome branching visual language of the supplied
+   historical artifact. Live text preserves legibility and accessibility at all widths. */
+.repositioning-intro {margin: 1.1rem 0 1.8rem}
+.repositioning-blackprint {
+  box-sizing:border-box;
+  width:min(100%, 57rem);
+  margin:2rem auto 1rem 0;
+  padding:clamp(1.15rem,4vw,2.5rem);
+  border:1px solid #77777a;
+  border-radius:clamp(.6rem,1.4vw,1.3rem);
+  background:#050505;
+  color:#f3f2ef;
+  font-family:var(--mono, "IBM Plex Mono",monospace);
+  font-size:clamp(.82rem,1.35vw,1.06rem);
+  line-height:1.62;
+  overflow-wrap:break-word;
+  font-weight:400;
+}
+.repositioning-blackprint .bp-heading {
+  display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:.65rem 1rem;
+  border-bottom:1px solid #626265;padding-bottom:.9rem;margin-bottom:1.5rem;
+  font-size:clamp(.86rem,1.4vw,1.07rem);letter-spacing:.04em
+}
+.repositioning-blackprint .bp-edition {font-size:.75em;color:#bebec2;letter-spacing:0}
+.repositioning-blackprint .bp-branch {margin:0 0 1.65rem}
+.repositioning-blackprint .bp-branch:last-child {margin-bottom:0}
+.repositioning-blackprint h3,.repositioning-blackprint h4 {
+  font:500 1.02em/1.5 var(--mono,"IBM Plex Mono",monospace);
+  color:#f4f3ef;letter-spacing:.04em;margin:0 0 .45rem;
+  text-transform:none;
+}
+.repositioning-blackprint h4 {font-size:.95em;margin-top:.8rem;color:#d6d6d7}
+.repositioning-blackprint p {margin:0;max-width:none;font:inherit;color:inherit}
+.repositioning-blackprint .bp-tree {position:relative;margin:0 0 0 .45rem;padding:0 0 0 1.35rem;border-left:1px solid #9a9a9a}
+.repositioning-blackprint .bp-tree::before {content:"";position:absolute;left:0;top:.75em;width:.95rem;border-top:1px solid #9a9a9a}
+.repositioning-blackprint .bp-tree p+p {margin-top:.25em}
+.repositioning-blackprint .bp-regions,.repositioning-blackprint .bp-lines {list-style:none}
+.repositioning-blackprint .bp-regions {margin:.4rem 0 0 .4rem;padding:0 0 0 1.25rem;border-left:1px solid #9a9a9a}
+.repositioning-blackprint li {position:relative;margin:.2rem 0;padding:0}
+.repositioning-blackprint .bp-regions li::before,.repositioning-blackprint .bp-lines li::before {
+  content:"";position:absolute;top:.77em;left:-1.25rem;width:.85rem;border-top:1px solid #9a9a9a
+}
+.repositioning-blackprint .bp-lines::before {display:none}
+.repositioning-blackprint .bp-order {padding:1rem 0;border-block:1px solid #626265}
+.repositioning-blackprint .bp-sequence {display:grid;justify-items:center;text-align:center;gap:.45rem;margin:1rem 0}
+.repositioning-blackprint .bp-sequence span {font-weight:500}
+.repositioning-blackprint .bp-sequence small {font-size:.8em;color:#c4c4c6}
+.repositioning-blackprint .bp-note {font-size:.8em;color:#c4c4c6}
+.repositioning-blackprint .bp-aim .bp-tree {color:#f5f5f5}
+@media(max-width:560px){
+  .repositioning-blackprint {margin-top:1.2rem;padding:1rem;line-height:1.65}
+  .repositioning-blackprint .bp-tree {margin-left:.15rem;padding-left:1rem}
+  .repositioning-blackprint .bp-tree::before {width:.65rem}
+  .repositioning-blackprint .bp-lines li::before {left:-1rem;width:.65rem}
+  .repositioning-blackprint .bp-regions {margin-left:.2rem;padding-left:1rem}
+  .repositioning-blackprint .bp-regions li::before {left:-1rem;width:.65rem}
+}
