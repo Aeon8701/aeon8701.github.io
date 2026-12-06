@@ -240,9 +240,13 @@ if (aboutPath) {
   if (/TODO|Portrait placeholder|Extended biography|An approved portrait/i.test(aboutVisible)) {
     fail("About page still shows a placeholder");
   }
-  for (const attribution of Object.values(ATTRIBUTION_STATEMENTS)) {
-    if (!aboutVisible.includes(attribution)) fail(`About missing approved attribution: ${attribution}`);
+  if (!aboutVisible.includes("The following articulations belong to the philosophical work of " + PERSON_NAME)) {
+    fail("About missing consolidated authorial attribution");
   }
+  for (const concept of Object.keys(ATTRIBUTION_STATEMENTS)) {
+    if (!aboutHtml.includes('id="' + concept + '"')) fail("About missing contribution anchor: " + concept);
+  }
+  if (!aboutVisible.includes("provenance registry")) fail("About missing provenance registry reference");
   if (!aboutVisible.includes("Phainesis is appearing.")) fail("About missing governing Phainesis formulation");
   if (aboutVisible.split(ESSAY_TITLE).length - 1 !== 1) fail("About must show the full Third Articulation title once");
   const notes = aboutVisible.split(PEN_NAME_NOTE).length - 1;
@@ -308,6 +312,16 @@ if (homepageRows.length !== HOMEPAGE_CORPUS_TITLES.length ||
 }
 const writing = await readFile(join(dist, "writing", "index.html"), "utf8");
 const writingRows = corpusRows(writing);
+const writingVisible = visibleText(writing);
+for (const articulation of registry.articulations) {
+  if (!articulation.attribution) continue;
+  const lead = articulation.attribution.split(/\n\n+/)[0];
+  // Preserve the complete source record in the disclosure, not repetitive summary labels.
+  if (!writingVisible.includes(lead.replace(/\s+/g, " "))) fail("Writing missing preserved attribution: " + articulation.id);
+}
+if ((writing.match(/class="quiet articulation-attribution"/g) || []).length !== registry.articulations.filter(a => a.attribution).length) {
+  fail("Writing must retain one attribution disclosure per attributed articulation");
+}
 if (writingRows.length !== entries.length) fail("Rendered Corpus record count mismatch");
 for (const entry of entries) {
   const matches = writingRows.filter((row) => row.id === entry.id);

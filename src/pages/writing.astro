@@ -39,15 +39,19 @@ function noteSegments(value) {
 
     <section class="band" aria-labelledby="articulations-heading">
       <h2 id="articulations-heading">Articulations</h2>
+      <p class="prose">The records below document the development of the philosophical corpus. Each entry retains its precise attribution and scope alongside its originating publications, governing sources and historical formulations.</p>
       {
         registry.articulations.map((item) => (
           <article class="corpus-entry" id={item.id}>
             <h3>{item.name}</h3>
             {
               item.attribution && (
-                <p>
-                  <ApprovedBlocks text={item.attribution} />
-                </p>
+                <details class="quiet articulation-attribution">
+                  <summary>Attribution and scope</summary>
+                  {paragraphs(item.attribution).map((part) => (
+                    <p><ApprovedBlocks text={part} /></p>
+                  ))}
+                </details>
               )
             }
             {

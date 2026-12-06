@@ -6,6 +6,10 @@ import { pages, registry, sitePath } from "../../data/site.mjs";
 
 const meta = pages.phainesis;
 const entry = registry.articulations.find((item) => item.id === "phainesis");
+const attributionLead = "Philosophically introduced and developed by Æon Timæus Crux within Perpetualism. ";
+const lexicalContext = String(entry.attribution || "").startsWith(attributionLead)
+  ? entry.attribution.slice(attributionLead.length)
+  : String(entry.attribution || "");
 const paragraphs = String(entry.currentDefinition || "")
   .split(/\n\n+/)
   .map((part) => part.trim())
@@ -18,16 +22,14 @@ const paragraphs = String(entry.currentDefinition || "")
       <h1>Phainesis</h1>
     </header>
     <div class="prose">
-      {entry.attribution && (
-        <p>
-          <ApprovedBlocks text={entry.attribution} />
-        </p>
-      )}
       {paragraphs.map((part) => (
         <p>
           <ApprovedBlocks text={part} />
         </p>
       ))}
+      {lexicalContext && (
+        <p class="quiet"><ApprovedBlocks text={lexicalContext} /></p>
+      )}
     </div>
     <section class="band" aria-labelledby="sources-heading">
       <h2 id="sources-heading">Originating publications</h2>

@@ -87,7 +87,7 @@ export const GOVERNING_ARTICULATION = registry.publications.find(
 );
 
 export const HOME_SENTENCE =
-  "Æon Timæus Crux is an independent philosopher and author, founder of The Open-Ground Society, originator of Perpetualism and the philosophical articulation of Phainesis, developer of Open Ontology, and founder of the Phainological Research Program.";
+  "Founded by the independent philosopher and author Æon Timæus Crux, The Open-Ground Society draws its originating philosophical orientation from Perpetualism and its continuing research program, Phainology.";
 
 export const nav = [
   { href: sitePath("/"), label: "Home" },

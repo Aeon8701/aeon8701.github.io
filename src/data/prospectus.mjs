@@ -73,7 +73,7 @@ export const sections = [
     "id": "research",
     "title": "Phainological research",
     "paragraphs": [
-      "Phainology is the philosophical research program established by Æon Timæus Crux. It investigates constitutive conditions, regional problems, threshold questions and the adequacy of the very articulations through which inquiry proceeds. Its commitments are subject to comparative investigation, criticism and revision.",
+      "Phainology is the continuing philosophical research program of Perpetualism. It investigates constitutive conditions, regional problems, threshold questions and the adequacy of the very articulations through which inquiry proceeds. Its commitments are subject to comparative investigation, criticism and revision.",
       "Externalization Analysis is one limited, reproducible diagnostic developed within this program. It investigates whether a relationally generated determination acquires independent authority over the conditions that produced it. It distinguishes legitimate abstraction from unwarranted explanatory or institutional authority, and permits negative findings and findings of non-applicability. It is not a universal diagnosis of error."
     ],
     "links": [

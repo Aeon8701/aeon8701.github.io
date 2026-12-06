@@ -5,7 +5,6 @@ import { groupAttestations } from "../../data/provenance-display.mjs";
 import {
   pages,
   BIO_LEAD,
-  ATTRIBUTION_STATEMENTS,
   GOVERNING_ARTICULATION,
   AUTHOR_PATH,
   PERSON_NAME,
@@ -166,18 +165,19 @@ function sameAttestation(a, b) {
 
     <section class="band" aria-labelledby="about-contributions">
       <h2 id="about-contributions">Principal philosophical contributions</h2>
+      <p>The following articulations belong to the philosophical work of Æon Timæus Crux. Their precise attribution, historical development and qualifications are documented in the <a href={sitePath("/writing/#articulations-heading")}>provenance registry</a>.</p>
       <ul class="plain-list">
         {
           concepts.map((concept) => (
             <li id={concept.id}>
               {
                 concept.href === `${AUTHOR_PATH}#${concept.id}` ? (
-                  <span>{ATTRIBUTION_STATEMENTS[concept.id]}.</span>
+                  <span>{concept.name}</span>
                 ) : (
-                  <a href={sitePath(concept.href)}>{ATTRIBUTION_STATEMENTS[concept.id]}.</a>
+                  <a href={sitePath(concept.href)}>{concept.name}</a>
                 )
               }
-              {concept.id === "phainesis" && <span class="concept-role">Phainesis is appearing.</span>}
+              <span class="concept-role">{concept.functionLabel}{concept.id === "phainesis" ? "." : ""}</span>
               <AtlasLinks id={concept.id} />
             </li>
           ))
