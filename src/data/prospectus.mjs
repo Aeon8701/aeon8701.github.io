@@ -1,5 +1,5 @@
 // Public release only. No confidential technical or financial details.
-export const edition = {version: "1.3", date: "6 December 2026", label: "Public Institutional Prospectus · Volume IV"};
+export const edition = {version: "1.4", date: "6 December 2026", label: "Public Institutional Prospectus · Volume IV"};
 export const sections = [
   {
     "id": "overview",
@@ -67,8 +67,7 @@ export const sections = [
     "id": "civilization",
     "title": "Civilizational development",
     "paragraphs": [
-      "Civilizational Literacy proposes educational resources for understanding institutional relations, rights, responsibilities and avenues of participation, including legal and civic literacy for Black youth. Educational design, expertise, safeguarding, partners and funding remain to be established.",
-      "Ambient Civilizational Knowledge investigates access to consequential knowledge and its interpretation. It remains a research initiative rather than an established service or completed information infrastructure."
+      "Civilizational Literacy proposes educational resources for understanding institutional relations, rights, responsibilities and avenues of participation, including legal and civic literacy for Black youth. Educational design, expertise, safeguarding, partners and funding remain to be established."
     ],
     "links": []
   },
