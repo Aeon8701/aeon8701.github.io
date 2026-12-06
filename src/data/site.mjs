@@ -121,7 +121,7 @@ export const pages = {
     path: "/prospectus",
     title: titled("Institutional Prospectus"),
     description: "The Open-Ground Society’s public institutional prospectus: philosophy, research, technology, publishing, civilizational knowledge and stewardship.",
-    kind: "page",
+    kind: "prospectus",
   },
   support: {
     path: "/support",
@@ -710,7 +710,7 @@ export function buildGraph({ path, title, description, kind = "page", book = nul
       description,
       inLanguage: "en",
       isPartOf: { "@id": IDS.website },
-      about: { "@id": ["statement", "support", "stewardship"].includes(kind) ? IDS.organization : IDS.person },
+      about: { "@id": ["statement", "prospectus", "support", "stewardship"].includes(kind) ? IDS.organization : IDS.person },
     });
   }
 

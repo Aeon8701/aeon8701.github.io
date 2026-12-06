@@ -5,18 +5,12 @@ import { edition, sections } from "../data/prospectus.mjs";
 import "../styles/institutional.css";
 import "../styles/prospectus.css";
 const meta = pages.prospectus;
-const pillars = [
-  {name:"Research",detail:"Perpetualism, Phainology, Open Ontology and The Single Moment",href:"#research",tone:"research"},
-  {name:"Technology",detail:"Ambient Tech, Gleep and experimental computational inquiry",href:"#technology",tone:"technology"},
-  {name:"Publishing",detail:"Books, public scholarship, Visual Atlas and The Phainetic",href:"#publishing",tone:"publishing"},
-  {name:"Civilization",detail:"Intellectual autonomy, literacy and knowledge initiatives",href:"#civilization",tone:"civilization"}
-];
 const linkTo = (href) => href.startsWith("/") ? sitePath(href) : href;
 ---
 <Base title={meta.title} description={meta.description} path={meta.path} kind={meta.kind}>
   <div class="wrap institutional-page prospectus-page">
     <header class="page-intro prospectus-cover">
-      <p class="eyebrow">{edition.label} · {edition.date}</p>
+      <p class="eyebrow">{edition.label}</p>
       <p class="prospectus-print-name">{SITE_NAME}</p>
       <h1>The Architecture of an Undertaking.</h1>
       <p class="prospectus-subtitle">Philosophy | Science | Technology | Civilization</p>
@@ -24,7 +18,6 @@ const linkTo = (href) => href.startsWith("/") ? sitePath(href) : href;
       <div class="hero-actions prospectus-actions">
         <a class="mint-button" href="#overview">Explore the undertaking ↓</a>
         <a class="lavender-link" id="download-prospectus" href={sitePath("/prospectus/institutional-prospectus.pdf")} download>Download PDF ↓</a>
-        <button type="button" class="prospectus-print lavender-link" id="print-prospectus">Print / save as PDF</button>
       </div>
       <p class="prospectus-version">Public edition {edition.version} · {edition.date}</p>
     </header>
@@ -42,12 +35,14 @@ const linkTo = (href) => href.startsWith("/") ? sitePath(href) : href;
           <g class="pn-text" text-anchor="middle" dominant-baseline="central"><text x="320" y="48">Society</text><text x="320" y="116">Perpetualism</text><text x="95" y="215">Research</text><text x="245" y="215">Technology</text><text x="395" y="215">Publishing</text><text x="545" y="215">Civilization</text></g>
         </svg>
       </div>
-      <p class="diagram-note">A navigational representation of the developing portfolio, not a formal derivation or legal organization chart.</p>
-      <div class="prospectus-pillars">{pillars.map(p => <a class={"prospectus-pillar "+p.tone} href={p.href}><h3>{p.name}</h3><p>{p.detail}</p></a>)}</div>
+      <p class="diagram-note">Portfolio overview, not a legal organization chart.</p>
     </section>
     <nav class="statement-contents prospectus-contents" aria-label="Prospectus contents"><ol>{sections.map(s => <li><a href={"#"+s.id}>{s.title}</a></li>)}</ol></nav>
     <article class="statement-article prose prospectus-article" aria-label="Public institutional prospectus">
       {sections.map((s,i) => <section id={s.id} aria-labelledby={s.id+"-heading"}>
+        {s.id === "overview" && <><span id="foundations"></span><span id="history"></span></>}
+        {s.id === "research" && <span id="science"></span>}
+        {s.id === "publishing" && <span id="corpus"></span>}
         <p class="eyebrow">{String(i+1).padStart(2,"0")}</p><h2 id={s.id+"-heading"}>{s.title}</h2>
         {s.paragraphs.map(p => <p>{p}</p>)}
         {s.links.length > 0 && <div class="prospectus-references" aria-label="Related public records">{s.links.map(l => <a href={linkTo(l.href)}>{l.label} →</a>)}</div>}
@@ -55,11 +50,7 @@ const linkTo = (href) => href.startsWith("/") ? sitePath(href) : href;
     </article>
     <section class="band prose prospectus-edition" aria-label="Edition record">
       <p class="eyebrow">Edition record</p><h2>Continuity without preservation of error.</h2>
-      <p>Version {edition.version} · {edition.date}. Initial public institutional edition. Subsequent revisions will identify substantive changes. The public edition is distinct from internal research, financial and proprietary records.</p>
-      <div class="hero-actions"><a class="lavender-link" href={sitePath("/statement")}>Founding Statement →</a><a class="lavender-link" href={sitePath("/stewardship")}>Stewardship &amp; Accountability →</a><a class="lavender-link" href={sitePath("/contact")}>Correspondence →</a></div>
+      <p>Version 1.1 consolidates the institutional portfolio and clarifies the relationship between Open Ontology and Phainology. The public edition is distinct from internal research, financial and proprietary records.</p>
     </section>
   </div>
 </Base>
-<script>
-  document.getElementById("print-prospectus")?.addEventListener("click", () => window.print());
-</script>
