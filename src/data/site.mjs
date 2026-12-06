@@ -151,7 +151,7 @@ export const pages = {
   repositioning: {
     path: "/atlas/repositioning-philosophy",
     title: titled("The Repositioning of Philosophy"),
-    description: "A contemporary Blackprint of Phainology's proposed repositioning of philosophy within appearing, with historical transcript and governing sources.",
+    description: "A contemporary Blackprint of Phainology's proposed repositioning of philosophy within appearing, with commentary and governing sources.",
     kind: "atlas",
   },
   writing: {
