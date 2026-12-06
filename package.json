@@ -11,7 +11,9 @@
     "build": "astro build && node scripts/strip-cover-metadata.mjs",
     "preview": "astro preview --host 127.0.0.1 --port 4327",
     "validate": "node scripts/validate-jsonld.mjs",
-    "astro": "astro"
+    "astro": "astro",
+    "postbuild": "node scripts/render-prospectus-pdf.mjs",
+    "prospectus:pdf": "node scripts/render-prospectus-pdf.mjs"
   },
   "dependencies": {
     "@fontsource/cormorant-garamond": "^5.3.0",
