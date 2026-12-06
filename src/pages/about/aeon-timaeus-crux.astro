@@ -1,4 +1,6 @@
 ---
+import { existsSync } from "node:fs";
+import { join } from "node:path";
 import Base from "../../layouts/Base.astro";
 import AtlasLinks from "../../components/AtlasLinks.astro";
 import {
@@ -7,6 +9,8 @@ import {
 } from "../../data/site.mjs";
 
 const meta = pages.author;
+const portraitPath = "/founder.webp";
+const hasPortrait = existsSync(join(process.cwd(), "public", "founder.webp"));
 const timeline = registry.articulations.map(entry => ({
   id: entry.id, name: entry.name, substantive: entry.attestations?.earliestSubstantive
 })).filter(row => row.substantive?.date && row.substantive?.url)
@@ -19,9 +23,16 @@ if (!GOVERNING_ARTICULATION) throw new Error("Missing Third Articulation registr
 
 <Base title={meta.title} description={meta.description} path={meta.path} kind={meta.kind}>
   <div class="wrap">
-    <header class="page-intro">
-      <h1 translate="no">{PERSON_NAME}</h1>
-      <p class="lede">{BIO_LEAD}</p>
+    <header class:list={["page-intro", {"founder-intro": hasPortrait}]}>
+      <div class="founder-identification">
+        <h1 translate="no">{PERSON_NAME}</h1>
+        <p class="lede">{BIO_LEAD}</p>
+      </div>
+      {hasPortrait && (
+        <figure class="founder-portrait">
+          <img src={sitePath(portraitPath)} alt="Editorial portrait supplied for the founder profile" width="960" height="1280" loading="eager" decoding="async" />
+        </figure>
+      )}
     </header>
 
     <section class="band biography" aria-labelledby="about-undertaking">
@@ -84,6 +95,11 @@ if (!GOVERNING_ARTICULATION) throw new Error("Missing Third Articulation registr
   </div>
 </Base>
 <style>
+  .founder-intro { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,19rem); align-items:center; gap:clamp(1.5rem,4vw,3rem); max-width:none; }
+  .founder-identification { min-width:0; }
+  .founder-portrait { margin:0; width:100%; max-width:19rem; justify-self:end; }
+  .founder-portrait img { display:block; width:100%; height:auto; border:1px solid var(--line); }
+  @media(max-width:760px) { .founder-intro { grid-template-columns:minmax(0,1fr); } .founder-portrait { justify-self:start; max-width:min(100%,19rem); } }
   .development-groups {list-style:none;padding:0}
   .development-group {padding:1rem 0;border-bottom:1px solid var(--line)}
   .development-date {font-family:var(--mono);font-size:.85rem;margin:0 0 .5rem}
