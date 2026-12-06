@@ -35,14 +35,6 @@ if (!GOVERNING_ARTICULATION) throw new Error("Missing Third Articulation registr
       )}
     </header>
 
-    <section class="band biography" aria-labelledby="about-undertaking">
-      <h2 id="about-undertaking">Intellectual development</h2>
-      <div class="prose">
-        <p>The philosophical work proceeds from Perpetualism through the interrogation of finite understanding and ontological grounding. The articulation of Phainesis and zero-ground preceded the establishment of Phainology, the discipline proper to Open Ontology. Subsequent research investigates the conditions of differentiation and the operation of Externalization across distinct fields.</p>
-        <p><a href={sitePath("/atlas/repositioning-philosophy")}>The Repositioning of Philosophy →</a></p>
-      </div>
-    </section>
-
     <section class="band" aria-labelledby="about-contributions">
       <h2 id="about-contributions">Principal philosophical contributions</h2>
       <p>The following articulations belong to the philosophical work of Æon Timæus Crux. Their precise attribution, historical development and qualifications are documented in the <a href={sitePath("/writing/#articulations-heading")}>provenance registry</a>.</p>
@@ -68,7 +60,8 @@ if (!GOVERNING_ARTICULATION) throw new Error("Missing Third Articulation registr
 
     <section class="band developmental-record" aria-labelledby="about-development">
       <p class="eyebrow">Intellectual provenance</p>
-      <h2 id="about-development">The development of the work</h2>
+      <span id="about-undertaking"></span>
+      <h2 id="about-development">Intellectual development</h2>
       <p class="band-note">Earliest substantive formulations on record. Dates identify documented evidence, not invention or derivational priority. Archival upload dates are not necessarily original publication dates.</p>
       <ol class="development-groups">
         {groups.map(group => (
@@ -87,7 +80,7 @@ if (!GOVERNING_ARTICULATION) throw new Error("Missing Third Articulation registr
         <p><a href={GOVERNING_ARTICULATION.url}><cite translate="no">{GOVERNING_ARTICULATION.title}</cite></a>
         <span class="concept-role">{GOVERNING_ARTICULATION.subtitle} · <time datetime={GOVERNING_ARTICULATION.originalPublicationDate}>{GOVERNING_ARTICULATION.originalPublicationDate}</time></span></p>
       </div>
-      <p><a href={sitePath("/writing/#articulations-heading")}>Complete provenance registry →</a></p>
+      <p><a href={sitePath("/atlas/repositioning-philosophy")}>The Repositioning of Philosophy →</a></p>
     </section>
 
     <p><a href={sitePath("/books")}>Collected works →</a> · <a href={sitePath("/contact")}>Scholarly profiles and publication channels →</a></p>

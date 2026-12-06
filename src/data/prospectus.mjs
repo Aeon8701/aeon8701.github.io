@@ -1,25 +1,17 @@
 // Public release only. No confidential technical or financial details.
-export const edition = {version: "1.1", date: "6 December 2026", label: "Public Institutional Prospectus · Volume IV"};
+export const edition = {version: "1.2", date: "6 December 2026", label: "Public Institutional Prospectus · Volume IV"};
 export const sections = [
   {
     "id": "overview",
-    "title": "Institutional identity and orientation",
+    "title": "Institutional Scope",
     "paragraphs": [
-      "The Open-Ground Society is an emerging independent intellectual undertaking founded by Æon Timæus Crux. Its originating philosophical orientation is Perpetualism. Its institutional portfolio encompasses philosophical and scientific research, experimental computational technology, publication and civilizational knowledge.",
-      "The articulation of Phainesis and zero-ground preceded the establishment of Phainology. Open Ontology articulates intelligibility without presuming a secured external foundation or necessary closure; Phainology is the discipline proper to Open Ontology. This orientation informs the Society without exhausting the inquiries it seeks to sustain. Published work, experimental research and proposed initiatives retain distinct standards of evidence."
+      "The Open-Ground Society extends its originating philosophical orientation into scientific research, computational technology, intellectual publication and civilizational development. These undertakings possess distinct methodological responsibilities, standards of evidence and conditions of realization.",
+      "The Society seeks to cultivate the institutional conditions through which these investigations can be sustained, developed and transmitted without compromising the independence of inquiry."
     ],
     "links": [
       {
         "label": "The Founding Statement",
         "href": "/statement/"
-      },
-      {
-        "label": "The Repositioning of Philosophy",
-        "href": "/atlas/repositioning-philosophy/"
-      },
-      {
-        "label": "Intellectual development",
-        "href": "/about/aeon-timaeus-crux/"
       }
     ]
   },
@@ -27,8 +19,8 @@ export const sections = [
     "id": "research",
     "title": "Philosophical and scientific research",
     "paragraphs": [
-      "Phainology investigates constitutive conditions, regional problems, threshold questions and the adequacy of the articulations through which inquiry proceeds. Externalization Analysis extends the recognition of Externalization in The Gestalt Shift into a limited diagnostic of unwarranted explanatory or governing authority. Its application admits negative findings and findings of non-applicability.",
-      "The Single Moment is an ongoing foundational research direction concerning coordinated physical occurrence and the relationship between temporal descriptions. Investigations into coherence, irreversible ordering and consciousness proceed within their respective philosophical and theoretical jurisdictions. Scientific claims require formalization, comparison with established theories, empirical compatibility and independent review. Philosophical derivation alone does not establish physical demonstration."
+      "Phainological research proceeds through constitutive, regional, threshold and critical investigations. Externalization Analysis examines unwarranted explanatory or governing authority through a limited diagnostic methodology, with scope for negative findings and non-applicability.",
+      "The Single Moment investigates coordinated physical occurrence and the relationship between temporal descriptions. Work on coherence, irreversible ordering and consciousness proceeds within its respective philosophical and theoretical jurisdictions. Physical claims require formalization, empirical compatibility, comparison with established theories and independent review."
     ],
     "links": [
       {
@@ -45,8 +37,8 @@ export const sections = [
     "id": "technology",
     "title": "Technological development",
     "paragraphs": [
-      "Ambient Tech is an experimental computational research undertaking investigating the adequacy of AI-assisted determinations, including evidentiary dependence, the scope of claims and the conditions under which determinations require revision. The research is concerned with whether a philosophical orientation can yield measurable computational consequences. Its comparative advantage and production readiness have not been established.",
-      "Gleep — A Real World Glance is a distinct applied application development initiative directed toward the intelligibility of consequential institutional and real-world developments. Its intended utility is to make such information accessible outside specialized analytical environments. Source recovery, independent deployment and market validation remain development tasks. Additional fitness-related software is part of the wider portfolio under review. No currently available product, commercial performance or technological superiority is implied."
+      "Ambient Tech is an experimental investigation into the adequacy of AI-assisted determinations, including evidentiary dependence, the scope of claims and their revision. Comparative advantage and production readiness remain unestablished.",
+      "Gleep — A Real World Glance investigates how consequential institutional and real-world developments can be made accessible outside specialized analytical environments. Source recovery, independent deployment and market validation remain development tasks. Fitness-related software is also under review. These are development initiatives, not claims of product availability or commercial performance."
     ],
     "links": []
   },
@@ -54,8 +46,7 @@ export const sections = [
     "id": "publishing",
     "title": "Publishing and intellectual culture",
     "paragraphs": [
-      "The Society's existing channels comprise the five philosophical works, the Phainology research archive, audiovisual work and the Visual Atlas. Their distinct roles in the intellectual undertaking are documented in the books catalogue and corpus.",
-      "The Phainetic is a proposed editorial initiative intended to cultivate sustained philosophical and interdisciplinary inquiry in a curated, accessible format. Its development is prospective; it is not represented as an operating magazine, a funded publication or an established editorial board. The continuity of the existing research archive remains a distinct responsibility."
+      "The Phainetic is a proposed editorial initiative for sustained philosophical and interdisciplinary inquiry in a curated, accessible format. Its editorial board, funding and operation remain to be established. Existing publication channels are accessible below."
     ],
     "links": [
       {
@@ -76,21 +67,16 @@ export const sections = [
     "id": "civilization",
     "title": "Civilizational development",
     "paragraphs": [
-      "Civilizational Literacy is a proposed educational initiative concerned with the capacity to understand institutional relations, rights, responsibilities and avenues of participation, including legal and civic literacy for Black youth. Its educational design, appropriate expertise, safeguarding, partners and means of support remain to be established.",
-      "African Market research examines political-economic assessment through comparative methodological inquiry, while Ambient Civilizational Knowledge investigates conditions of access to consequential knowledge and its interpretation. These initiatives are developing inquiries, not assertions of established educational services, investment advice, completed information infrastructure or institutional partnerships."
+      "Civilizational Literacy proposes educational resources for understanding institutional relations, rights, responsibilities and avenues of participation, including legal and civic literacy for Black youth. Educational design, expertise, safeguarding, partners and funding remain to be established.",
+      "African Market research examines political-economic assessment through comparative methodological inquiry. Ambient Civilizational Knowledge investigates access to consequential knowledge and its interpretation. Neither constitutes an established service, investment advice or a completed information infrastructure."
     ],
-    "links": [
-      {
-        "label": "Public research archive",
-        "href": "https://aeonthinks.substack.com/archive"
-      }
-    ]
+    "links": []
   },
   {
     "id": "autonomy",
     "title": "Intellectual autonomy",
     "paragraphs": [
-      "The Society's particular commitment to Black and Indigenous intellectual life informs its intended allocation of resources, opportunities for independent inquiry and responsible preservation of intellectual and cultural materials. Future community-facing initiatives must remain accountable to the people whose knowledge and interests are concerned."
+      "Intended resource allocation prioritizes opportunities for independent Black and Indigenous intellectual life and responsible preservation of intellectual and cultural materials. Community-facing initiatives must remain accountable to the people whose knowledge and interests are concerned."
     ],
     "links": [
       {
@@ -103,8 +89,8 @@ export const sections = [
     "id": "stewardship",
     "title": "Institutional development and stewardship",
     "paragraphs": [
-      "The Society is the institutional identity of a developing undertaking, not a representation of separate incorporation, charitable status, an established governing board or funded programs. Administrative and financial arrangements remain subject to verification. The authorized receiving entity and contribution terms will be disclosed before contributions open.",
-      "Commercial development may support inquiry and practical utility but cannot independently establish philosophical truth or scientific adequacy. This prospectus is informational and is not an offer of securities, solicitation of investment or representation of tax deductibility."
+      "The Society remains a developing institutional undertaking. This identity does not represent separate incorporation, charitable status, an established governing board or funded programs. Administrative and financial arrangements remain subject to verification and disclosure through the stewardship record.",
+      "This prospectus is informational, not an offer of securities, a solicitation of investment or a representation of tax deductibility."
     ],
     "links": [
       {
@@ -121,7 +107,7 @@ export const sections = [
     "id": "collaboration",
     "title": "Collaboration and continuation",
     "paragraphs": [
-      "The Society welcomes serious engagement with its published work, including criticism, comparative research and inquiry into potential collaborations in philosophy, foundational science, computational research, publishing, educational development and intellectual preservation. No institutional affiliation or partnership is implied by this invitation."
+      "The Society welcomes criticism, comparative research and inquiries concerning prospective collaboration, including independent scholarship, development and institutional preservation. No affiliation or partnership is implied by this invitation."
     ],
     "links": [
       {

@@ -70,10 +70,6 @@ const atlasFeature = atlasTitles.map((title) => prints.find((print) => print.tit
               <a href={featured.url}>{featured.title}</a>
             </h2>
             {featuredLine ? <p class="feature-copy">{featuredLine}</p> : null}
-            <hr />
-            <p>
-              <a class="card-link" href={featured.url}>Read the paper →</a>
-            </p>
           </article>
         ) : (
           <p class="feature-copy">Not on record.</p>
