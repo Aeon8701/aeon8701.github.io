@@ -1,12 +1,10 @@
 ---
-import { SITE_NAME, AUTHOR_PATH, profiles, sitePath } from "../data/site.mjs";
+import { SITE_NAME, profiles, sitePath } from "../data/site.mjs";
 ---
 
 <footer class="site-footer">
   <div class="wrap">
     <p class="footer-name" translate="no">{SITE_NAME}</p>
-    <p class="footer-line"><a href={sitePath(AUTHOR_PATH)}>About the founder</a></p>
-    <p class="footer-line"><a href={sitePath("/prospectus")}>Institutional Prospectus</a></p>
     <p class="footer-line"><a href={sitePath("/stewardship")}>Stewardship &amp; Accountability</a> <span class="concept-role">Coming soon</span></p>
     <ul class="footer-links">
       {

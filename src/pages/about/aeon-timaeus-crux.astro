@@ -1,122 +1,20 @@
 ---
 import Base from "../../layouts/Base.astro";
 import AtlasLinks from "../../components/AtlasLinks.astro";
-import { groupAttestations } from "../../data/provenance-display.mjs";
 import {
-  pages,
-  BIO_LEAD,
-  GOVERNING_ARTICULATION,
-  AUTHOR_PATH,
-  PERSON_NAME,
-  PEN_NAME_NOTE,
-  concepts,
-  books,
-  sitePath,
-  bookPath,
-  registry,
-  formatPublished,
-  historicalPrintSource,
-  splitTitle,
+  pages, BIO_LEAD, GOVERNING_ARTICULATION, AUTHOR_PATH, PERSON_NAME,
+  PEN_NAME_NOTE, concepts, sitePath, registry, formatPublished
 } from "../../data/site.mjs";
 
 const meta = pages.author;
-if (!GOVERNING_ARTICULATION) throw new Error("Missing Third Articulation registry record");
-
-// Author-approved excerpts: fail the build rather than silently replacing wording.
-const approvedPassages = [
-  [
-    "epistemological-wound",
-    "The Epistemological Wound names the existential register of the Primary Constraint: finite understanding cannot fully possess the conditions through which anything becomes intelligible. This structural incompletion governs finite inquiry rather than reality itself and is not an assertion that knowledge or warranted certainty is impossible."
-  ],
-  [
-    "phainesis",
-    "Phainesis is appearing. It names neither a substance nor a process responsible for appearance, and neither presupposes nor produces an already constituted subject or object. It is co-extensive with zero ground without being identical to it. Its derivational priority establishes neither temporal precedence nor metaphysical sovereignty."
-  ],
-  [
-    "zero-ground",
-    "Zero ground is not a thing, empty layer, primordial void, smallest foundation, metaphysical property, or field waiting before appearing begins. It names the condition encountered when no external foundation has been secured and intelligibility nevertheless persists."
-  ],
-  [
-    "zero-ground",
-    "This names an encountered absence of secured external foundation. It is not a metaphysical assertion that reality is absolutely groundless."
-  ],
-  [
-    "phainology",
-    "Phainology is the discipline proper to Open Ontology: inquiry from within appearing into how differentiation, intelligibility, coherence, stabilization, and consequence arise without presupposing Being, subject, object, consciousness, Life, phenomenon, or external ground as first."
-  ],
-  [
-    "externalization-analysis",
-    "Externalization Analysis is a limited, reproducible diagnostic methodology for examining whether a relationally achieved determination has been detached from its generative dependencies, relocated as independently grounded and returned with explanatory or governing authority over its source field. Its application requires demonstrating the reversal of accountability rather than merely identifying abstraction, separation or institutional stabilization."
-  ]
-];
-const passages = approvedPassages.map(([id, text]) => {
-  const entry = registry.articulations.find((item) => item.id === id);
-  if (!entry || entry.definitionStatus !== "approved registry v2" ||
-      !entry.currentDefinition.includes(text) || !entry.governingSources?.length) {
-    throw new Error("Approved biography excerpt no longer matches registry: " + id);
-  }
-  return { id, text, name: entry.name, sources: entry.governingSources };
-});
-const editorial = [
-  "The philosophical undertaking developed within Perpetualism can be approached through its interrogation of finite understanding, ontological grounding, appearing, and the conditions of intelligibility.",
-  "The interrogation of ontological grounding is developed through Phainesis and zero ground.",
-  "The establishment of Phainology as a research program extends the philosophical undertaking into coordinated constitutive, regional, threshold and critical investigations.",
-  "Among the methodological developments within this undertaking is Externalization Analysis.",
-  "The developmental record preserves earlier formulations alongside subsequent refinements, restrictions and corrections, allowing the philosophical work to be examined through its documented development."
-];
-const biographySections = [
-  { text: editorial[0], quotes: [passages[0]] },
-  { text: editorial[1], quotes: passages.slice(1, 4) },
-  { text: editorial[2], quotes: [passages[4]] },
-  { text: editorial[3], quotes: [passages[5]] },
-];
-
-// Combine adjacent excerpts only when their registry entry and sources match.
-const biographyGroups = biographySections.map((section) => ({
-  text: section.text,
-  quotes: section.quotes.reduce((groups, quote) => {
-    const previous = groups[groups.length - 1];
-    if (previous && previous.id === quote.id) previous.texts.push(quote.text);
-    else groups.push({ ...quote, texts: [quote.text] });
-    return groups;
-  }, []),
-}));
-
-const timeline = registry.articulations.map((entry) => ({
-  id: entry.id,
-  name: entry.name,
-  substantive: entry.attestations?.earliestSubstantive,
-  evidence: groupAttestations(entry.attestations),
-})).filter((row) => row.substantive?.date && row.substantive?.url)
+const timeline = registry.articulations.map(entry => ({
+  id: entry.id, name: entry.name, substantive: entry.attestations?.earliestSubstantive
+})).filter(row => row.substantive?.date && row.substantive?.url)
   .sort((a, b) => a.substantive.date.localeCompare(b.substantive.date));
-const groups = [...new Set(timeline.map((row) => row.substantive.date))].map((date) => ({
-  date,
-  rows: timeline.filter((row) => row.substantive.date === date),
+const groups = [...new Set(timeline.map(row => row.substantive.date))].map(date => ({
+  date, rows: timeline.filter(row => row.substantive.date === date)
 }));
-const externalization = registry.articulations.find((entry) => entry.id === "externalization-analysis");
-const methodologyCard = externalization?.historicalFormulations?.find(
-  (item) => item.source === "Externalization Analysis Methodology Card",
-);
-const programSource = registry.articulations.find((entry) => entry.id === "phainology")
-  ?.governingSources?.find((source) => source.title === "Phainology as a Research Program");
-const programInventory = registry.publications.find((item) => item.url === programSource?.url);
-const archivalRecord = registry.publications.find((item) => item.id === "philarchive-CRUPIZ");
-if (!methodologyCard || !programSource || !programInventory || !archivalRecord) {
-  throw new Error("Missing required provenance references");
-}
-
-function sourceHref(url) {
-  return url.startsWith("/") ? sitePath(url) : url;
-}
-function governingLabel(source) {
-  return source.url === GOVERNING_ARTICULATION.url ? "Third Articulation" : source.title;
-}
-function isArchive(url) {
-  return url.startsWith("https://philarchive.org/");
-}
-function sameAttestation(a, b) {
-  return a && b && a.date === b.date && a.url === b.url && a.title === b.title;
-}
+if (!GOVERNING_ARTICULATION) throw new Error("Missing Third Articulation registry record");
 ---
 
 <Base title={meta.title} description={meta.description} path={meta.path} kind={meta.kind}>
@@ -127,39 +25,10 @@ function sameAttestation(a, b) {
     </header>
 
     <section class="band biography" aria-labelledby="about-undertaking">
-      <h2 id="about-undertaking">The philosophical undertaking</h2>
+      <h2 id="about-undertaking">Intellectual development</h2>
       <div class="prose">
-        {biographyGroups.map((section) => (
-          <>
-            <p>{section.text}</p>
-            {section.quotes.map((quote) => (
-              <figure class="registry-excerpt" data-registry-excerpt={quote.id}>
-                <blockquote>{quote.texts.map((text) => <p>{text}</p>)}</blockquote>
-                <figcaption class="concept-role">
-                  <a href={sitePath("/writing/#" + quote.id)}>Provenance registry — {quote.name}</a>
-                  <span class="governing-links">
-                    Governing {quote.sources.length === 1 ? "publication" : "publications"}:
-                    {" "}
-                    {quote.sources.map((source, index) => (
-                      <>
-                        {index > 0 && "; "}
-                        <a href={source.url}>{governingLabel(source)}</a>
-                        {source.locator && `, ${source.locator}`}
-                        {source.url === programSource.url && ` (${formatPublished(source.date)}; governing-source date)`}
-                      </>
-                    ))}
-                    {quote.id === "phainology" && (
-                      <span class="date-qualification">
-                        The publication inventory gives {formatPublished(programInventory.originalPublicationDate)} for the same work; the dates differ.
-                      </span>
-                    )}
-                  </span>
-                </figcaption>
-              </figure>
-            ))}
-          </>
-        ))}
-        <p>{editorial[4]}</p>
+        <p>The philosophical work proceeds from Perpetualism through the interrogation of finite understanding and ontological grounding. The articulation of Phainesis and zero-ground preceded the establishment of Phainology, the discipline proper to Open Ontology. Subsequent research investigates the conditions of differentiation and the operation of Externalization across distinct fields.</p>
+        <p><a href={sitePath("/atlas/repositioning-philosophy")}>The Repositioning of Philosophy →</a></p>
       </div>
     </section>
 
@@ -185,147 +54,38 @@ function sameAttestation(a, b) {
       </ul>
     </section>
 
+
     <section class="band developmental-record" aria-labelledby="about-development">
       <p class="eyebrow">Intellectual provenance</p>
       <h2 id="about-development">The development of the work</h2>
-      <p class="band-note">Earliest substantive formulations on record. These are dates of documented evidence, not dates of invention. The ordering is chronological, not derivational.</p>
-
+      <p class="band-note">Earliest substantive formulations on record. Dates identify documented evidence, not invention or derivational priority. Archival upload dates are not necessarily original publication dates.</p>
       <ol class="development-groups">
-        {groups.map((group) => (
+        {groups.map(group => (
           <li class="development-group">
             <h3 class="development-date"><time datetime={group.date}>{formatPublished(group.date)}</time></h3>
-            {group.rows.some((row) => isArchive(row.substantive.url)) && (
-              <p class="concept-role">PhilArchive sources: dates of substantive evidence, not independently verified original publication dates.</p>
-            )}
-            {group.rows.some((row) => row.substantive.url === archivalRecord.url) && (
-              <p class="concept-role">{archivalRecord.revisionDateNote}</p>
-            )}
-            <ul class="plain-list development-rows">
-              {group.rows.map((row) => (
-                <li class="development-row" data-articulation={row.id}>
-                  <h4><a href={sitePath("/writing/#" + row.id)}>{row.name}</a></h4>
-                  {row.evidence
-                    .slice()
-                    .sort((a, b) => Number(sameAttestation(b, row.substantive)) - Number(sameAttestation(a, row.substantive)))
-                    .map((source) => (
-                      <div class="development-source">
-                        <p>
-                          {!sameAttestation(source, row.substantive) && source.date && (
-                            <><time datetime={source.date}>{formatPublished(source.date)}</time>{" · "}</>
-                          )}
-                          {historicalPrintSource(source)
-                            ? <cite>{splitTitle(historicalPrintSource(source).title).heading} (historical print edition)</cite>
-                            : <a href={sourceHref(source.url)}><cite>{source.title}</cite></a>}
-                        </p>
-                        <p class="concept-role">
-                          {source.roles.map((role) =>
-                            role === "Earliest documented occurrence" && row.id === "externalization-analysis"
-                              ? role + " (conceptual ancestry of the operation)"
-                              : role === "Earliest verifiable publication" && isArchive(source.url)
-                                ? "Earliest verifiable archival record"
-                                : role
-                          ).join(" · ")}
-                        </p>
-                        {source.details.map((detail) => (
-                          <p class="concept-role">
-                            {source.roles.length > 1 && detail.roles.length !== source.roles.length ? detail.roles.join(" | ") + ": " : ""}
-                            {detail.text.replace(/ No verbatim book quotation was supplied\./, "")}
-                          </p>
-                        ))}
-                        {!sameAttestation(source, row.substantive) && isArchive(source.url) && (
-                          <p class="concept-role">Archival evidence; original publication date not established here.</p>
-                        )}
-                      </div>
-                    ))}
-                  {row.id === "externalization-analysis" && (
-                    <div class="development-note">
-                      <p class="concept-role">Earlier public methodological presentation</p>
-                      <p><time datetime={methodologyCard.date}>{formatPublished(methodologyCard.date)}</time>{" · "}
-                        <a href={methodologyCard.url}>{methodologyCard.source}</a>
-                      </p>
-                      <p class="concept-role">{methodologyCard.locator}</p>
-                    </div>
-                  )}
-                </li>
+            <ul class="plain-list">
+              {group.rows.map(row => (
+                <li><a href={sitePath("/writing/#" + row.id)}>{row.name}</a></li>
               ))}
             </ul>
           </li>
         ))}
       </ol>
-
-    <div class="development-governing" aria-labelledby="about-governing">
-      <h3 id="about-governing">Governing articulation of Open Ontology</h3>
-      <p>
-        <a href={GOVERNING_ARTICULATION.url}><cite translate="no">{GOVERNING_ARTICULATION.title}</cite></a>
-        <span class="concept-role">{GOVERNING_ARTICULATION.subtitle} · <time datetime={GOVERNING_ARTICULATION.originalPublicationDate}>{GOVERNING_ARTICULATION.originalPublicationDate}</time></span>
-      </p>
-    </div>
-    <p><a href={sitePath("/writing/#articulations-heading")}>Explore the complete provenance registry →</a></p>
+      <div class="development-governing" aria-labelledby="about-governing">
+        <h3 id="about-governing">Governing articulation of Open Ontology</h3>
+        <p><a href={GOVERNING_ARTICULATION.url}><cite translate="no">{GOVERNING_ARTICULATION.title}</cite></a>
+        <span class="concept-role">{GOVERNING_ARTICULATION.subtitle} · <time datetime={GOVERNING_ARTICULATION.originalPublicationDate}>{GOVERNING_ARTICULATION.originalPublicationDate}</time></span></p>
+      </div>
+      <p><a href={sitePath("/writing/#articulations-heading")}>Complete provenance registry →</a></p>
     </section>
 
-    <section class="band" aria-labelledby="about-books">
-      <h2 id="about-books">Books</h2>
-      {/* Publisher is documented on individual editions only. */}
-      <ul class="plain-list">
-        {
-          books.map((book) => (
-            <li>
-              <a href={sitePath(bookPath(book))} translate="no">{book.title}</a>
-            </li>
-          ))
-        }
-      </ul>
-    </section>
-
-    <p><a href={sitePath("/contact")}>Scholarly profiles and publication channels →</a></p>
+    <p><a href={sitePath("/books")}>Collected works →</a> · <a href={sitePath("/contact")}>Scholarly profiles and publication channels →</a></p>
     <p class="pen-name" translate="no">{PEN_NAME_NOTE}</p>
   </div>
 </Base>
-
 <style>
-  .registry-excerpt {
-    margin: 1.5rem 0 2rem;
-    padding-inline-start: clamp(1rem, 2vw, 1.5rem);
-    border-inline-start: 1px solid var(--accent-secondary, #d6b9d2);
-  }
-  .registry-excerpt blockquote { margin: 0; }
-  .registry-excerpt blockquote p { margin: 0 0 .65rem; }
-  .registry-excerpt figcaption { font-size: .85em; line-height: 1.5; }
-  .governing-links, .date-qualification { display: block; margin-top: .4rem; }
-  .development-groups { list-style: none; padding: 0; margin: 2rem 0; max-width: 68ch; }
-  .development-group {
-    border-inline-start: 1px solid var(--line, #393640);
-    padding: 0 0 1.75rem clamp(1rem, 3vw, 2rem);
-    position: relative;
-  }
-  .development-group::before {
-    content: "";
-    position: absolute;
-    inset-inline-start: -.25rem;
-    top: .45rem;
-    width: .45rem;
-    height: .45rem;
-    border-radius: 50%;
-    background: var(--lavender, #beb2df);
-  }
-  .development-date {
-    color: var(--gold, #e4cea7);
-    font: 500 .85rem/1.6 var(--mono, monospace);
-    margin: 0 0 .75rem;
-  }
-  .development-row { margin-bottom: .9rem; overflow-wrap: anywhere; }
-  .development-row h4 { font-size: 1.4rem; font-weight: 500; margin: 0 0 .3rem; }
-  .development-row h4 a { color: var(--ink, #eeeae2); }
-  .development-row p { margin: .4rem 0; }
-  .development-source + .development-source { margin-top: .7rem; }
-  .development-note, .development-governing {
-    border: 1px solid var(--line, #393640);
-    padding: clamp(1rem, 2.5vw, 1.5rem);
-    margin: 1rem 0;
-    overflow-wrap: anywhere;
-  }
-  .development-governing { max-width: 68ch; border-color: var(--gold, #e4cea7); }
-  @media (max-width: 480px) {
-    .registry-excerpt, .development-group { padding-inline-start: 1rem; }
-  }
+  .development-groups {list-style:none;padding:0}
+  .development-group {padding:1rem 0;border-bottom:1px solid var(--line)}
+  .development-date {font-family:var(--mono);font-size:.85rem;margin:0 0 .5rem}
+  .development-governing {margin:2rem 0}
 </style>

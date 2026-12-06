@@ -12,11 +12,11 @@ import {
 const meta = pages.books;
 
 const traversal = [
-  { id: "the-aristotelian-periphery", number: "01", stage: "Encounter", description: "The generative incompletion of philosophical systems", role: "Historical-methodological" },
-  { id: "the-gestalt-shift", number: "02", stage: "Recognition", description: "The operation of Externalization", role: "Diagnostic" },
-  { id: "the-triune-recursion", number: "03", stage: "Articulation", description: "The irreducible architecture of relational differentiation", role: "Structural" },
-  { id: "the-relational-constant", number: "04", stage: "Enactment", description: "Ethical and relational existence", role: "Ethical-relational" },
-  { id: "of-isness-and-suchness", number: "05", stage: "Embodiment", description: "The lived predicament of articulation", role: "Phainological-performative" },
+  { id: "the-aristotelian-periphery", number: "01", stage: "Encounter", description: "The generative incompletion of philosophical systems" },
+  { id: "the-gestalt-shift", number: "02", stage: "Recognition", description: "The operation of Externalization" },
+  { id: "the-triune-recursion", number: "03", stage: "Articulation", description: "The irreducible architecture of relational differentiation" },
+  { id: "the-relational-constant", number: "04", stage: "Enactment", description: "Ethical and relational existence" },
+  { id: "of-isness-and-suchness", number: "05", stage: "Embodiment", description: "The lived predicament of articulation" },
 ];
 const catalogue = traversal.map((entry) => {
   const book = books.find((volume) => volume.id === entry.id);
@@ -38,12 +38,12 @@ const catalogue = traversal.map((entry) => {
 
     <section class="corpus-orientation prose" aria-labelledby="traversal-heading">
       <h2 id="traversal-heading">Recommended Philosophical Traversal</h2>
-      <p>Recommended philosophical traversal, not a claim of strict derivational dependence. Following Articulation, Enactment and Embodiment constitute distinct movements rather than a necessary sequence.</p>
+      <p>The traversal does not imply strict derivational dependence. Enactment and Embodiment are distinct movements rather than a necessary sequence. The five books do not collectively constitute the complete derivation of Open Ontology: some presuppose earlier ontological articulations, while others contribute to their subsequent development.</p>
     </section>
 
     <div class="books" aria-label="Books in recommended philosophical order">
       {
-        catalogue.map(({ book, number, stage, description, role }) => {
+        catalogue.map(({ book, number, stage, description }) => {
           const parts = splitTitle(book.title);
           return (
             <article class="book" id={book.id}>
@@ -58,7 +58,6 @@ const catalogue = traversal.map((entry) => {
                   </a>
                 </h2>
                 <p class="corpus-description">{description}</p>
-                <p class="corpus-function"><span>Function within the corpus:</span> {role}</p>
                 <p class="book-meta">
                   {book.spotify || book.audiobook ? <span>Audiobook</span> : <span>ISBN <span translate="no">{book.isbn}</span></span>}
                 </p>
@@ -79,10 +78,6 @@ const catalogue = traversal.map((entry) => {
       }
     </div>
 
-    <section class="corpus-orientation prose" aria-labelledby="ontology-heading">
-      <h2 id="ontology-heading">Their Relationship to Open Ontology</h2>
-      <p>We should be careful not to imply that the five books collectively constitute the complete derivation of Open Ontology. Some of the books already presuppose earlier ontological articulations, while others contribute to their subsequent development.</p>
-    </section>
   </div>
 </Base>
 
@@ -117,14 +112,5 @@ const catalogue = traversal.map((entry) => {
     color: var(--ink);
     margin: 0.85rem 0 0.25rem;
     line-height: 1.5;
-  }
-  .corpus-function {
-    color: var(--ink-soft);
-    margin: 0 0 0.75rem;
-    overflow-wrap: anywhere;
-    line-height: 1.5;
-  }
-  .corpus-function span {
-    color: var(--muted);
   }
 </style>
