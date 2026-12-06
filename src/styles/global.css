@@ -887,6 +887,24 @@ p a[href^="http"],
     align-items: center;
     gap: 1.1rem 1.6rem;
   }
+
+  /* Keep the catalogue cover track independent of the source image's
+     intrinsic dimensions; the description receives the remaining width. */
+  .books > .book {
+    grid-template-columns: 9rem minmax(0, 1fr);
+  }
+
+  .books > .book > .book-cover--catalogue {
+    width: 100%;
+    max-width: 9rem;
+  }
+
+  .books > .book > .corpus-volume {
+    min-width: 0;
+    width: 100%;
+    justify-self: stretch;
+    overflow-wrap: anywhere;
+  }
 }
 
 @media (min-width: 761px) {
