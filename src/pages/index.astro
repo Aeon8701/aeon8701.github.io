@@ -49,6 +49,7 @@ const atlasFeature = atlasTitles.map((title) => prints.find((print) => print.tit
       <p class="eyebrow">Institutional purpose</p>
       <h2 id="institutional-heading">Philosophy as orientation.</h2>
       <p class="hero-dek">The current conditions of uncertainty within philosophy, compounded by an increasingly racialized intellectual climate in which the intellectual capacities and contributions of entire peoples are once again called into question, constitute part of the impetus for The Open-Ground Society's commitment to independent inquiry and the intellectual autonomy of Black and Indigenous minds.</p>
+      <p class="statement">{HOME_SENTENCE}</p>
       <p class="hero-actions">
         <a class="lavender-link" href={sitePath("/statement")}>The Founding Statement →</a>
         <a class="lavender-link" href={sitePath("/prospectus")}>The Institutional Prospectus →</a>
@@ -83,17 +84,14 @@ const atlasFeature = atlasTitles.map((title) => prints.find((print) => print.tit
     <section class="band section-architecture" id="architecture" aria-labelledby="architecture-heading">
       <p class="eyebrow">The intellectual architecture</p>
       <h2 id="architecture-heading">The Repositioning of Philosophy.</h2>
-      <div class="repositioning-intro prose">
-        <p>Philosophy does not stand outside the conditions through which its own inquiries become intelligible. Phainology begins from appearing and interrogates the conditions through which philosophical distinctions, disciplines and determinations become possible.</p>
-      </div>
       <RepositioningBlackprint />
-      <p class="diagram-note">A proposed repositioning of inquiry, not an ontological hierarchy or a claim of disciplinary supremacy.</p>
-      <p><a class="lavender-link" href={sitePath("/atlas/repositioning-philosophy")}>Explore the Blackprint and its development →</a></p>
+      <p><a class="lavender-link" href={sitePath("/atlas/repositioning-philosophy")}>Explore the Blackprint →</a></p>
     </section>
 
     <section class="band section-start" id="start-here" aria-labelledby="start-heading">
-      <p class="eyebrow">Start here</p>
-      <h2 id="start-heading">Foundational reading</h2>
+      <p class="eyebrow">Research and publications</p>
+      <h2 id="start-heading">Enter the Inquiry.</h2>
+      <h3>Foundational reading</h3>
       <ol class="start-list">
         {
           startHere.map((item) =>
@@ -113,9 +111,8 @@ const atlasFeature = atlasTitles.map((title) => prints.find((print) => print.tit
           )
         }
       </ol>
+      <CorpusIndex heading="Search the Corpus" labelledBy="corpus-heading" preview />
     </section>
-
-    <CorpusIndex kicker="Corpus | Index" heading="Explore the Corpus." labelledBy="corpus-heading" preview />
 
     <section class="band section-atlas" id="visual-atlas" aria-labelledby="atlas-feature-heading">
       <p class="eyebrow">Visual Atlas</p>
@@ -138,10 +135,6 @@ const atlasFeature = atlasTitles.map((title) => prints.find((print) => print.tit
         }
       </ul>
       <p><a class="atlas-enter" href={sitePath("/atlas")}>Enter the Visual Atlas →</a></p>
-    </section>
-
-    <section class="band section-record" aria-label="Approved identification">
-      <p class="statement">{HOME_SENTENCE}</p>
     </section>
 
     <section class="band section-books" aria-labelledby="books-heading">

@@ -87,10 +87,9 @@ export const GOVERNING_ARTICULATION = registry.publications.find(
 );
 
 export const HOME_SENTENCE =
-  "Founded by the independent philosopher and author Æon Timæus Crux, The Open-Ground Society draws its originating philosophical orientation from Perpetualism and its continuing research program, Phainology.";
+  "Founded by the independent philosopher and author Æon Timæus Crux, The Open-Ground Society draws its originating philosophical orientation from Perpetualism and pursues research through Phainology.";
 
 export const nav = [
-  { href: sitePath("/"), label: "Home" },
   { href: sitePath("/statement"), label: "Statement" },
   { href: sitePath("/prospectus"), label: "Prospectus" },
   { href: sitePath("/books"), label: "Books" },
@@ -292,7 +291,7 @@ export const concepts = [
     id: "phainology",
     name: "Phainology",
     role: "Research program established by Æon Timæus Crux",
-    functionLabel: "Philosophical research program",
+    functionLabel: "Discipline proper to Open Ontology",
     contributionLabel: "Research program established",
     tone: "lavender",
     href: "/writing/#phainology",
