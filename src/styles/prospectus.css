@@ -1,0 +1,47 @@
+.prospectus-page {font-family:"EB Garamond",Georgia,serif}
+.prospectus-page .page-intro {max-width: 78ch}
+.prospectus-page h1,.prospectus-page h2,.prospectus-page h3 {font-family:"Cormorant Garamond","EB Garamond",Georgia,serif}
+.prospectus-subtitle {font-size:clamp(1.15rem,2.5vw,1.65rem);color:var(--lavender);font-style:italic}
+.prospectus-version {font:400 .8rem/1.6 var(--mono);color:var(--ink-soft)}
+.prospectus-print-name {display:none}
+.prospectus-print {font:inherit;background:none;border:0;cursor:pointer;padding:.6rem 0;text-align:left}
+.prospectus-print:focus-visible {outline:2px solid var(--mint);outline-offset:4px}
+.prospectus-network {max-width:640px;margin:1rem auto 0;color:var(--muted)}
+.prospectus-network svg {display:block;width:100%;height:auto}
+.pn-text {fill:var(--ink);font:500 13px "EB Garamond",Georgia,serif}
+.pn-society,.pn-foundation,.pn-research,.pn-technology,.pn-publishing,.pn-civilization {fill:var(--surface);stroke:var(--lavender)}
+.pn-foundation,.pn-civilization {stroke:#c99bab}
+.pn-technology {stroke:var(--mint)}
+.pn-publishing {stroke:var(--gold)}
+.prospectus-pillars {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin-top:1.4rem}
+.prospectus-pillar {display:block;padding:1rem;border:1px solid var(--line);background:var(--surface);text-decoration:none}
+.prospectus-pillar:hover {border-color:var(--lavender)}
+.prospectus-pillar h3 {margin:0 0 .4rem;color:var(--lavender);font-size:1.5rem}
+.prospectus-pillar.technology h3 {color:var(--mint)}
+.prospectus-pillar.publishing h3 {color:var(--gold)}
+.prospectus-pillar.civilization h3 {color:#c99bab}
+.prospectus-pillar p {margin:0;color:var(--ink-soft)}
+.prospectus-article {max-width:75ch}
+.prospectus-references {display:flex;flex-wrap:wrap;gap:.25rem 1rem}
+.prospectus-references a {display:inline-flex;align-items:center;min-height:44px;color:var(--lavender);font-size:1.03rem}
+@media(max-width:600px){.prospectus-pillars{grid-template-columns:1fr}.prospectus-network{display:none}}
+@page {size:letter;margin:.75in}
+@media print {
+  html,body,.site,main,.wrap,.prospectus-page {background:#fff!important;color:#19191c!important;max-width:none!important;width:auto!important;margin:0!important;padding:0!important;font-family:"EB Garamond",Georgia,serif!important;box-shadow:none!important}
+  body:before,body:after,.site-header,.site-footer,.skip,.prospectus-actions,.prospectus-edition .hero-actions,.prospectus-network,.prospectus-pillars,.prospectus-architecture,.prospectus-contents {display:none!important}
+  body * {animation:none!important;transition:none!important;text-shadow:none!important;box-shadow:none!important}
+  body > :not(.site){display:none!important}
+  .prospectus-page .page-intro,.prospectus-article,.prospectus-edition{max-width:none!important}
+  .prospectus-print-name{display:block;font-size:15pt;font-weight:500;margin:0 0 12pt}
+  .prospectus-page h1{font-size:34pt!important;line-height:1.08!important;color:#241b35!important;margin:14pt 0}
+  .prospectus-page h2{font-size:21pt!important;line-height:1.15!important;color:#241b35!important;break-after:avoid}
+  .prospectus-page h1,.prospectus-page h2,.prospectus-page h3{font-family:"EB Garamond",Georgia,serif!important}
+  .prospectus-page p,.prospectus-page a,.prospectus-page .eyebrow,.prospectus-page .lede{color:#29262d!important}
+  .prospectus-page p{font-size:12pt!important;line-height:1.45!important;orphans:3;widows:3}
+  .prospectus-page .eyebrow,.prospectus-page .prospectus-version{font-family:"EB Garamond",Georgia,serif!important;font-size:10pt!important}
+  .prospectus-cover{break-after:page;padding:1.1in 0!important}
+  .prospectus-article section{margin:0 0 20pt!important;break-inside:avoid}
+  .prospectus-references{display:block}
+  .prospectus-references a{display:inline!important;min-height:0!important;font-size:10pt!important;text-decoration:underline;margin-right:12pt}
+  .prospectus-edition{break-inside:avoid;border-top:1px solid #aaa!important;margin-top:16pt!important}
+}

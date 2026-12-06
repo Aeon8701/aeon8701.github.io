@@ -92,6 +92,7 @@ export const HOME_SENTENCE =
 export const nav = [
   { href: sitePath("/"), label: "Home" },
   { href: sitePath("/statement"), label: "Statement" },
+  { href: sitePath("/prospectus"), label: "Prospectus" },
   { href: sitePath("/books"), label: "Books" },
   { href: sitePath("/writing"), label: "Writing & Media" },
   { href: sitePath("/atlas"), label: "Visual Atlas" },
@@ -116,6 +117,12 @@ export const pages = {
     title: titled("The Founding Statement"),
     description: "The Society's institutional purpose: philosophy as orientation, intellectual independence, and the cultivation of Black and Indigenous intellectual life.",
     kind: "statement",
+  },
+  prospectus: {
+    path: "/prospectus",
+    title: titled("Institutional Prospectus"),
+    description: "The Open-Ground Society’s public institutional prospectus: philosophy, research, technology, publishing, civilizational knowledge and stewardship.",
+    kind: "page",
   },
   support: {
     path: "/support",

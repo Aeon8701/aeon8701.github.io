@@ -1,0 +1,64 @@
+---
+import Base from "../layouts/Base.astro";
+import { pages, sitePath, SITE_NAME } from "../data/site.mjs";
+import { edition, sections } from "../data/prospectus.mjs";
+import "../styles/institutional.css";
+import "../styles/prospectus.css";
+const meta = pages.prospectus;
+const pillars = [
+  {name:"Research",detail:"Perpetualism, Phainology, Open Ontology and The Single Moment",href:"#research",tone:"research"},
+  {name:"Technology",detail:"Ambient Tech, Gleep and experimental computational inquiry",href:"#technology",tone:"technology"},
+  {name:"Publishing",detail:"Books, public scholarship, Visual Atlas and The Phainetic",href:"#publishing",tone:"publishing"},
+  {name:"Civilization",detail:"Intellectual autonomy, literacy and knowledge initiatives",href:"#civilization",tone:"civilization"}
+];
+const linkTo = (href) => href.startsWith("/") ? sitePath(href) : href;
+---
+<Base title={meta.title} description={meta.description} path={meta.path} kind={meta.kind}>
+  <div class="wrap institutional-page prospectus-page">
+    <header class="page-intro prospectus-cover">
+      <p class="eyebrow">{edition.label} · {edition.date}</p>
+      <p class="prospectus-print-name">{SITE_NAME}</p>
+      <h1>The Architecture of an Undertaking.</h1>
+      <p class="prospectus-subtitle">Philosophy | Science | Technology | Civilization</p>
+      <p class="lede">An independent intellectual undertaking founded upon Perpetualism, committed to the development, preservation and practical consequence of inquiry.</p>
+      <div class="hero-actions prospectus-actions">
+        <a class="mint-button" href="#overview">Explore the undertaking ↓</a>
+        <button type="button" class="prospectus-print lavender-link" id="print-prospectus">Print / save as PDF</button>
+      </div>
+      <p class="prospectus-version">Public edition {edition.version} · {edition.date} · Founded by Æon Timæus Crux</p>
+    </header>
+    <section class="band prospectus-architecture" aria-labelledby="prospectus-architecture-title">
+      <p class="eyebrow">Institutional architecture</p>
+      <h2 id="prospectus-architecture-title">One undertaking, distinct responsibilities.</h2>
+      <div class="prospectus-network" aria-hidden="true">
+        <svg viewBox="0 0 640 290" role="presentation">
+          <g fill="none" stroke="currentColor" stroke-width="1.1" opacity=".65">
+            <path d="M320 48V116 M320 116L95 215 M320 116L245 215 M320 116L395 215 M320 116L545 215"/>
+            <path d="M95 215L545 215 M245 215L395 215" stroke-dasharray="4 5" opacity=".5"/>
+          </g>
+          <g stroke-width="1.2"><circle cx="320" cy="48" r="34" class="pn-society"/><circle cx="320" cy="116" r="42" class="pn-foundation"/>
+            <circle cx="95" cy="215" r="42" class="pn-research"/><circle cx="245" cy="215" r="42" class="pn-technology"/><circle cx="395" cy="215" r="42" class="pn-publishing"/><circle cx="545" cy="215" r="42" class="pn-civilization"/></g>
+          <g class="pn-text" text-anchor="middle" dominant-baseline="central"><text x="320" y="48">Society</text><text x="320" y="116">Perpetualism</text><text x="95" y="215">Research</text><text x="245" y="215">Technology</text><text x="395" y="215">Publishing</text><text x="545" y="215">Civilization</text></g>
+        </svg>
+      </div>
+      <p class="diagram-note">A navigational representation of the developing portfolio, not a formal derivation or legal organization chart.</p>
+      <div class="prospectus-pillars">{pillars.map(p => <a class={"prospectus-pillar "+p.tone} href={p.href}><h3>{p.name}</h3><p>{p.detail}</p></a>)}</div>
+    </section>
+    <nav class="statement-contents prospectus-contents" aria-label="Prospectus contents"><ol>{sections.map(s => <li><a href={"#"+s.id}>{s.title}</a></li>)}</ol></nav>
+    <article class="statement-article prose prospectus-article" aria-label="Public institutional prospectus">
+      {sections.map((s,i) => <section id={s.id} aria-labelledby={s.id+"-heading"}>
+        <p class="eyebrow">{String(i+1).padStart(2,"0")}</p><h2 id={s.id+"-heading"}>{s.title}</h2>
+        {s.paragraphs.map(p => <p>{p}</p>)}
+        {s.links.length > 0 && <div class="prospectus-references" aria-label="Related public records">{s.links.map(l => <a href={linkTo(l.href)}>{l.label} →</a>)}</div>}
+      </section>)}
+    </article>
+    <section class="band prose prospectus-edition" aria-label="Edition record">
+      <p class="eyebrow">Edition record</p><h2>Continuity without preservation of error.</h2>
+      <p>Version {edition.version} · {edition.date}. Initial public institutional edition. Subsequent revisions will identify substantive changes. The public edition is distinct from internal research, financial and proprietary records.</p>
+      <div class="hero-actions"><a class="lavender-link" href={sitePath("/statement")}>Founding Statement →</a><a class="lavender-link" href={sitePath("/stewardship")}>Stewardship &amp; Accountability →</a><a class="lavender-link" href={sitePath("/contact")}>Correspondence →</a></div>
+    </section>
+  </div>
+</Base>
+<script>
+  document.getElementById("print-prospectus")?.addEventListener("click", () => window.print());
+</script>
