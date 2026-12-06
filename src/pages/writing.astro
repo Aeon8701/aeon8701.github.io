@@ -4,7 +4,7 @@ import ApprovedBlocks from "../components/ApprovedBlocks.astro";
 import AtlasLinks from "../components/AtlasLinks.astro";
 import CorpusIndex from "../components/CorpusIndex.astro";
 import { groupAttestations } from "../data/provenance-display.mjs";
-import { pages, registry, sitePath, historicalPrintSource, splitTitle } from "../data/site.mjs";
+import { pages, registry, sitePath, historicalPrintSource, splitTitle, GOVERNING_ARTICULATION } from "../data/site.mjs";
 
 const meta = pages.writing;
 
@@ -39,7 +39,7 @@ function noteSegments(value) {
 
     <section class="band" aria-labelledby="articulations-heading">
       <h2 id="articulations-heading">Articulations</h2>
-      <p class="prose">The records below document the development of the philosophical corpus. Each entry retains its precise attribution and scope alongside its originating publications, governing sources and historical formulations.</p>
+      <p class="prose">The records below preserve attribution, originating publications, governing sources and historical formulations. The <a href={GOVERNING_ARTICULATION.url}>{GOVERNING_ARTICULATION.title}</a> (Third Articulation, {GOVERNING_ARTICULATION.originalPublicationDate}) is cited in shortened form below.</p>
       {
         registry.articulations.map((item) => (
           <article class="corpus-entry" id={item.id}>
@@ -80,9 +80,15 @@ function noteSegments(value) {
                   <ul class="plain-list">
                     {item.governingSources.map((source) => (
                       <li>
-                        <a href={source.url}>{source.title}</a>
+                        <a href={source.url} title={source.title}>{source.url === GOVERNING_ARTICULATION.url ? "Third Articulation" : source.title}</a>
                         {source.locator ? `, ${source.locator}` : ""}
                         {source.date ? `, ${source.date}` : ""}
+                        {item.id === "phainology" && source.title === "Phainology as a Research Program" && (() => {
+                          const inventory = registry.publications.find(p => p.url === source.url);
+                          return inventory?.originalPublicationDate && inventory.originalPublicationDate !== source.date
+                            ? <p class="concept-role">Governing-source date: {source.date}; publication inventory date: {inventory.originalPublicationDate}. The records differ.</p>
+                            : null;
+                        })()}
                       </li>
                     ))}
                   </ul>
