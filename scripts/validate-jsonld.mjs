@@ -312,12 +312,13 @@ if (homepageRows.length !== HOMEPAGE_CORPUS_TITLES.length ||
 }
 const writing = await readFile(join(dist, "writing", "index.html"), "utf8");
 const writingRows = corpusRows(writing);
-const writingVisible = visibleText(writing);
+const writingVisible = decodeHtml(visibleText(writing).replace(/<[^>]*>/g, " ")).replace(/\s+/g, " ");
 for (const articulation of registry.articulations) {
   if (!articulation.attribution) continue;
-  const lead = articulation.attribution.split(/\n\n+/)[0];
-  // Preserve the complete source record in the disclosure, not repetitive summary labels.
-  if (!writingVisible.includes(lead.replace(/\s+/g, " "))) fail("Writing missing preserved attribution: " + articulation.id);
+  // Preserve each paragraph of the source record in the disclosure.
+  for (const part of articulation.attribution.split(/\n\n+/)) {
+    if (!writingVisible.includes(part.trim().replace(/\s+/g, " "))) fail("Writing missing preserved attribution: " + articulation.id);
+  }
 }
 if ((writing.match(/class="quiet articulation-attribution"/g) || []).length !== registry.articulations.filter(a => a.attribution).length) {
   fail("Writing must retain one attribution disclosure per attributed articulation");
