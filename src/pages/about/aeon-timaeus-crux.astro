@@ -9,8 +9,8 @@ import {
 } from "../../data/site.mjs";
 
 const meta = pages.author;
-const portraitPath = "/founder.webp";
-const hasPortrait = existsSync(join(process.cwd(), "public", "founder.webp"));
+const portraitPath = "/1777176960556.jpg";
+const hasPortrait = existsSync(join(process.cwd(), "public", "1777176960556.jpg"));
 const timeline = registry.articulations.map(entry => ({
   id: entry.id, name: entry.name, substantive: entry.attestations?.earliestSubstantive
 })).filter(row => row.substantive?.date && row.substantive?.url)
