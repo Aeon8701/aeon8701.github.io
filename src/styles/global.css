@@ -1846,3 +1846,21 @@ body[data-atmosphere="atlas"] .commentary { background: var(--surface); }
  .division-link:nth-child(4) span{color:var(--champagne)}
  .home-identity .hero-lines .ground{font-synthesis:style}
 }
+
+/* Champagne participates in the shared editorial palette, not the reading canvas. */
+@media screen {
+ .nav a:nth-child(3),.footer-links li:nth-child(2) a{color:var(--champagne)}
+ .home-identity .hero-lines .society{color:var(--champagne)}
+ .division-link:nth-child(4){color:var(--champagne)}
+ .division-link:nth-child(4) p{color:var(--muted)}
+ .page-intro h1 .sub,.book h2 .sub,body[data-atmosphere="books"] .book h2 .sub{color:var(--champagne)}
+ .statement-article section:nth-of-type(3n+2) h2,.prospectus-narrative section:nth-of-type(2) h2{color:var(--champagne)}
+ .section-start .corpus-number,.corpus-row .publication-type{color:var(--champagne)}
+ .chip[data-corpus-domain="Ontology"]{--chip-accent:var(--champagne)}
+ .research-card .card-kicker,.split-aside,.atlas-card-title{color:var(--champagne)}
+ .atlas-grid li:nth-child(3n+1) .atlas-card-title{color:var(--mint)}
+ .atlas-grid li:nth-child(3n+2) .atlas-card-title{color:var(--lavender)}
+ .atlas-grid li:nth-child(3n+3) .atlas-card-title{color:var(--champagne)}
+ .institutional-page .prospectus-version{color:var(--champagne)}
+ .support-panel>h2,.institutional-next h2{color:var(--champagne)}
+}
