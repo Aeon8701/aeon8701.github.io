@@ -1,10 +1,10 @@
 :root {
   --bg: #080809;
-  --surface: #101015;
-  --ink: #eeeae2;
-  --ink-soft: #b8b3bc;
-  --muted: #a39da9;
-  --gold: #e4cea7;
+  --surface: #121216;
+  --ink: #B5D5C9;
+  --ink-soft: #C4C3CE;
+  --muted: #A9A8B3;
+  --gold: #B5D5C9;
   --line: #393640;
   --line-soft: #393640;
   --border: #77717f;
@@ -43,7 +43,7 @@ img {
 }
 
 :focus-visible {
-  outline: 2px solid #eeeae2;
+  outline: 2px solid #B5D5C9;
   outline-offset: 3px;
 }
 
@@ -385,7 +385,7 @@ h2.eyebrow {
 }
 
 .orb:focus-visible .sphere {
-  outline: 2px solid #f4f1ea;
+  outline: 2px solid #D9D9E1;
   outline-offset: 6px;
 }
 
@@ -441,7 +441,7 @@ h2.eyebrow {
 }
 
 .sphere {
-  --lit: #f4f1ea;
+  --lit: #D9D9E1;
   --mid: #c8c2b6;
   --shade: #6e6a62;
   display: block;
@@ -536,7 +536,7 @@ p a[href^="http"],
 .channels a:hover,
 .plain-list a:hover,
 .index-list a:hover .index-title {
-  color: #f6e3de;
+  color: #DFB5BE;
 }
 
 .index-list {
@@ -870,7 +870,7 @@ p a[href^="http"],
 }
 
 .footer-links a:hover {
-  color: #f6e3de;
+  color: #DFB5BE;
 }
 
 @media (min-width: 560px) {
@@ -1133,8 +1133,8 @@ p a[href^="http"],
   flex-direction: column;
 }
 
-.hero-lines .ground { color: #d5c4ea; }
-.hero-lines .society { color: #e6d3ae; }
+.hero-lines .ground { color: #BEB2DF; }
+.hero-lines .society { color: #B5D5C9; }
 
 .hero-dek {
   max-width: 68ch;
@@ -1176,12 +1176,12 @@ p a[href^="http"],
 
 .lavender-link,
 .card-link {
-  color: #d7c6ee;
+  color: #BEB2DF;
   border-bottom: 1px solid rgba(215, 198, 238, 0.7);
   padding-bottom: 0.15rem;
 }
 
-.section-philosophy .eyebrow { color: #b7d4c6; }
+.section-philosophy .eyebrow { color: #B5D5C9; }
 
 .split-label {
   display: flex;
@@ -1193,10 +1193,10 @@ p a[href^="http"],
   letter-spacing: 0.12em;
   line-height: 1.4;
   text-transform: uppercase;
-  color: #b7d4c6;
+  color: #B5D5C9;
 }
 
-.split-aside { color: #d8d2c8; }
+.split-aside { color: #A9A8B3; }
 
 .research-card {
   border: 1px solid rgba(213, 196, 234, 0.55);
@@ -1209,7 +1209,7 @@ p a[href^="http"],
   font-size: 0.8125rem;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: #d8d2c8;
+  color: #A9A8B3;
 }
 
 .lavender-title {
@@ -1233,7 +1233,7 @@ p a[href^="http"],
   margin: 1.15rem 0 1rem;
 }
 
-.section-architecture .eyebrow { color: #b7d4c6; }
+.section-architecture .eyebrow { color: #B5D5C9; }
 
 .section-architecture h2 {
   max-width: 16ch;
@@ -1322,7 +1322,7 @@ p a[href^="http"],
 .tone-lilac { --lit: #f4eaf8; --mid: #d8c4e8; --shade: #b89ad0; }
 .tone-mint { --lit: #e8f6f0; --mid: #b7ddd0; --shade: #7fb8a8; }
 
-.section-corpus .eyebrow { color: #d4c4ec; }
+.section-corpus .eyebrow { color: #BEB2DF; }
 
 .section-corpus h2 {
   max-width: 12ch;
@@ -1343,7 +1343,7 @@ p a[href^="http"],
   width: 1.15rem;
   height: 1.15rem;
   flex: none;
-  stroke: #d4c4ec;
+  stroke: #BEB2DF;
   fill: none;
   stroke-width: 1.6;
 }
@@ -1359,7 +1359,7 @@ p a[href^="http"],
 }
 
 .search-field input:focus { outline: none; }
-.search-field:focus-within { outline: 2px solid #eeeae2; outline-offset: 3px; }
+.search-field:focus-within { outline: 2px solid #B5D5C9; outline-offset: 3px; }
 
 .corpus-search { display: block; }
 
@@ -1412,7 +1412,7 @@ p a[href^="http"],
   font-size: 14px;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: #eeeae2;
+  color: #B5D5C9;
 }
 
 .corpus-count { margin: 0.9rem 0 0; }
@@ -1437,7 +1437,7 @@ p a[href^="http"],
   font-weight: 500;
   font-size: 14px;
   letter-spacing: 0.02em;
-  color: #eeeae2;
+  color: #B5D5C9;
   background: transparent;
   border: 1px solid #77717f;
   padding: 0.45rem 0.75rem;
@@ -1445,19 +1445,19 @@ p a[href^="http"],
   cursor: pointer;
 }
 
-.chip-all { color: #f4f1ea; }
-.chip-ontology { color: #e6d3a8; }
-.chip-physics { color: #b7cbe8; }
-.chip-consciousness { color: #f0c2d4; }
-.chip-ethics { color: #f0d0cc; }
-.chip-methodology { color: #c5ddd0; }
-.chip-language { color: #d4c4ec; }
-.chip-uncategorized { color: #c8c2b8; }
+.chip-all { color: #D9D9E1; }
+.chip-ontology { color: #B5D5C9; }
+.chip-physics { color: #BEB2DF; }
+.chip-consciousness { color: #D6B9D2; }
+.chip-ethics { color: #DFB5BE; }
+.chip-methodology { color: #B5D5C9; }
+.chip-language { color: #BEB2DF; }
+.chip-uncategorized { color: #A9A8B3; }
 
 .chip[aria-pressed="true"] {
-  background: #eeeae2;
+  background: #B5D5C9;
   color: #1a140c;
-  border-color: #eeeae2;
+  border-color: #B5D5C9;
 }
 
 .descriptor {
@@ -1468,13 +1468,13 @@ p a[href^="http"],
   line-height: 1.4;
 }
 
-.descriptor-ontology { color: #e6d3a8; }
-.descriptor-physics { color: #b7cbe8; }
-.descriptor-consciousness { color: #f0c2d4; }
-.descriptor-ethics { color: #f0d0cc; }
-.descriptor-methodology { color: #c5ddd0; }
-.descriptor-language { color: #d4c4ec; }
-.descriptor-uncategorized { color: #c8c2b8; }
+.descriptor-ontology { color: #B5D5C9; }
+.descriptor-physics { color: #BEB2DF; }
+.descriptor-consciousness { color: #D6B9D2; }
+.descriptor-ethics { color: #DFB5BE; }
+.descriptor-methodology { color: #B5D5C9; }
+.descriptor-language { color: #BEB2DF; }
+.descriptor-uncategorized { color: #A9A8B3; }
 
 .corpus-row {
   border-bottom: 1px solid var(--line-soft);
@@ -1528,13 +1528,13 @@ p a[href^="http"],
   font-size: 0.875rem;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: #e6d3a8;
+  color: #B5D5C9;
 }
 
 .section-atlas .eyebrow,
 .section-atlas h2,
 .section-atlas .tile-title,
-.atlas-enter { color: #e6e2da; }
+.atlas-enter { color: #D9D9E1; }
 
 .atlas-tiles {
   list-style: none;
@@ -1550,7 +1550,7 @@ p a[href^="http"],
   height: 100%;
   border: 1px solid rgba(230, 226, 218, 0.7);
   padding: 0.85rem;
-  color: #e6e2da;
+  color: #D9D9E1;
   text-decoration: none;
 }
 
@@ -1574,7 +1574,7 @@ p a[href^="http"],
 .section-record { border-top: 1px solid var(--line); }
 
 body[data-atmosphere="books"] .page-intro h1 { font-style: italic; }
-body[data-atmosphere="atlas"] { --gold: #f4f1ea; }
+body[data-atmosphere="atlas"] { --gold: var(--mint); }
 body[data-atmosphere="corpus"] .page-intro h1 { letter-spacing: -0.035em; }
 
 @media (max-width: 720px) {
@@ -1605,25 +1605,25 @@ body[data-atmosphere="corpus"] .page-intro h1 { letter-spacing: -0.035em; }
   --mint: #b5d5c9;
   --accent: var(--gold);
   --accent-secondary: var(--mauve);
-  --hall-ink: #eeeae2;
+  --hall-ink: #B5D5C9;
   --reading-width: 68ch;
 }
 body[data-atmosphere="philosophy"], .section-philosophy, .section-architecture, .section-start {
-  --accent: #e4cea7;
+  --accent: #B5D5C9;
   --accent-secondary: #d6b9d2;
 }
 .section-research, body[data-atmosphere="research"] {
-  --surface: #101014;
+  --surface: #121216;
   --accent: #b5d5c9;
   --accent-secondary: #beb2df;
 }
 body[data-atmosphere="corpus"], .section-corpus {
-  --surface: #0c0c10;
+  --surface: #121216;
   --accent: #beb2df;
-  --accent-secondary: #e4cea7;
+  --accent-secondary: #B5D5C9;
 }
 body[data-atmosphere="atlas"], .section-atlas {
-  --surface: #0c0c0c;
+  --surface: #121216;
   --accent: #f2f2f2;
   --accent-secondary: #d0d0d0;
   --muted: #b6b6b6;
@@ -1634,12 +1634,12 @@ body[data-atmosphere="atlas"], .section-atlas {
   --border: #858585;
 }
 body[data-atmosphere="books"], .section-books {
-  --surface: #100d10;
+  --surface: #121216;
   --accent: #dfb5be;
-  --accent-secondary: #e4cea7;
+  --accent-secondary: #B5D5C9;
 }
 body[data-atmosphere="corpus"] { --hall-ink: #beb2df; }
-body[data-atmosphere="books"] { --hall-ink: #e4cea7; }
+body[data-atmosphere="books"] { --hall-ink: #B5D5C9; }
 body[data-atmosphere="atlas"] { --hall-ink: #b6b6b6; }
 .hall .ink { stroke: var(--hall-ink); }
 .frame { z-index: 1; border-color: rgba(238,234,226,.12); }
@@ -1656,7 +1656,7 @@ body[data-atmosphere="atlas"] { --hall-ink: #b6b6b6; }
 .split-label { color: var(--accent); }
 .split-label p { margin: 0; }
 .split-aside, .lavender-title { color: var(--accent-secondary); }
-.research-card { background: linear-gradient(120deg, #101014, #0c0c10 75%); border-color: #77717f; padding: clamp(22px, 3vw, 38px); }
+.research-card { background: linear-gradient(120deg, #121216, #121216 75%); border-color: #77717f; padding: clamp(22px, 3vw, 38px); }
 .research-card > p:last-child { margin-bottom: 0; }
 .research-card hr { border-color: var(--line); }
 .card-kicker { color: var(--muted); }
@@ -1668,7 +1668,7 @@ body[data-atmosphere="atlas"] { --hall-ink: #b6b6b6; }
 body[data-atmosphere="books"] .page-intro .eyebrow { color: var(--rose); }
 body[data-atmosphere="books"] .book h2 .sub { color: var(--gold); }
 body[data-atmosphere="books"] .book-pub { color: var(--ink-soft); }
-body[data-atmosphere="books"] .book { border-bottom-color: #49383d; }
+body[data-atmosphere="books"] .book { border-bottom-color: #393640; }
 body[data-atmosphere="atlas"] .hall { opacity: .35; }
 body[data-atmosphere="atlas"] .frame { display: none; }
 body[data-atmosphere="atlas"] .page-intro a, body[data-atmosphere="atlas"] main a,
@@ -1691,7 +1691,7 @@ body[data-atmosphere="atlas"] .commentary { background: var(--surface); }
 .chip { color: var(--chip-accent, var(--ink)); border-color: var(--chip-accent, var(--border)); }
 .chip[data-corpus-domain="Ontology"] { --chip-accent: var(--gold); }
 .chip[data-corpus-domain="Epistemology"] { --chip-accent: var(--lavender); }
-.chip[data-corpus-domain="Physics"] { --chip-accent: #b7cbe8; }
+.chip[data-corpus-domain="Physics"] { --chip-accent: #BEB2DF; }
 .chip[data-corpus-domain="Consciousness"] { --chip-accent: var(--mauve); }
 .chip[data-corpus-domain="Ethics"], .chip[data-corpus-affiliation="Human Orientation"] { --chip-accent: var(--rose); }
 .chip[data-corpus-domain="Language"] { --chip-accent: var(--lavender); }
@@ -1700,7 +1700,7 @@ body[data-atmosphere="atlas"] .commentary { background: var(--surface); }
 .chip[data-corpus-domain="Political Economy"], .chip[data-corpus-affiliation="Methodology"] { --chip-accent: var(--mint); }
 .chip[data-corpus-affiliation="Phainology"] { --chip-accent: var(--lavender); }
 .chip[data-corpus-affiliation="Perpetualism"] { --chip-accent: var(--rose); }
-.chip[aria-pressed="true"] { background: var(--chip-accent, var(--ink)); color: #101015; border-color: var(--chip-accent, var(--ink)); }
+.chip[aria-pressed="true"] { background: var(--chip-accent, var(--ink)); color: #121216; border-color: var(--chip-accent, var(--ink)); }
 .chip:hover:not([aria-pressed="true"]) { background: var(--surface); }
 .corpus-row .descriptor { color: var(--ink-soft); }
 .corpus-row .publication-type { color: var(--lavender); }
@@ -1778,3 +1778,60 @@ body[data-atmosphere="atlas"] .commentary { background: var(--surface); }
 }
 
 .technology-feature .instrument-name { letter-spacing:.18em;line-height:1.1; }
+
+/* Shared Society / TRVCE identity: stable canvas, nonlinear editorial accents.
+   Historic book art and philosophical diagrams retain their own palettes. */
+@media screen {
+  :root {
+    --bg:#080809; --surface:#121216; --ink:#B5D5C9;
+    --ink-soft:#C4C3CE; --muted:#A9A8B3; --line:#393640;
+    --line-soft:#393640; --border:#77717F;
+    --mint:#B5D5C9; --lavender:#BEB2DF; --mauve:#D6B9D2; --rose:#DFB5BE;
+    --gold:var(--mint); --reading-ink:#D9D9E1;
+    --accent:var(--mint); --accent-secondary:var(--lavender);
+  }
+  body {color:var(--reading-ink)}
+  body[data-atmosphere="philosophy"], .section-philosophy,.section-architecture,.section-start {--accent:var(--mauve);--accent-secondary:var(--lavender)}
+  body[data-atmosphere="research"],.section-research {--surface:#121216;--accent:var(--mint);--accent-secondary:var(--lavender)}
+  body[data-atmosphere="corpus"],.section-corpus {--surface:#121216;--accent:var(--lavender);--accent-secondary:var(--mint)}
+  body[data-atmosphere="books"],.section-books {--surface:#121216;--accent:var(--rose);--accent-secondary:var(--mauve);--hall-ink:var(--lavender)}
+  body[data-atmosphere="atlas"],.section-atlas {--surface:#121216;--ink:var(--mint);--ink-soft:#C4C3CE;--muted:#A9A8B3;--accent:var(--mint);--accent-secondary:var(--lavender);--line:#393640;--line-soft:#393640;--border:#77717F}
+  .wordmark,.footer-name {color:var(--mint)}
+  .wordmark .mark circle:nth-child(1){stroke:var(--mint)}
+  .wordmark .mark circle:nth-child(2){stroke:var(--lavender)}
+  .wordmark .mark circle:nth-child(3){stroke:var(--mauve)}
+  .nav a:nth-child(1){color:var(--lavender)}
+  .nav a:nth-child(2),.nav a:nth-child(4){color:var(--mint)}
+  .nav a:nth-child(3){color:var(--rose)}
+  .nav a:nth-child(5){color:var(--mauve)}
+  .nav a:hover,.nav a:focus-visible,.nav a[aria-current="page"]{text-decoration:underline;text-underline-offset:.4em}
+  .hero-lines > span{color:var(--mint)}
+  .hero-lines .ground{color:var(--lavender)}
+  .hero-lines .society{color:var(--mint)}
+  .section-philosophy .eyebrow{color:var(--mauve)}
+  .hero-dek{color:var(--mint)}
+  .hero .lavender-link{color:var(--lavender)}
+  .page-intro h1,h2{color:var(--mint)}
+  .page-intro .lede,.prose,.prose p,.lede{color:var(--reading-ink)}
+  .page-intro .eyebrow{color:var(--accent)}
+  .division-link{color:var(--mint)}
+  .division-link p{color:var(--muted)}
+  .division-link:nth-child(2){color:var(--lavender)}
+  .division-link:nth-child(3){color:var(--mauve)}
+  .division-link:nth-child(3) p{color:var(--mint)}
+  .division-link:nth-child(4) span{color:var(--rose)}
+  .division-link:hover h3,.division-link:focus-visible h3{text-decoration:underline;text-underline-offset:.2em}
+  .footer-links a{color:var(--muted)}
+  .footer-links li:nth-child(3) a{color:var(--lavender)}
+  .footer-links li:nth-child(4) a{color:var(--mint)}
+  .mint-button{background:var(--mint);color:#080809}
+  .instrument-name{color:var(--mint)}
+  .trvce-v{color:var(--lavender)}
+  .book h2 .sub,body[data-atmosphere="books"] .book h2 .sub{color:var(--mauve)}
+  .research-card{background:var(--surface);border-color:var(--line)}
+  .research-card h3{color:var(--lavender)}
+  .corpus-row .index-title{color:var(--mint)}
+  .corpus-row:nth-child(3n+2) .index-title{color:var(--lavender)}
+  .corpus-row:nth-child(7n+4) .index-title{color:var(--mauve)}
+  ::selection{background:var(--mauve);color:var(--bg)}
+}
