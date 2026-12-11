@@ -10,17 +10,30 @@ const divisions = [
 ];
 ---
 <Base title={meta.title} description={meta.description} path={meta.path} kind={meta.kind}>
- <div class="wrap">
-  <section class="hero section-philosophy">
-   <p class="eyebrow">Philosophy | Culture | Civilization</p>
-   <h1 class="hero-title" translate="no"><span class="vh">{SITE_NAME}.</span><span class="hero-lines" aria-hidden="true"><span>The Open-</span><span class="ground">Ground</span><span class="society">Society.</span></span></h1>
-   <p class="hero-dek">An inquiry into appearing, intelligibility and the conditions of finite understanding.</p>
-   <p class="lede">{HOME_SENTENCE}</p>
-   <p class="lede">The Society is committed to independent inquiry and the intellectual autonomy of Black and Indigenous minds.</p>
-   <p><a class="lavender-link" href={sitePath("/statement")}>The Founding Statement →</a></p>
+ <div class="wrap society-home">
+  <section class="hero section-philosophy home-composition">
+   <div class="home-identity">
+    <p class="eyebrow">Philosophy | Culture | Civilization</p>
+    <h1 class="hero-title" translate="no"><span class="vh">{SITE_NAME}.</span><span class="hero-lines" aria-hidden="true"><span>The Open-</span><span class="ground">Ground</span><span class="society">Society.</span></span></h1>
+   </div>
+   <div class="home-orientation">
+    <svg class="orientation-mark" viewBox="0 0 320 156" fill="none" aria-hidden="true" focusable="false">
+     <g stroke="var(--lavender)" stroke-width=".75" opacity=".32">
+      <circle cx="184" cy="76" r="66"/><circle cx="184" cy="76" r="44"/>
+      <path d="M125 46L238 104L160 137L125 46M125 46L184 76L238 104M184 76L160 137"/>
+     </g>
+     <circle cx="125" cy="46" r="4" fill="var(--mint)"/>
+     <circle cx="238" cy="104" r="6" fill="var(--mauve)"/>
+     <circle cx="160" cy="137" r="2.5" fill="var(--lavender)"/>
+    </svg>
+    <p class="hero-dek">An inquiry into appearing, intelligibility and the conditions of finite <span>understanding.</span></p>
+    <p class="lede">{HOME_SENTENCE}</p>
+    <p class="lede">The Society is committed to independent inquiry and the intellectual autonomy of Black and Indigenous minds.</p>
+    <p class="home-statement"><a class="lavender-link" href={sitePath("/statement")}>The Founding Statement →</a></p>
+   </div>
   </section>
-  <section class="band" aria-labelledby="divisions-heading">
-   <h2 id="divisions-heading">Our undertaking</h2>
+  <section class="band home-divisions" aria-labelledby="divisions-heading">
+   <h2 id="divisions-heading" class="vh">Our undertaking</h2>
    <div class="division-grid">
     {divisions.map(d=><a class="division-link" href={d.href.startsWith("https://")?d.href:sitePath(d.href)}><h3>{d.title}</h3><p>{d.description}</p><span aria-hidden="true">→</span></a>)}
    </div>
@@ -28,10 +41,29 @@ const divisions = [
  </div>
 </Base>
 <style>
-.division-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem 2rem;max-width:75ch}
-.division-link{display:block;position:relative;border-top:1px solid var(--line);padding:1.2rem 2rem 1.2rem 0;text-decoration:none;color:inherit}
-.division-link h3{margin:0 0 .5rem;font-size:1.65rem;color:inherit}
-.division-link p{margin:0;line-height:1.45}
-.division-link span{position:absolute;right:0;top:1.4rem}
-@media(max-width:600px){.division-grid{grid-template-columns:1fr;gap:0}}
+.society-home{width:min(1320px,calc(100% - 64px))}
+.home-composition{display:grid;grid-template-columns:minmax(0,1.18fr) minmax(0,.82fr);gap:clamp(2rem,5vw,5rem);align-items:center;padding-top:clamp(3rem,5.5vw,5rem)}
+.home-composition::before{background:linear-gradient(90deg,rgba(8,8,9,.91),rgba(8,8,9,.74) 55%,rgba(8,8,9,.68))}
+.home-identity,.home-orientation{min-width:0}
+.home-identity .eyebrow{margin-bottom:1.4rem;font-size:clamp(.64rem,1vw,.8rem);line-height:1.5}
+.home-identity .hero-title{font-size:clamp(4rem,8.6vw,8.5rem);line-height:.96;letter-spacing:-.045em}
+.hero-lines .ground{margin-left:.16em}
+.hero-lines .society{margin-left:.4em}
+.home-orientation{max-width:30rem;justify-self:end;padding-top:.4rem}
+.orientation-mark{display:block;width:min(100%,320px);height:auto;max-height:155px;margin:0 auto .5rem;pointer-events:none}
+.home-orientation .hero-dek{font-size:clamp(1.4rem,2.25vw,2rem);line-height:1.27;margin:0 0 1.15rem}
+.home-orientation .hero-dek span{color:var(--lavender)}
+.home-orientation .lede{font-size:clamp(1rem,1.35vw,1.18rem);line-height:1.5;margin:.7rem 0}
+.home-statement{margin:1.15rem 0 0}
+.home-divisions{margin-top:clamp(2.2rem,4.6vw,4rem)}
+.home-divisions::before{display:none}
+.division-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(1rem,2.4vw,2.5rem);width:100%;border-top:1px solid var(--line);padding-top:1.4rem}
+.division-link{display:block;min-width:0;position:relative;padding:.3rem 1.2rem .6rem 0;text-decoration:none;color:inherit}
+.division-link h3{margin:0 0 .55rem;font-size:clamp(1.5rem,2.5vw,2.25rem);line-height:1.1;color:inherit}
+.division-link p{margin:0;line-height:1.45;font-size:clamp(.98rem,1.4vw,1.15rem)}
+.division-link span{position:absolute;right:0;top:.35rem}
+@media(max-width:1000px){.society-home{width:calc(100% - 48px)}.home-composition{gap:2rem}.home-identity .hero-title{font-size:clamp(3.5rem,8.5vw,6rem)}.division-grid{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:1.8rem}}
+@media(max-width:760px){.society-home{width:calc(100% - 40px)}.home-composition{grid-template-columns:1fr;gap:2rem;padding-top:2.6rem}.home-identity .hero-title{font-size:clamp(3.2rem,14vw,6rem)}.home-orientation{justify-self:start;max-width:34rem;padding:0}.orientation-mark{display:none}.home-orientation .hero-dek{font-size:1.5rem}.home-divisions{margin-top:2.5rem}.division-grid{gap:1.4rem 1.2rem}}
+@media(max-width:400px){.division-grid{grid-template-columns:1fr}.division-link{border-bottom:1px solid var(--line);padding-bottom:.9rem}}
+@media print{.home-composition{display:block}.orientation-mark{display:none}.home-orientation{max-width:none}.division-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
