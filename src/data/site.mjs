@@ -47,7 +47,6 @@ export function absoluteUrl(path = "/") {
 const ROOT_URL = absoluteUrl("/");
 export const AUTHOR_PATH = "/about/aeon-timaeus-crux/";
 export const PHAINESIS_PATH = "/philosophy/phainesis/";
-export const DIAGONAL_URL = "https://aeon8701.github.io/The-Diagonal/";
 export const TRVCE_URL = "https://trvce.vercel.app";
 
 export function bookPath(book) {
@@ -98,7 +97,6 @@ export const nav = [
   { href: sitePath("/writing"), label: "Writing & Media" },
   { href: sitePath("/atlas"), label: "Visual Atlas" },
   { href: TRVCE_URL, label: "TRVCE" },
-  { href: DIAGONAL_URL, label: "The Diagonal (earlier version)" },
   { href: sitePath(AUTHOR_PATH), label: "About the Founder" },
   { href: sitePath("/support"), label: "Support" },
   { href: sitePath("/contact"), label: "Contact" },

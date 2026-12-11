@@ -5,7 +5,7 @@ import Base from "../../layouts/Base.astro";
 import AtlasLinks from "../../components/AtlasLinks.astro";
 import {
   pages, BIO_LEAD, GOVERNING_ARTICULATION, AUTHOR_PATH, PERSON_NAME,
-  PEN_NAME_NOTE, concepts, sitePath, registry, formatPublished, DIAGONAL_URL, TRVCE_URL
+  PEN_NAME_NOTE, concepts, sitePath, registry, formatPublished, TRVCE_URL
 } from "../../data/site.mjs";
 
 const meta = pages.author;
@@ -58,9 +58,6 @@ if (!GOVERNING_ARTICULATION) throw new Error("Missing Third Articulation registr
                     </p>
                     <p class="quiet">
                       Observer is free; Practitioner is $4.99 per analysis; Investigator is $9.99 a month.
-                    </p>
-                    <p class="quiet">
-                      <a href={DIAGONAL_URL} rel="noopener noreferrer" translate="no">The Diagonal</a>, the earlier version, is a diagnostic instrument for philosophical frameworks that runs Externalization Analysis.
                     </p>
                   </>
                 ) : null
