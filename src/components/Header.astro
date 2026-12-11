@@ -8,6 +8,10 @@ function bare(path) {
 }
 
 const current = bare(Astro.url.pathname);
+
+function linkRel(href) {
+  return /^https?:\/\//.test(href) ? "noopener noreferrer" : undefined;
+}
 ---
 
 <header class="site-header">
@@ -31,7 +35,11 @@ const current = bare(Astro.url.pathname);
     <nav class="nav" id="primary-nav" aria-label="Primary">
       {
         nav.map((item) => (
-          <a href={item.href} aria-current={bare(item.href) === current ? "page" : undefined}>
+          <a
+            href={item.href}
+            rel={linkRel(item.href)}
+            aria-current={bare(item.href) === current ? "page" : undefined}
+          >
             {item.label}
           </a>
         ))
