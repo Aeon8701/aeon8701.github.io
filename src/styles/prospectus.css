@@ -65,3 +65,6 @@
 .prospectus-narrative .prospectus-colophon{margin-top:2.5rem;padding-top:1rem;border-top:1px solid var(--line);font:400 .78rem/1.6 var(--mono);color:var(--muted)}
 @media screen{.prospectus-narrative{max-width:78ch;margin:3rem auto 0}.prospectus-narrative section:first-child{margin-top:0}.prospectus-narrative section h2{color:var(--lavender);font-style:italic}.prospectus-narrative section:first-child h2{color:var(--mint)}}
 @media print{.prospectus-narrative section{break-inside:auto}.prospectus-narrative section p{margin:0 0 9pt}.prospectus-colophon{font-size:9pt!important;break-inside:avoid}}
+
+.prospectus-context{font-size:1.15rem;font-style:italic;line-height:1.5;max-width:65ch;color:var(--ink-soft)}
+.prospectus-context a{color:var(--lavender);text-decoration:underline;text-underline-offset:.2em}

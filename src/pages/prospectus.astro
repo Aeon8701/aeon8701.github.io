@@ -14,6 +14,7 @@ const meta = pages.prospectus;
       <h1>The Architecture of an Undertaking.</h1>
       <p class="prospectus-subtitle">Philosophy | Science | Technology | Civilization</p>
       <p class="prospectus-version">Public edition {edition.version} · {edition.date}</p>
+      <p class="prospectus-context">A developmental account of the undertaking established in <a href={sitePath("/statement/")}>the Founding Statement</a>.</p>
     </header>
     <article class="prose prospectus-article prospectus-narrative" aria-label="Public institutional prospectus">
       {sections.map(s => <section id={s.id} aria-labelledby={s.id+"-heading"}>
