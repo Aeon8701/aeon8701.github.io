@@ -1835,3 +1835,14 @@ body[data-atmosphere="atlas"] .commentary { background: var(--surface); }
   .corpus-row:nth-child(7n+4) .index-title{color:var(--mauve)}
   ::selection{background:var(--mauve);color:var(--bg)}
 }
+
+/* Editorial emphasis: preserve readable roman body copy; italicize selected display and introductory text. */
+@media screen {
+ :root{--champagne:#E4CEA7}
+ .page-intro h1,.band>h2:not(.eyebrow),.home-identity .hero-lines .ground,.home-orientation .hero-dek,.division-link h3,.book h2 .sub{font-style:italic}
+ .page-intro .eyebrow,.home-identity .eyebrow{color:var(--champagne)}
+ .home-statement .lavender-link{color:var(--champagne);border-color:var(--champagne)}
+ .prospectus-version{color:var(--champagne)}
+ .division-link:nth-child(4) span{color:var(--champagne)}
+ .home-identity .hero-lines .ground{font-synthesis:style}
+}
