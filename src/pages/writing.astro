@@ -4,7 +4,7 @@ import ApprovedBlocks from "../components/ApprovedBlocks.astro";
 import AtlasLinks from "../components/AtlasLinks.astro";
 import CorpusIndex from "../components/CorpusIndex.astro";
 import { groupAttestations } from "../data/provenance-display.mjs";
-import { pages, registry, sitePath, historicalPrintSource, splitTitle, GOVERNING_ARTICULATION } from "../data/site.mjs";
+import { pages, registry, sitePath, historicalPrintSource, splitTitle, GOVERNING_ARTICULATION, DIAGONAL_URL } from "../data/site.mjs";
 
 const meta = pages.writing;
 
@@ -44,6 +44,13 @@ function noteSegments(value) {
         registry.articulations.map((item) => (
           <article class="corpus-entry" id={item.id}>
             <h3>{item.name}</h3>
+            {
+              item.id === "externalization-analysis" ? (
+                <p class="quiet">
+                  <a href={DIAGONAL_URL} rel="noopener noreferrer" translate="no">The Diagonal</a> is a diagnostic instrument for philosophical frameworks that runs Externalization Analysis.
+                </p>
+              ) : null
+            }
             {
               item.attribution && (
                 <details class="quiet articulation-attribution">

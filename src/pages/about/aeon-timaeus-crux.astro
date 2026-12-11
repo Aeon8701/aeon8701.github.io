@@ -5,7 +5,7 @@ import Base from "../../layouts/Base.astro";
 import AtlasLinks from "../../components/AtlasLinks.astro";
 import {
   pages, BIO_LEAD, GOVERNING_ARTICULATION, AUTHOR_PATH, PERSON_NAME,
-  PEN_NAME_NOTE, concepts, sitePath, registry, formatPublished
+  PEN_NAME_NOTE, concepts, sitePath, registry, formatPublished, DIAGONAL_URL
 } from "../../data/site.mjs";
 
 const meta = pages.author;
@@ -50,6 +50,13 @@ if (!GOVERNING_ARTICULATION) throw new Error("Missing Third Articulation registr
                 )
               }
               <span class="concept-role">{concept.functionLabel}{concept.id === "phainesis" ? "." : ""}</span>
+              {
+                concept.id === "externalization-analysis" ? (
+                  <p class="quiet">
+                    <a href={DIAGONAL_URL} rel="noopener noreferrer" translate="no">The Diagonal</a> is a diagnostic instrument for philosophical frameworks that runs Externalization Analysis.
+                  </p>
+                ) : null
+              }
               <AtlasLinks id={concept.id} />
             </li>
           ))
