@@ -1,26 +1,8 @@
 ---
-import { SITE_NAME, profiles, sitePath } from "../data/site.mjs";
+import { SITE_NAME, sitePath, AUTHOR_PATH } from "../data/site.mjs";
+const links=[{href:AUTHOR_PATH,label:"Founder"},{href:"/prospectus",label:"Prospectus"},{href:"/support",label:"Support"},{href:"/contact",label:"Contact"}];
 ---
-
-<footer class="site-footer">
-  <div class="wrap">
-    <p class="footer-name" translate="no">{SITE_NAME}</p>
-    <p class="footer-line"><a href={sitePath("/stewardship")}>Stewardship &amp; Accountability</a> <span class="concept-role">Coming soon</span></p>
-    <ul class="footer-links">
-      {
-        profiles.map((profile) => (
-          <li>
-            <a
-              href={profile.href}
-              rel={profile.sameAs ? "me noopener noreferrer" : "noopener noreferrer"}
-              target="_blank"
-            >
-              {profile.kicker}
-              <span class="vh"> (opens in a new tab)</span>
-            </a>
-          </li>
-        ))
-      }
-    </ul>
-  </div>
-</footer>
+<footer class="site-footer"><div class="wrap">
+ <p class="footer-name" translate="no">{SITE_NAME}</p>
+ <ul class="footer-links">{links.map(link=><li><a href={sitePath(link.href)}>{link.label}</a></li>)}</ul>
+</div></footer>

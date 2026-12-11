@@ -93,15 +93,11 @@ export const HOME_SENTENCE =
   "Founded by the independent philosopher and author Æon Timæus Crux, The Open-Ground Society draws its originating philosophical orientation from Perpetualism and pursues research through Phainology.";
 
 export const nav = [
-  { href: sitePath("/statement"), label: "Statement" },
-  { href: sitePath("/prospectus"), label: "Prospectus" },
+  { href: sitePath("/statement"), label: "Society" },
+  { href: sitePath("/writing"), label: "Research" },
   { href: sitePath("/books"), label: "Books" },
-  { href: sitePath("/writing"), label: "Writing & Media" },
-  { href: sitePath("/atlas"), label: "Visual Atlas" },
-  { href: sitePath(TRVCE_PATH), label: "TRVCE" },
-  { href: sitePath(AUTHOR_PATH), label: "About the Founder" },
-  { href: sitePath("/support"), label: "Support" },
-  { href: sitePath("/contact"), label: "Contact" },
+  { href: sitePath("/atlas"), label: "Atlas" },
+  { href: sitePath(TRVCE_PATH), label: "Technology" },
 ];
 
 function titled(page) {

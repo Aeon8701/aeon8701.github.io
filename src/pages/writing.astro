@@ -3,10 +3,13 @@ import Base from "../layouts/Base.astro";
 import ApprovedBlocks from "../components/ApprovedBlocks.astro";
 import AtlasLinks from "../components/AtlasLinks.astro";
 import CorpusIndex from "../components/CorpusIndex.astro";
+import { FEATURED_PUBLICATION_ID, REFERENCE_LINE, START_HERE_TITLES, featuredMeta, publicationById, publicationByTitle } from "../data/corpus.mjs";
 import { groupAttestations } from "../data/provenance-display.mjs";
 import { pages, registry, sitePath, historicalPrintSource, splitTitle, GOVERNING_ARTICULATION } from "../data/site.mjs";
 
 const meta = pages.writing;
+const featured=publicationById(FEATURED_PUBLICATION_ID);
+const startHere=START_HERE_TITLES.map(title=>publicationByTitle(title)).filter(Boolean);
 
 const APHANE_TITLE = "To Aphane is not To Aphane but —";
 const APHANE_URL = "https://aeonthinks.substack.com/p/to-aphane-is-not-to-aphane-but";
@@ -27,12 +30,17 @@ function noteSegments(value) {
   <div class="wrap">
     <header class="page-intro">
       <p class="eyebrow">Writing</p>
-      <h1>Corpus</h1>
+      <h1>Research</h1>
       <p class="lede">
         Essays, research papers and the intellectual provenance of the philosophical corpus.
       </p>
     </header>
 
+    <section class="band" aria-labelledby="reading-heading">
+      <h2 id="reading-heading">Foundational reading</h2>
+      {featured&&<article class="research-card"><p class="card-kicker">Featured research · {featuredMeta(featured)}</p><h3><a href={featured.url}>{featured.title}</a></h3>{featured.subtitle?.includes(REFERENCE_LINE)&&<p>{REFERENCE_LINE}</p>}</article>}
+      <details class="quiet"><summary>Start here</summary><ol class="start-list">{startHere.map(item=><li><a href={item.url}>{item.title}</a></li>)}</ol></details>
+    </section>
     <div id="essays-heading">
       <CorpusIndex heading="Index" labelledBy="index-heading" />
     </div>

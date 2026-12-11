@@ -99,12 +99,7 @@ for (const file of htmlFiles) {
     fail(`${rel} still mentions a location`);
   }
   const forms = [...html.matchAll(/<form\b[^>]*>/gi)];
-  if (rel === "/index.html") {
-    if (forms.length !== 1 || !forms[0][0].includes('method="get"') ||
-        !forms[0][0].includes('action="/writing/#index-heading"')) {
-      fail("Homepage must have only the GET corpus search form");
-    }
-  } else if (forms.length) fail(`${rel} contains an unexpected form`);
+  if (forms.length) fail(`${rel} contains an unexpected form`);
   if (/goodreads/i.test(html)) fail(`${rel} mentions Goodreads`);
   if (/mailto:/i.test(html)) fail(`${rel} contains a mailto link`);
 
@@ -223,11 +218,12 @@ if (!homeVisible.includes(HOME_SENTENCE)) fail("Home page is missing the approve
 if (homeVisible.includes("Richard Roberson") || homeVisible.includes(PEN_NAME_NOTE)) {
   fail("Home page still shows the pen-name note");
 }
+const booksHtml = await readFile(join(dist,"books","index.html"),"utf8");
 for (const book of books) {
-  if (!home.includes(book.title)) fail(`Home page is missing visible title: ${book.title}`);
+  if (!booksHtml.includes(book.title.split(":")[0])) fail(`Book catalogue is missing title: ${book.title}`);
 }
-for (const profile of profiles) {
-  if (!home.includes(profile.href)) fail(`Home page is missing profile link ${profile.href}`);
+for (const href of ["/statement/","/writing/","/books/","/atlas/","/technology/trvce/"]) {
+  if (!home.includes('href="'+href+'"')) fail("Homepage is missing destination "+href);
 }
 
 const aboutPath = files.find((file) => file.endsWith(`${join("about", "aeon-timaeus-crux", "index.html")}`));
@@ -306,10 +302,7 @@ function corpusRows(html) {
   }));
 }
 const homepageRows = corpusRows(home);
-if (homepageRows.length !== HOMEPAGE_CORPUS_TITLES.length ||
-    homepageRows.some((row, i) => row.title !== HOMEPAGE_CORPUS_TITLES[i])) {
-  fail("Homepage must server-render exactly the selected six corpus records in order");
-}
+if (homepageRows.length !== 0) fail("Corpus rows belong on the Research page, not the homepage");
 const writing = await readFile(join(dist, "writing", "index.html"), "utf8");
 const writingRows = corpusRows(writing);
 const writingVisible = decodeHtml(visibleText(writing).replace(/<[^>]*>/g, " ")).replace(/\s+/g, " ");
