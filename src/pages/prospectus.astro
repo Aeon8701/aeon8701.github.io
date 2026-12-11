@@ -5,7 +5,6 @@ import { edition, sections } from "../data/prospectus.mjs";
 import "../styles/institutional.css";
 import "../styles/prospectus.css";
 const meta = pages.prospectus;
-const linkTo = (href) => href.startsWith("/") ? sitePath(href) : href;
 ---
 <Base title={meta.title} description={meta.description} path={meta.path} kind={meta.kind}>
   <div class="wrap institutional-page prospectus-page">
@@ -17,20 +16,15 @@ const linkTo = (href) => href.startsWith("/") ? sitePath(href) : href;
       <p class="prospectus-version">Public edition {edition.version} · {edition.date}</p>
       <p class="prospectus-actions"><a class="lavender-link" href={sitePath("/prospectus/institutional-prospectus.pdf")}>Download the Prospectus (PDF) →</a></p>
     </header>
-    <nav class="statement-contents prospectus-contents" aria-label="Prospectus contents"><ol>{sections.map(s => <li><a href={"#"+s.id}>{s.title}</a></li>)}</ol></nav>
-    <article class="statement-article prose prospectus-article" aria-label="Public institutional prospectus">
+    <article class="prose prospectus-article prospectus-narrative" aria-label="Public institutional prospectus">
       {sections.map(s => <section id={s.id} aria-labelledby={s.id+"-heading"}>
         {s.id === "overview" && <><span id="foundations"></span><span id="history"></span></>}
         {s.id === "research" && <span id="science"></span>}
-        {s.id === "publishing" && <span id="corpus"></span>}
         <h2 id={s.id+"-heading"}>{s.title}</h2>
-        {s.paragraphs.map(p => <p>{p}</p>)}
-        {s.links.length > 0 && <div class="prospectus-references" aria-label="Related public records">{s.links.map(l => <a href={linkTo(l.href)}>{l.label} →</a>)}</div>}
+        {s.paragraphs.map(p => <>{p.id==="publishing"&&<span id="corpus"></span>}<p id={p.id}>{p.text}</p></>)}
       </section>)}
+      <p class="prospectus-colophon">Public edition {edition.version}. The public Prospectus is distinct from internal research, financial and proprietary records.</p>
+      <p class="prospectus-actions"><a class="lavender-link" href={sitePath("/contact/")}>Contact the Society →</a></p>
     </article>
-    <section class="band prose prospectus-edition" aria-label="Edition record">
-      <h2>Edition record</h2>
-      <p>Version 1.6 revises the public account of the Society’s purpose and its interconnected undertakings. The document distinguishes existing work from proposed initiatives and remains separate from internal research, financial and proprietary records.</p>
-    </section>
   </div>
 </Base>

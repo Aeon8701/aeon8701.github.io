@@ -56,3 +56,12 @@
  .prospectus-edition{max-width:78ch;margin-inline:auto}
 }
 @media print{.prospectus-article section{break-inside:auto}.prospectus-article section h2{break-after:avoid}}
+
+/* Continuous editorial reading, not a portfolio catalogue. */
+.prospectus-narrative section{margin:2.8rem 0 0;scroll-margin-top:6rem}
+.prospectus-narrative p[id]{scroll-margin-top:6rem}
+.prospectus-narrative h2{font-size:clamp(2rem,3vw,2.65rem);font-weight:500;line-height:1.12;margin-bottom:1.3rem}
+.prospectus-narrative section p{margin:0 0 1.35em}
+.prospectus-narrative .prospectus-colophon{margin-top:2.5rem;padding-top:1rem;border-top:1px solid var(--line);font:400 .78rem/1.6 var(--mono);color:var(--muted)}
+@media screen{.prospectus-narrative{max-width:78ch;margin:3rem auto 0}.prospectus-narrative section:first-child{margin-top:0}.prospectus-narrative section h2{color:var(--lavender);font-style:italic}.prospectus-narrative section:first-child h2{color:var(--mint)}}
+@media print{.prospectus-narrative section{break-inside:auto}.prospectus-narrative section p{margin:0 0 9pt}.prospectus-colophon{font-size:9pt!important;break-inside:avoid}}

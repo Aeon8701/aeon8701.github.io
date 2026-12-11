@@ -1,121 +1,68 @@
 // Public release only. No confidential technical or financial details.
-export const edition = {version: "1.6", date: "11 December 2026", label: "Public Institutional Prospectus · Volume IV"};
+export const edition = {version: "1.7", date: "11 December 2026", label: "Public Institutional Prospectus · Volume IV"};
 export const sections = [
   {
     "id": "overview",
-    "title": "The purpose of the Society",
+    "title": "The necessity of an institution",
     "paragraphs": [
-      "The Open-Ground Society begins from a philosophical concern with the conditions under which we understand, interpret and act within the world. Our understanding is finite, yet the institutions through which knowledge is produced and transmitted frequently require us to proceed as though those conditions were already settled. The Society exists to sustain inquiry into what such determinations presuppose, while cultivating the intellectual independence necessary to undertake that inquiry.",
-      "Perpetualism supplies the originating philosophical orientation of this endeavor. Phainology develops that orientation into a research program, while the Society seeks to cultivate the institutional conditions within which its implications can be pursued. Research, technology, publishing and civilizational development are therefore not four unrelated enterprises. They are distinct means through which inquiry can be developed, communicated, applied and made available to others. Their connection does not require that a philosophical argument be accepted as proof of a scientific or technological claim."
-    ],
-    "links": [
       {
-        "label": "The Founding Statement",
-        "href": "/statement/"
+        "text": "The Open-Ground Society emerged from a philosophical undertaking whose continuation has made increasingly apparent that the conditions of intellectual inquiry cannot be regarded as incidental to inquiry itself. A work of philosophy may originate in the efforts of an individual, but its development depends upon a world within which it can be pursued, disputed, preserved and transmitted. The question confronting the Society is therefore not simply how a body of philosophical work might be brought to a wider audience. It is how the conditions necessary for the continuation of such work might themselves become the object of a sustained undertaking."
+      },
+      {
+        "text": "The philosophical orientation from which this undertaking proceeds is Perpetualism. Its concern with the finitude of understanding does not entail the abandonment of determinate knowledge, but it does place a responsibility upon the thinker to remain attentive to the conditions through which a determination becomes intelligible. Phainology develops this concern into a research program beginning from appearing. The establishment of the Society extends the responsibility into institutional life. For if the capacity to undertake inquiry depends in part upon conditions that the individual thinker does not independently possess, the cultivation of those conditions can no longer be treated as a matter external to the intellectual work."
+      },
+      {
+        "id": "autonomy",
+        "text": "This is particularly consequential for the Society's commitment to Black and Indigenous intellectual autonomy. The question is not exhausted by whether members of these communities are permitted to participate within established intellectual institutions. It concerns their capacity to initiate investigations, develop forms of intellectual association, preserve their work and determine the directions of inquiry without making the permission of an external institution the condition of their legitimacy. The histories and responsibilities of Black and Indigenous peoples are distinct; the Society does not presume to speak on their behalf. What it seeks to cultivate is an institutional orientation in which the development of independent intellectual life can become a sustained responsibility rather than an occasional gesture of recognition."
       }
     ]
   },
   {
     "id": "research",
-    "title": "From philosophy to scientific inquiry",
+    "title": "The development of the undertaking",
     "paragraphs": [
-      "Phainology begins its investigations from appearing and asks what must already obtain for anything to become intelligible. Its constitutive inquiries examine the conditions of differentiation and intelligibility; regional inquiries pursue those questions within particular domains; threshold and critical inquiries examine the limits of what a given articulation can establish. Externalization Analysis belongs to the critical undertaking. It interrogates whether explanatory authority has been assigned to something whose dependence on the relations that produced it has not been adequately accounted for. Such an examination may establish a problem, find insufficient evidence or determine that the method does not apply.",
-      "The Single Moment project concerns the coordination of physical occurrence and the relationship between temporal descriptions. Investigations of coherence, irreversible ordering and consciousness are connected through philosophical questions, but each has a distinct responsibility to its subject matter. A philosophical account of time, for example, does not establish a physical law merely by offering a different understanding of temporal ordering. Physical proposals must withstand formalization, empirical comparison and independent criticism. The Society intends to foster the circumstances in which that work can continue rather than presenting the research program as an accomplished scientific theory."
-    ],
-    "links": [
       {
-        "label": "Corpus and provenance registry",
-        "href": "/writing/"
+        "text": "The Society's research activity arises from this commitment, although the warrant of a particular investigation cannot be secured by the institutional purpose it serves. Phainology's constitutive and regional inquiries concern intelligibility and its articulation within particular domains, while threshold and critical inquiries concern what those articulations permit us to establish. Externalization Analysis belongs to this critical undertaking. Its findings must be earned through examination; neither the presence of abstraction nor the difference between another framework and Perpetualism suffices to establish a defect. The possibility that an investigation yields a negative or inconclusive result belongs to the integrity of the investigation itself."
       },
       {
-        "label": "Phainology research archive",
-        "href": "https://aeonthinks.substack.com/archive"
-      }
-    ]
-  },
-  {
-    "id": "technology",
-    "title": "Technology as an instrument of inquiry",
-    "paragraphs": [
-      "Philosophical research can benefit from instruments that make an argument's commitments and evidential dependencies easier to examine. TRVCE, the Society's philosophical diagnostic instrument, is being developed for this purpose. A researcher can submit philosophical material for a structured assessment of its claims, reasoning and limitations. The value of such an instrument is not that it can declare a framework true or false, but that it can make an inquiry explicit enough for its findings to be examined, challenged and revised. The operational methods and software remain distinct from the findings an investigator receives.",
-      "Ambient Tech extends this concern into AI-assisted determinations. Its experimental work asks how conclusions can be assessed against the evidence on which they depend and how their scope and revision can be made intelligible. Gleep, A Real World Glance, approaches a different problem: consequential developments in institutions and markets are often difficult for the public to encounter outside specialist environments. It investigates ways of making such developments accessible without confusing their proximity with a demonstrated causal connection. Fitness-related software is also under review. These initiatives are at different stages of development; comparative advantage, deployment readiness and market demand have not yet been established."
-    ],
-    "links": [
-      {
-        "label": "TRVCE | Philosophical Diagnostic Instrument",
-        "href": "/technology/trvce/"
-      }
-    ]
-  },
-  {
-    "id": "publishing",
-    "title": "Publishing and the cultivation of intellectual life",
-    "paragraphs": [
-      "The existing books, essays, research papers and visual works provide a public record of the development of the Society's philosophical undertaking. Publication matters not only because it allows ideas to circulate, but because it enables readers to examine how an articulation was reached, compare its earlier and later forms and respond independently of its author. The corpus and its provenance records serve this purpose.",
-      "The Phainetic is a proposed editorial publication intended to extend this activity beyond the circulation of individual works. Its purpose is to provide room for sustained philosophical and interdisciplinary inquiry in a format accessible to readers who may not have access to academic institutions. It is conceived as a place for serious arguments and their examination, rather than a requirement that contributors adopt Perpetualism. Its editorial arrangements, funding and operation remain to be established."
-    ],
-    "links": [
-      {
-        "label": "Books",
-        "href": "/books/"
+        "text": "It is in this spirit that the research has extended toward questions usually encountered within the sciences. The Single Moment investigates coordinated physical occurrence and the relation between temporal descriptions, while inquiries into coherence, irreversible ordering and consciousness raise further questions about the conditions of intelligibility. The relation between these investigations does not annul the differences in what each must establish. Where a proposal makes a physical claim, its philosophical significance cannot relieve it of the responsibilities of formalization, empirical comparison and independent examination. The Society's ambition is to sustain this work in the recognition that an undertaking may be philosophically generative before its scientific implications have been adequately established."
       },
       {
-        "label": "Writing & Media",
-        "href": "/writing/"
+        "id": "technology",
+        "text": "As inquiry develops, another problem becomes apparent. The capacity to formulate an argument does not necessarily furnish the means by which its development can be examined. The movement into technological development is intelligible in relation to this difficulty. TRVCE, the Society's philosophical diagnostic instrument, is intended to assist researchers in examining philosophical material and retaining a record of what their investigations warrant. Its purpose is not to confer upon computation an authority that philosophy itself cannot justify. A finding must remain open to examination by the investigator who receives it. In this respect the technology is intended to extend the circumstances of inquiry, rather than to replace the responsibility of the inquirer."
       },
       {
-        "label": "Visual Atlas",
-        "href": "/atlas/"
+        "text": "A related concern motivates the experimental work of Ambient Tech, which investigates the adequacy of AI-assisted determinations and their dependence upon evidence. The problem of orientation becomes different again when the material to be understood is not an argument but a changing world of institutional events. Gleep, A Real World Glance, investigates how consequential developments might become accessible to people outside specialist analytical environments. Fitness-related software remains under review. These undertakings do not possess the same maturity or constitute evidence of established commercial performance; each must be assessed in relation to its own purpose and the conditions of its realization."
+      },
+      {
+        "id": "publishing",
+        "text": "Neither research nor the instruments developed in its pursuit can sustain intellectual life if the work remains confined to those directly involved in its production. Publication is therefore more than the final presentation of an investigation. It allows the conditions of an articulation to become available to readers who may interrogate it independently, recognize what earlier formulations made possible and contribute to its subsequent development. The existing books, essays, research papers and visual works constitute a record of this activity. Their preservation is inseparable from the possibility that the work may be encountered differently by those who come after its originating author."
+      },
+      {
+        "text": "The proposed editorial publication, The Phainetic, would extend that possibility by cultivating a space for sustained philosophical and interdisciplinary inquiry. Its intended readership is not limited to people who possess access to academic institutions, nor is its intellectual purpose exhausted by the advancement of Perpetualism. A publication worthy of the undertaking must be capable of accommodating work that complicates its originating orientation. Editorial arrangements, funding and operation remain to be established, but the reason for pursuing such a publication lies in the distinction between communicating a philosophy and cultivating the circumstances of philosophical life."
       }
     ]
   },
   {
     "id": "civilization",
-    "title": "Civilizational literacy",
+    "title": "The responsibility of continuation",
     "paragraphs": [
-      "Participation in civilizational life requires more than familiarity with the institutions that govern it. A person must be able to understand the language, rights, obligations and procedures through which those institutions become consequential in everyday life. The Civilizational Literacy initiative proposes educational resources that help people develop this understanding before they are required to navigate unfamiliar or difficult circumstances.",
-      "The initial emphasis is legal and civic literacy for Black youth. Age-appropriate materials would explain relevant terms, institutional relationships, responsibilities and avenues for seeking assistance, without presuming that young people already understand those conditions. The objective is not to substitute a guidebook for professional advice, but to strengthen the capacity to recognize a situation and pursue appropriate assistance. Educational design, safeguarding, specialist review, partners and funding remain necessary conditions of responsible implementation."
-    ],
-    "links": []
-  },
-  {
-    "id": "autonomy",
-    "title": "The cultivation of intellectual autonomy",
-    "paragraphs": [
-      "The capacity to participate in intellectual life is affected by the conditions under which an individual or community can investigate, publish, preserve and transmit knowledge. The Society's commitment to Black and Indigenous intellectual autonomy concerns these conditions. It seeks to support the development of intellectual work without requiring that its legitimacy depend upon the approval of institutions or traditions outside the undertaking itself.",
-      "That commitment does not imply that Black and Indigenous intellectual traditions are interchangeable, nor does it authorize the Society to speak on behalf of communities whose knowledge and interests are involved. Resources directed toward independent inquiry and the preservation of cultural or intellectual materials must be developed with attention to the distinct histories, responsibilities and permissions that obtain in those contexts. These commitments should guide future institutional decisions, rather than being read as claims that such programs have already been funded or established."
-    ],
-    "links": [
       {
-        "label": "The commitment to intellectual autonomy",
-        "href": "/statement/#autonomy"
-      }
-    ]
-  },
-  {
-    "id": "stewardship",
-    "title": "The conditions of institutional continuity",
-    "paragraphs": [
-      "An intellectual undertaking cannot be sustained by philosophical aspirations alone. It requires time, resources, administrative arrangements and clearly established responsibilities through which research can continue beyond the immediate circumstances of its origin. The Society's institutional development concerns the establishment of those conditions, including responsible preservation of its work and the capacity to account for resources entrusted to it.",
-      "The Open-Ground Society remains a developing institutional undertaking. Its name does not imply separate incorporation, charitable status, an established governing board or funded programs. The administrative, financial and legal arrangements required to sustain its work remain subject to verification and appropriate disclosure. This prospectus describes the undertaking and its direction; it is not an offer of securities, a solicitation of investment or a representation of tax deductibility."
-    ],
-    "links": [
+        "text": "The concern with intellectual autonomy becomes especially concrete when we consider the circumstances in which people must navigate institutions whose language, procedures and authority they have not had the opportunity to understand. A person may possess considerable intelligence and nevertheless lack access to the knowledge through which a particular situation becomes intelligible. The resulting dependence cannot be adequately addressed by an injunction to exercise individual responsibility if the conditions necessary to exercise it have not been made available. The Civilizational Literacy initiative takes shape in response to this predicament."
+      },
       {
-        "label": "Support the Society",
-        "href": "/support/"
-      }
-    ]
-  },
-  {
-    "id": "collaboration",
-    "title": "Collaboration and continuation",
-    "paragraphs": [
-      "The development of this undertaking cannot be understood solely in terms of expanding its institutional reach. Its continuation depends upon the quality of its inquiry, its willingness to expose its conclusions to criticism and its ability to cultivate conditions in which others can contribute without surrendering intellectual independence. The Society welcomes correspondence concerning comparative research, publication, technological development and institutional preservation. Such an invitation establishes neither a partnership nor an affiliation; it opens the possibility of one through mutual examination of the work and the responsibilities involved."
-    ],
-    "links": [
+        "text": "Its initial proposed undertaking is the development of legal and civic literacy materials for Black youth. The purpose is to make the terms, institutional relationships and avenues of assistance that may become consequential in their lives intelligible before they are required to negotiate them under pressure. Such resources cannot substitute for professional advice or determine how every encounter ought to be understood. Their worth would consist in increasing the capacity of a young person to recognize what is happening, understand what questions can be asked and know where assistance might be sought. Age-appropriate educational design, safeguarding, specialist review and the resources necessary to undertake the work responsibly remain conditions of its realization."
+      },
       {
-        "label": "Contact and correspondence",
-        "href": "/contact/"
+        "id": "stewardship",
+        "text": "The Society's capacity to pursue these undertakings will depend upon whether it can establish the institutional conditions necessary for their continuity. Resources are sought not simply to enlarge the range of activities associated with the Society, but to sustain research, preserve intellectual and cultural materials responsibly and make the development of independent intellectual work possible. The preservation of that independence requires accountability for the resources entrusted to the undertaking and an acknowledgment of the limits of its present capacity."
+      },
+      {
+        "text": "The Open-Ground Society remains a developing institutional undertaking. Its designation does not imply separate incorporation, charitable status, an established governing board or funded programs. Existing publications and development work must be distinguished from proposed initiatives, and the administrative, financial and legal arrangements necessary for their continuation remain subject to verification and appropriate disclosure. This Prospectus describes the undertaking and its direction; it is not an offer of securities, a solicitation of investment or a representation of tax deductibility."
+      },
+      {
+        "id": "collaboration",
+        "text": "The prospect of continuation is ultimately inseparable from the possibility that others might participate in the undertaking without being required to surrender their own intellectual independence. The Society welcomes correspondence concerning comparative research, publication, technological development and institutional preservation. No partnership or affiliation is implied by this invitation. The significance of the institution will depend not upon the breadth of the ambitions it articulates, but upon the conditions it succeeds in cultivating for inquiry to continue."
       }
     ]
   }

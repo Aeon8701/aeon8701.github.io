@@ -48,7 +48,7 @@ try {
   const pdf=await readFile(temporary);
   if(pdf.length<20000 || pdf.subarray(0,5).toString()!=="%PDF-") throw new Error("PDF output is missing or invalid");
   const extracted=spawnSync("pdftotext",[temporary,"-"],{encoding:"utf8"});
-  if(extracted.status===0 && (!extracted.stdout.includes("The Architecture of an Undertaking") || !extracted.stdout.includes("Collaboration and continuation"))) throw new Error("Public prospectus PDF failed text validation");
+  if(extracted.status===0 && (!extracted.stdout.includes("The Architecture of an Undertaking") || !extracted.stdout.includes("The responsibility of continuation"))) throw new Error("Public prospectus PDF failed text validation");
   await rename(temporary,output);
   console.log("Generated public institutional prospectus PDF: "+pdf.length+" bytes");
 } finally {server.close();await rm(temporary,{force:true});}
