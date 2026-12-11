@@ -1771,3 +1771,8 @@ body[data-atmosphere="atlas"] .commentary { background: var(--surface); }
 @media (max-width: 480px) {
   .corpus-preview-search .corpus-search { flex-basis: 100%; }
 }
+
+/* TRVCE wordmark: the Roman V in the Society lavender. */
+.trvce-v {
+  color: var(--lavender);
+}
