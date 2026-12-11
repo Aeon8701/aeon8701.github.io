@@ -1,0 +1,44 @@
+---
+import Base from "../../layouts/Base.astro";
+import { pages, sitePath, TRVCE_URL, TRVCE_DESCRIPTION } from "../../data/site.mjs";
+const meta = pages.trvce;
+---
+<Base title={meta.title} description={meta.description} path={meta.path} kind={meta.kind}>
+  <div class="wrap institutional-page">
+    <header class="page-intro instrument-intro">
+      <p class="eyebrow">Technological development</p>
+      <h1 class="instrument-name" translate="no">TR<span class="trvce-v">V</span>CE</h1>
+      <p class="dek">Philosophical Diagnostic Instrument</p>
+      <p class="instrument-tagline">Follow the claim. Trace its conditions.</p>
+      <p class="lede">{TRVCE_DESCRIPTION} Through structured methodological inquiry, investigators examine the adequacy of starting points, the integrity of derivations, the introduction of unwarranted assumptions and the conditions upon which explanatory authority depends.</p>
+      <div class="hero-actions"><a class="mint-button" href={TRVCE_URL}>Explore TRVCE →</a><a class="lavender-link" href={TRVCE_URL + "/example"}>Worked demonstrations →</a></div>
+      <p class="concept-role">Development release · commercial launch not yet established.</p>
+    </header>
+    <section class="band">
+      <h2>Inquiry, not adjudication.</h2>
+      <p class="prose">TRVCE does not determine philosophical truth or assign an independent verdict to a framework. It preserves the relation between a claim, the material from which it is reconstructed, the methodological test applied to it and the investigator's justification. A negative result, insufficient evidence or non-applicability may be as significant as an established finding. Its originating philosophical orientation does not exempt Perpetualism from examination.</p>
+    </section>
+    <section class="band">
+      <h2>Distinct methods. A common instrument.</h2>
+      <dl class="instrument-methods">
+        <dt>Framework reconstruction</dt><dd>Establish what a position claims, what its source material supports and what an investigator has added.</dd>
+        <dt>General diagnostics</dt><dd>Examine derivational integrity, primitive adequacy, consistency, equivocation, scope, explanatory displacement, and other independent questions of warrant.</dd>
+        <dt>Externalization Analysis</dt><dd>A specialized methodology for examining false explanatory or governing grounds. Its applicability is tested before its eight movements are undertaken. <a class="text-link" href={sitePath("/writing/#externalization-analysis")}>Scholarly provenance.</a></dd>
+        <dt>Inquiry record</dt><dd>Retain the investigator's reasoning, evidential limits, methodological findings and revisions. Guided inquiry does not require AI; model assistance produces drafts for examination, not authoritative determinations.</dd>
+      </dl>
+    </section>
+    <section class="band">
+      <h2>Institutional context</h2>
+      <p class="prose">TRVCE belongs to the Society's technological development undertaking. Its purpose is to make the architecture of thought available to sustained examination, not to substitute computation for philosophical responsibility.</p>
+      <p><a class="lavender-link" href={sitePath("/prospectus/#technology")}>The Institutional Prospectus →</a></p>
+    </section>
+  </div>
+</Base>
+<style>
+.instrument-intro {max-width: 70ch;}
+.instrument-name {letter-spacing:.18em;line-height:1.1;}
+.instrument-tagline {margin:1.8rem 0 1rem;font-size:1.5rem;color:var(--ink);}
+.instrument-methods {max-width:70ch;margin:0;}
+.instrument-methods dt {font-family:var(--display);font-size:1.6rem;color:var(--lavender);margin-top:1.2rem;}
+.instrument-methods dd {margin:.3rem 0 1.2rem;color:var(--ink-soft);}
+</style>

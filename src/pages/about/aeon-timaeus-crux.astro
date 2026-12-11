@@ -5,7 +5,7 @@ import Base from "../../layouts/Base.astro";
 import AtlasLinks from "../../components/AtlasLinks.astro";
 import {
   pages, BIO_LEAD, GOVERNING_ARTICULATION, AUTHOR_PATH, PERSON_NAME,
-  PEN_NAME_NOTE, concepts, sitePath, registry, formatPublished, TRVCE_URL
+  PEN_NAME_NOTE, concepts, sitePath, registry, formatPublished
 } from "../../data/site.mjs";
 
 const meta = pages.author;
@@ -50,18 +50,7 @@ if (!GOVERNING_ARTICULATION) throw new Error("Missing Third Articulation registr
                 )
               }
               <span class="concept-role">{concept.functionLabel}{concept.id === "phainesis" ? "." : ""}</span>
-              {
-                concept.id === "externalization-analysis" ? (
-                  <>
-                    <p class="quiet">
-                      <a href={TRVCE_URL} rel="noopener noreferrer" translate="no">TR<span class="trvce-v">V</span>CE</a> — The Open-Ground Society: a philosophical diagnostic and research instrument developed by The Open-Ground Society.
-                    </p>
-                    <p class="quiet">
-                      Observer is free; Practitioner is $4.99 per analysis; Investigator is $9.99 a month.
-                    </p>
-                  </>
-                ) : null
-              }
+
               <AtlasLinks id={concept.id} />
             </li>
           ))

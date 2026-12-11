@@ -1776,3 +1776,5 @@ body[data-atmosphere="atlas"] .commentary { background: var(--surface); }
 .trvce-v {
   color: var(--lavender);
 }
+
+.technology-feature .instrument-name { letter-spacing:.18em;line-height:1.1; }

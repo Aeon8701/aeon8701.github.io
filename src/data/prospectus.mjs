@@ -1,5 +1,5 @@
 // Public release only. No confidential technical or financial details.
-export const edition = {version: "1.4", date: "6 December 2026", label: "Public Institutional Prospectus · Volume IV"};
+export const edition = {version: "1.5", date: "11 December 2026", label: "Public Institutional Prospectus · Volume IV"};
 export const sections = [
   {
     "id": "overview",
@@ -37,10 +37,11 @@ export const sections = [
     "id": "technology",
     "title": "Technological development",
     "paragraphs": [
+      "TRVCE is a computational philosophical research instrument under development. It brings structured framework reconstruction, general diagnostics and specialized methodologies, including Externalization Analysis, into a common environment for evidence-based inquiry. Its findings remain bounded by their source material and methodological warrant; they do not constitute independent adjudications of philosophical truth.",
       "Ambient Tech is an experimental investigation into the adequacy of AI-assisted determinations, including evidentiary dependence, the scope of claims and their revision. Comparative advantage and production readiness remain unestablished.",
       "Gleep — A Real World Glance investigates how consequential institutional and real-world developments can be made accessible outside specialized analytical environments. Source recovery, independent deployment and market validation remain development tasks. Fitness-related software is also under review. These are development initiatives, not claims of product availability or commercial performance."
     ],
-    "links": []
+    "links": [{ "label": "TRVCE | Philosophical Diagnostic Instrument", "href": "/technology/trvce/" }]
   },
   {
     "id": "publishing",

@@ -48,6 +48,8 @@ const ROOT_URL = absoluteUrl("/");
 export const AUTHOR_PATH = "/about/aeon-timaeus-crux/";
 export const PHAINESIS_PATH = "/philosophy/phainesis/";
 export const TRVCE_URL = "https://trvce.vercel.app";
+export const TRVCE_PATH = "/technology/trvce/";
+export const TRVCE_DESCRIPTION = "TRVCE is a computational research instrument developed by The Open-Ground Society for the systematic interrogation of philosophical frameworks, theoretical constructions and explanatory claims.";
 
 export function bookPath(book) {
   return `/books/${book.id}/`;
@@ -96,7 +98,7 @@ export const nav = [
   { href: sitePath("/books"), label: "Books" },
   { href: sitePath("/writing"), label: "Writing & Media" },
   { href: sitePath("/atlas"), label: "Visual Atlas" },
-  { href: TRVCE_URL, label: "TRVCE" },
+  { href: sitePath(TRVCE_PATH), label: "TRVCE" },
   { href: sitePath(AUTHOR_PATH), label: "About the Founder" },
   { href: sitePath("/support"), label: "Support" },
   { href: sitePath("/contact"), label: "Contact" },
@@ -124,6 +126,12 @@ export const pages = {
     title: titled("Institutional Prospectus"),
     description: "The Open-Ground Society’s public institutional prospectus: philosophy, research, technology, publishing, civilizational knowledge and stewardship.",
     kind: "prospectus",
+  },
+  trvce: {
+    path: TRVCE_PATH,
+    title: titled("TRVCE | Philosophical Diagnostic Instrument"),
+    description: TRVCE_DESCRIPTION,
+    kind: "technology",
   },
   support: {
     path: "/support",
@@ -675,6 +683,9 @@ export function buildGraph({ path, title, description, kind = "page", book = nul
       isPartOf: { "@id": IDS.website },
       mainEntity: kind === "home" ? { "@id": IDS.organization } : { "@id": IDS.bibliography },
     });
+  } else if (kind === "technology") {
+    graph.push({ "@type": "SoftwareApplication", "@id": `${pageUrl}#instrument`, name: "TRVCE", description: TRVCE_DESCRIPTION, applicationCategory: "EducationalApplication", operatingSystem: "Web browser", url: TRVCE_URL, publisher: { "@id": IDS.organization } });
+    graph.push({ "@type": "WebPage", "@id": `${pageUrl}#webpage`, url: pageUrl, name: title, description, inLanguage: "en", isPartOf: { "@id": IDS.website }, mainEntity: { "@id": `${pageUrl}#instrument` } });
   } else if (kind === "phainesis") {
     const term = concepts.find((concept) => concept.id === "phainesis");
     const termNode = graph.find((node) => node["@id"] === conceptId(term));

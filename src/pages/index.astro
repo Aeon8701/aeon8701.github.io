@@ -12,7 +12,7 @@ import {
   publicationById,
   publicationByTitle,
 } from "../data/corpus.mjs";
-import { pages, HOME_SENTENCE, SITE_NAME, books, sitePath, bookPath } from "../data/site.mjs";
+import { pages, HOME_SENTENCE, SITE_NAME, books, sitePath, bookPath, TRVCE_PATH } from "../data/site.mjs";
 
 const meta = pages.home;
 const featured = publicationById(FEATURED_PUBLICATION_ID);
@@ -75,6 +75,13 @@ const atlasFeature = atlasTitles.map((title) => prints.find((print) => print.tit
           <p class="feature-copy">Not on record.</p>
         )
       }
+    </section>
+
+    <section class="band section-research technology-feature" aria-labelledby="technology-heading">
+      <p class="eyebrow">Technological development</p>
+      <h2 id="technology-heading" class="instrument-name" translate="no">TR<span class="trvce-v">V</span>CE</h2>
+      <p class="lede">A philosophical diagnostic instrument for examining the starting points, derivations and explanatory commitments of theoretical frameworks.</p>
+      <p><a class="lavender-link" href={sitePath(TRVCE_PATH)}>Explore the instrument →</a></p>
     </section>
 
     <section class="band section-architecture" id="architecture" aria-labelledby="architecture-heading">
