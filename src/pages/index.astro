@@ -1,11 +1,11 @@
 ---
 import Base from "../layouts/Base.astro";
-import { pages, HOME_SENTENCE, SITE_NAME, sitePath, TRVCE_PATH } from "../data/site.mjs";
+import { pages, HOME_SENTENCE, SITE_NAME, sitePath, TRVCE_URL } from "../data/site.mjs";
 const meta = pages.home;
 const divisions = [
  {title:"Research",description:"Phainology and the philosophical corpus.",href:"/writing"},
  {title:"Publishing",description:"The collected works of Æon Timæus Crux.",href:"/books"},
- {title:"Technology",description:"TRVCE, the philosophical diagnostic instrument.",href:TRVCE_PATH},
+ {title:"Technology",description:"TRVCE · Open the diagnostic instrument.",href:TRVCE_URL},
  {title:"Civilization",description:"Intellectual autonomy and civilizational responsibility.",href:"/prospectus/#civilization"},
 ];
 ---
@@ -22,7 +22,7 @@ const divisions = [
   <section class="band" aria-labelledby="divisions-heading">
    <h2 id="divisions-heading">Our undertaking</h2>
    <div class="division-grid">
-    {divisions.map(d=><a class="division-link" href={sitePath(d.href)}><h3>{d.title}</h3><p>{d.description}</p><span aria-hidden="true">→</span></a>)}
+    {divisions.map(d=><a class="division-link" href={d.href.startsWith("https://")?d.href:sitePath(d.href)}><h3>{d.title}</h3><p>{d.description}</p><span aria-hidden="true">→</span></a>)}
    </div>
   </section>
  </div>
