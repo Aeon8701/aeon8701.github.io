@@ -4,7 +4,7 @@ import ApprovedBlocks from "../components/ApprovedBlocks.astro";
 import AtlasLinks from "../components/AtlasLinks.astro";
 import CorpusIndex from "../components/CorpusIndex.astro";
 import { groupAttestations } from "../data/provenance-display.mjs";
-import { pages, registry, sitePath, historicalPrintSource, splitTitle, GOVERNING_ARTICULATION, DIAGONAL_URL } from "../data/site.mjs";
+import { pages, registry, sitePath, historicalPrintSource, splitTitle, GOVERNING_ARTICULATION, DIAGONAL_URL, TRVCE_URL } from "../data/site.mjs";
 
 const meta = pages.writing;
 
@@ -46,9 +46,17 @@ function noteSegments(value) {
             <h3>{item.name}</h3>
             {
               item.id === "externalization-analysis" ? (
-                <p class="quiet">
-                  <a href={DIAGONAL_URL} rel="noopener noreferrer" translate="no">The Diagonal</a> is a diagnostic instrument for philosophical frameworks that runs Externalization Analysis.
-                </p>
+                <>
+                  <p class="quiet">
+                    <a href={TRVCE_URL} rel="noopener noreferrer" translate="no">TR<span class="trvce-v">V</span>CE</a> — The Open-Ground Society: a philosophical diagnostic and research instrument developed by The Open-Ground Society.
+                  </p>
+                  <p class="quiet">
+                    Observer is free; Practitioner is $4.99 per analysis; Investigator is $9.99 a month.
+                  </p>
+                  <p class="quiet">
+                    <a href={DIAGONAL_URL} rel="noopener noreferrer" translate="no">The Diagonal</a>, the earlier version, is a diagnostic instrument for philosophical frameworks that runs Externalization Analysis.
+                  </p>
+                </>
               ) : null
             }
             {
