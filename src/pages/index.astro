@@ -17,20 +17,15 @@ const divisions = [
     <h1 class="hero-title" translate="no"><span class="vh">{SITE_NAME}.</span><span class="hero-lines" aria-hidden="true"><span>The Open-</span><span class="ground">Ground</span><span class="society">Society.</span></span></h1>
    </div>
    <div class="home-orientation">
-    <div class="orientation-visual" data-orientation-visual>
-     <svg class="orientation-mark" viewBox="0 0 320 156" fill="none" aria-hidden="true" focusable="false">
-      <g stroke="var(--lavender)" stroke-width=".75" opacity=".32">
-       <circle cx="184" cy="76" r="66"/><circle cx="184" cy="76" r="44"/>
-       <path data-orientation-lines d="M125 46L238 104L160 137L125 46M125 46L184 76L238 104M184 76L160 137"/>
-      </g>
-      <circle data-orientation-node cx="125" cy="46" r="4" fill="var(--mint)"/>
-      <circle data-orientation-node cx="238" cy="104" r="6" fill="var(--mauve)"/>
-      <circle data-orientation-node cx="160" cy="137" r="2.5" fill="var(--lavender)"/>
-     </svg>
-     <button class="orientation-toggle" data-orientation-toggle type="button" aria-label="Pause orbital animation" hidden>
-      <svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true" fill="currentColor"><path data-orientation-icon d="M4 3h3v10H4zM9 3h3v10H9z"/></svg>
-     </button>
-    </div>
+    <svg class="orientation-mark" viewBox="0 0 320 156" fill="none" aria-hidden="true" focusable="false">
+     <g stroke="var(--lavender)" stroke-width=".75" opacity=".32">
+      <circle cx="184" cy="76" r="66"/><circle cx="184" cy="76" r="44"/>
+      <path d="M125 46L238 104L160 137L125 46M125 46L184 76L238 104M184 76L160 137"/>
+     </g>
+     <circle cx="125" cy="46" r="4" fill="var(--mint)"/>
+     <circle cx="238" cy="104" r="6" fill="var(--mauve)"/>
+     <circle cx="160" cy="137" r="2.5" fill="var(--lavender)"/>
+    </svg>
     <p class="hero-dek">An inquiry into appearing, intelligibility and the conditions of finite <span>understanding.</span></p>
     <p class="lede">{HOME_SENTENCE}</p>
     <p class="lede">The Society is committed to independent inquiry and the intellectual autonomy of Black and Indigenous minds.</p>
@@ -55,12 +50,7 @@ const divisions = [
 .hero-lines .ground{margin-left:.16em}
 .hero-lines .society{margin-left:.4em}
 .home-orientation{max-width:30rem;justify-self:end;padding-top:.4rem}
-.orientation-visual{position:relative;width:min(100%,320px);margin:0 auto .5rem}
-.orientation-mark{display:block;width:100%;height:auto;max-height:155px;margin:0;pointer-events:none}
-.orientation-toggle{position:absolute;right:0;top:0;width:44px;height:44px;display:grid;place-items:center;background:transparent;border:0;color:var(--muted);cursor:pointer;opacity:.65}
-.orientation-toggle[hidden]{display:none}
-.orientation-toggle:hover,.orientation-toggle:focus-visible{opacity:1;color:var(--reading-ink)}
-@media(prefers-reduced-motion:reduce){.orientation-toggle{display:none}}
+.orientation-mark{display:block;width:min(100%,320px);height:auto;max-height:155px;margin:0 auto .5rem;pointer-events:none}
 .home-orientation .hero-dek{font-size:clamp(1.4rem,2.25vw,2rem);line-height:1.27;margin:0 0 1.15rem}
 .home-orientation .hero-dek span{color:var(--lavender)}
 .home-orientation .lede{font-size:clamp(1rem,1.35vw,1.18rem);line-height:1.5;margin:.7rem 0}
@@ -73,83 +63,7 @@ const divisions = [
 .division-link p{margin:0;line-height:1.45;font-size:clamp(.98rem,1.4vw,1.15rem)}
 .division-link span{position:absolute;right:0;top:.35rem}
 @media(max-width:1000px){.society-home{width:calc(100% - 48px)}.home-composition{gap:2rem}.home-identity .hero-title{font-size:clamp(3.5rem,8.5vw,6rem)}.division-grid{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:1.8rem}}
-@media(max-width:760px){.society-home{width:calc(100% - 40px)}.home-composition{grid-template-columns:1fr;gap:2rem;padding-top:2.6rem}.home-identity .hero-title{font-size:clamp(3.2rem,14vw,6rem)}.home-orientation{justify-self:start;max-width:34rem;padding:0}.orientation-visual{display:none}.home-orientation .hero-dek{font-size:1.5rem}.home-divisions{margin-top:2.5rem}.division-grid{gap:1.4rem 1.2rem}}
+@media(max-width:760px){.society-home{width:calc(100% - 40px)}.home-composition{grid-template-columns:1fr;gap:2rem;padding-top:2.6rem}.home-identity .hero-title{font-size:clamp(3.2rem,14vw,6rem)}.home-orientation{justify-self:start;max-width:34rem;padding:0}.orientation-mark{display:none}.home-orientation .hero-dek{font-size:1.5rem}.home-divisions{margin-top:2.5rem}.division-grid{gap:1.4rem 1.2rem}}
 @media(max-width:400px){.division-grid{grid-template-columns:1fr}.division-link{border-bottom:1px solid var(--line);padding-bottom:.9rem}}
-@media print{.home-composition{display:block}.orientation-visual{display:none}.home-orientation{max-width:none}.division-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media print{.home-composition{display:block}.orientation-mark{display:none}.home-orientation{max-width:none}.division-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
-
-<script>
-  // Move the existing three nodes together while allowing their relative
-  // positions to evolve. The rings and original graphic remain unchanged.
-  for (const visual of document.querySelectorAll<HTMLElement>("[data-orientation-visual]")) {
-    const nodes = Array.from(visual.querySelectorAll<SVGCircleElement>("[data-orientation-node]"));
-    const lines = visual.querySelector<SVGPathElement>("[data-orientation-lines]");
-    const button = visual.querySelector<HTMLButtonElement>("[data-orientation-toggle]");
-    const icon = visual.querySelector<SVGPathElement>("[data-orientation-icon]");
-    if (nodes.length !== 3 || !lines || !button || !icon) continue;
-    const cx = 184, cy = 76;
-    const original = nodes.map((node) => {
-      const x = Number(node.getAttribute("cx")), y = Number(node.getAttribute("cy"));
-      return { x, y, radius: Math.hypot(x - cx, y - cy), angle: Math.atan2(y - cy, x - cx) };
-    });
-    const period = 48000;
-    const tau = Math.PI * 2;
-    const offsets = [0, 2.1, 4.2];
-    const amplitudes = [.20, .24, .16];
-    const reduced = matchMedia("(prefers-reduced-motion: reduce)");
-    let elapsed = 0, last: number | null = null, frame = 0;
-    let paused = false, visible = true;
-    const pausePath = "M4 3h3v10H4zM9 3h3v10H9z";
-    const playPath = "M5 3l8 5-8 5z";
-
-    function draw(time: number) {
-      const phase = tau * (time % period) / period;
-      const points = original.map((point, i) => {
-        const angle = point.angle + phase + amplitudes[i] *
-          (Math.sin(phase + offsets[i]) - Math.sin(offsets[i]));
-        return [cx + Math.cos(angle) * point.radius, cy + Math.sin(angle) * point.radius];
-      });
-      const coords = points.map(([x,y]) => x.toFixed(3) + " " + y.toFixed(3));
-      nodes.forEach((node,i) => {
-        node.setAttribute("cx", points[i][0].toFixed(3));
-        node.setAttribute("cy", points[i][1].toFixed(3));
-      });
-      if (lines) lines.setAttribute("d", "M" + coords[0] + "L" + coords[1] + "L" + coords[2] +
-        "L" + coords[0] + "M" + coords[0] + "L184 76L" + coords[1] + "M184 76L" + coords[2]);
-    }
-    function stop() {
-      if (frame) cancelAnimationFrame(frame);
-      frame = 0;
-      last = null;
-    }
-    function shouldRun() {
-      return !paused && !reduced.matches && !document.hidden && visible && visual.getClientRects().length > 0;
-    }
-    function tick(now: number) {
-      frame = 0;
-      if (!shouldRun()) { last = null; return; }
-      if (last !== null) elapsed += Math.min(now - last, 100);
-      last = now;
-      draw(elapsed);
-      frame = requestAnimationFrame(tick);
-    }
-    function sync() {
-      if (button && icon) {
-        button.hidden = reduced.matches;
-        button.setAttribute("aria-label", paused ? "Resume orbital animation" : "Pause orbital animation");
-        icon.setAttribute("d", paused ? playPath : pausePath);
-      }
-      if (reduced.matches) { stop(); draw(0); return; }
-      if (shouldRun()) { if (!frame) frame = requestAnimationFrame(tick); }
-      else stop();
-    }
-    button.addEventListener("click", () => { paused = !paused; sync(); });
-    reduced.addEventListener("change", sync);
-    document.addEventListener("visibilitychange", sync);
-    window.addEventListener("resize", sync, { passive: true });
-    if ("IntersectionObserver" in window) {
-      new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; sync(); }).observe(visual);
-    }
-    sync();
-  }
-</script>
