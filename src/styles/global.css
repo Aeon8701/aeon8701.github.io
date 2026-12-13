@@ -1958,3 +1958,137 @@ body[data-atmosphere="atlas"] .commentary { background: var(--surface); }
   .footer-links li:nth-child(n) a { color: var(--muted); }
   .footer-links li:nth-child(3) a:is(:hover,:focus-visible) { color: var(--champagne); }
 }
+
+/* Interior editorial typography, derived from the homepage.
+   Homepage, shared header/footer, original visual artifacts and print
+   retain their existing typography. All declarations here are type-only. */
+@media screen {
+  :root {
+    --type-page-title: clamp(3rem, 7vw, 5.2rem);
+    --type-lead: clamp(1.4rem, 2.25vw, 2rem);
+    --type-section: clamp(2rem, 3.4vw, 2.65rem);
+    --type-subsection: clamp(1.5rem, 2.5vw, 2.25rem);
+    --type-reading: clamp(1.1875rem, 1.6vw, 1.375rem);
+    --type-description: clamp(1rem, 1.35vw, 1.18rem);
+    --type-label: clamp(.64rem, 1vw, .8rem);
+    --type-meta: .8125rem;
+    --type-action: .875rem;
+  }
+
+  main:not(:has(.society-home)) .page-intro h1:not(.instrument-name) {
+    font-family: var(--display);
+    font-size: var(--type-page-title);
+    font-weight: 500;
+    font-style: italic;
+    line-height: .96;
+    letter-spacing: -.045em;
+  }
+  main:not(:has(.society-home)) .page-intro .lede,
+  main:not(:has(.society-home)) .page-intro .dek,
+  main:not(:has(.society-home)) .prospectus-subtitle,
+  main:not(:has(.society-home)) .instrument-tagline {
+    font-family: var(--text);
+    font-size: var(--type-lead);
+    font-weight: 400;
+    font-style: italic;
+    line-height: 1.27;
+  }
+  main:not(:has(.society-home)) .page-intro .eyebrow {
+    font-family: var(--mono);
+    font-size: var(--type-label);
+    font-weight: 400;
+    line-height: 1.5;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+  }
+  main:not(:has(.society-home)) h2:not(.eyebrow):not(.repositioning-blackprint *),
+  main:not(:has(.society-home)) .prospectus-narrative section h2,
+  main:not(:has(.society-home)) .corpus-architecture h2,
+  main:not(:has(.society-home)) .corpus-orientation h2 {
+    font-family: var(--display);
+    font-size: var(--type-section);
+    font-weight: 500;
+    font-style: italic;
+    line-height: 1.12;
+    letter-spacing: -.025em;
+  }
+  main:not(:has(.society-home)) h3:not(.development-date):not(.repositioning-blackprint *),
+  main:not(:has(.society-home)) .support-options h3,
+  main:not(:has(.society-home)) .support-purpose h3,
+  main:not(:has(.society-home)) .instrument-methods dt {
+    font-family: var(--display);
+    font-size: var(--type-subsection);
+    font-weight: 500;
+    font-style: italic;
+    line-height: 1.1;
+  }
+  main:not(:has(.society-home)) .book h2 {
+    font-size: var(--type-section);
+    line-height: 1.12;
+  }
+  main:not(:has(.society-home)) .book h2 .sub {
+    font-style: italic;
+    font-weight: 500;
+    line-height: 1.2;
+  }
+  main:not(:has(.society-home)) .prose,
+  main:not(:has(.society-home)) .statement-article,
+  main:not(:has(.society-home)) .prospectus-narrative,
+  main:not(:has(.society-home)) .prospectus-article section p:not(.eyebrow):not(.prospectus-colophon),
+  main:not(:has(.society-home)) .corpus-architecture p,
+  main:not(:has(.society-home)) .corpus-orientation p {
+    font-family: var(--text);
+    font-size: var(--type-reading);
+    line-height: 1.6;
+  }
+  main:not(:has(.society-home)) .lede:not(.page-intro .lede),
+  main:not(:has(.society-home)) .support-options p,
+  main:not(:has(.society-home)) .support-purpose p,
+  main:not(:has(.society-home)) .support-status,
+  main:not(:has(.society-home)) .book-pub,
+  main:not(:has(.society-home)) .corpus-description,
+  main:not(:has(.society-home)) .research-card > p:not(.card-kicker),
+  main:not(:has(.society-home)) .instrument-methods dd {
+    font-family: var(--text);
+    font-size: var(--type-description);
+    line-height: 1.5;
+  }
+  main:not(:has(.society-home)) .corpus-row .index-title,
+  main:not(:has(.society-home)) .start-list .index-title,
+  main:not(:has(.society-home)) .atlas-card-title {
+    font-family: var(--display);
+    font-size: clamp(1.45rem, 2vw, 1.75rem);
+    font-weight: 500;
+    line-height: 1.2;
+  }
+  main:not(:has(.society-home)) :is(.eyebrow,.kicker,.card-kicker,.corpus-stage,.corpus-meta,.descriptor,.corpus-count,.book-meta,.prospectus-version,.prospectus-colophon,.development-date,.facts dt,.atlas-grid .concept-role,.atlas-tiles .corpus-meta) {
+    font-family: var(--mono);
+    font-size: var(--type-meta);
+    font-weight: 400;
+    line-height: 1.5;
+  }
+  main:not(:has(.society-home)) .page-intro .eyebrow {
+    font-size: var(--type-label);
+  }
+  main:not(:has(.society-home)) :is(.mint-button,.card-link,.atlas-enter,.lavender-link,.support-checkout,.prospectus-print,.corpus-more a,.corpus-panel a) {
+    font-family: var(--mono);
+    font-size: var(--type-action);
+    font-weight: 500;
+    font-style: normal;
+    line-height: 1.4;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+  }
+  main:not(:has(.society-home)) .statement-article .closing-invitation {
+    font-family: var(--display);
+    font-weight: 500;
+  }
+  main:not(:has(.society-home)) :is(.prose,.support-panel) :is(strong,b):not(.repositioning-blackprint *) {
+    font-weight: 500;
+  }
+  @media (max-width: 760px) {
+    main:not(:has(.society-home)) :is(.page-intro .lede,.page-intro .dek,.prospectus-subtitle,.instrument-tagline) {
+      font-size: 1.5rem;
+    }
+  }
+}
