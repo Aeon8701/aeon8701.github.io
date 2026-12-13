@@ -1787,7 +1787,7 @@ body[data-atmosphere="atlas"] .commentary { background: var(--surface); }
     --ink-soft:#C4C3CE; --muted:#A9A8B3; --line:#393640;
     --line-soft:#393640; --border:#77717F;
     --mint:#B5D5C9; --lavender:#BEB2DF; --mauve:#D6B9D2; --rose:#DFB5BE;
-    --gold:var(--mint); --reading-ink:#D9D9E1;
+    --gold:var(--champagne); --reading-ink:#D9D9E1;
     --accent:var(--mint); --accent-secondary:var(--lavender);
   }
   body {color:var(--reading-ink)}
@@ -1831,8 +1831,7 @@ body[data-atmosphere="atlas"] .commentary { background: var(--surface); }
   .research-card{background:var(--surface);border-color:var(--line)}
   .research-card h3{color:var(--lavender)}
   .corpus-row .index-title{color:var(--mint)}
-  .corpus-row:nth-child(3n+2) .index-title{color:var(--lavender)}
-  .corpus-row:nth-child(7n+4) .index-title{color:var(--mauve)}
+  
   ::selection{background:var(--mauve);color:var(--bg)}
 }
 
@@ -1854,13 +1853,108 @@ body[data-atmosphere="atlas"] .commentary { background: var(--surface); }
  .division-link:nth-child(4){color:var(--champagne)}
  .division-link:nth-child(4) p{color:var(--muted)}
  .page-intro h1 .sub,.book h2 .sub,body[data-atmosphere="books"] .book h2 .sub{color:var(--champagne)}
- .statement-article section:nth-of-type(3n+2) h2,.prospectus-narrative section:nth-of-type(2) h2{color:var(--champagne)}
  .section-start .corpus-number,.corpus-row .publication-type{color:var(--champagne)}
  .chip[data-corpus-domain="Ontology"]{--chip-accent:var(--champagne)}
  .research-card .card-kicker,.split-aside,.atlas-card-title{color:var(--champagne)}
- .atlas-grid li:nth-child(3n+1) .atlas-card-title{color:var(--mint)}
- .atlas-grid li:nth-child(3n+2) .atlas-card-title{color:var(--lavender)}
- .atlas-grid li:nth-child(3n+3) .atlas-card-title{color:var(--champagne)}
  .institutional-page .prospectus-version{color:var(--champagne)}
  .support-panel>h2,.institutional-next h2{color:var(--champagne)}
+}
+
+/* Semantic color distribution. Neutral reading surfaces and headings;
+   accents indicate the subject or action, not the position of an item.
+   Screen-only: preserve print, book artwork and conceptual diagrams. */
+@media screen {
+  :root {
+    --ink: var(--reading-ink);
+    --accent: var(--lavender);
+    --accent-secondary: var(--lavender);
+  }
+  body[data-atmosphere="philosophy"], .section-philosophy,
+  .section-architecture, .section-start {
+    --accent: var(--lavender);
+    --accent-secondary: var(--lavender);
+  }
+  body[data-atmosphere="research"], .section-research {
+    --accent: var(--mint);
+    --accent-secondary: var(--mint);
+  }
+  body[data-atmosphere="corpus"], .section-corpus {
+    --accent: var(--lavender);
+    --accent-secondary: var(--lavender);
+  }
+  body[data-atmosphere="books"], .section-books {
+    --accent: var(--champagne);
+    --accent-secondary: var(--champagne);
+  }
+  body[data-atmosphere="atlas"], .section-atlas {
+    --ink: var(--reading-ink);
+    --accent: var(--lavender);
+    --accent-secondary: var(--lavender);
+  }
+  body:has(.institutional-page) {
+    --accent: var(--champagne);
+    --accent-secondary: var(--champagne);
+  }
+  body:has(.statement-article) {
+    --accent: var(--lavender);
+    --accent-secondary: var(--lavender);
+  }
+  body:has(.instrument-intro) {
+    --accent: var(--mauve);
+    --accent-secondary: var(--mauve);
+  }
+
+  .nav a:nth-child(n) { color: var(--reading-ink); }
+  .nav a:nth-child(1):is(:hover,:focus-visible,[aria-current="page"]) { color: var(--mint); }
+  .nav a:nth-child(2):is(:hover,:focus-visible,[aria-current="page"]) { color: var(--lavender); }
+  .nav a:nth-child(3):is(:hover,:focus-visible,[aria-current="page"]) { color: var(--champagne); }
+  .nav a:nth-child(4):is(:hover,:focus-visible,[aria-current="page"]) { color: var(--lavender); }
+  .nav a:nth-child(5):is(:hover,:focus-visible,[aria-current="page"]) { color: var(--mauve); }
+  .home-identity .hero-lines > span,
+  .home-identity .hero-lines .society { color: var(--reading-ink); }
+  .home-identity .hero-lines .ground { color: var(--mint); }
+  .home-identity .eyebrow { color: var(--mint); }
+  .home-orientation .hero-dek { color: var(--reading-ink); }
+  .home-statement .lavender-link { color: var(--lavender); border-color: var(--lavender); }
+
+  .page-intro h1, h2, .corpus-row .index-title,
+  .research-card h3, .atlas-card-title,
+  .statement-article section h2,
+  .prospectus-narrative section h2,
+  .prospectus-narrative section:first-child h2 {
+    color: var(--reading-ink);
+  }
+  .page-intro .eyebrow,
+  body[data-atmosphere="books"] .page-intro .eyebrow { color: var(--accent); }
+  .statement-article section .eyebrow { color: var(--lavender); }
+  .page-intro h1 .sub, .book h2 .sub,
+  body[data-atmosphere="books"] .book h2 .sub,
+  .corpus-row .publication-type, .prospectus-version { color: var(--champagne); }
+  .division-link:nth-child(1) { color: var(--mint); }
+  .division-link:nth-child(2) { color: var(--champagne); }
+  .division-link:nth-child(3) { color: var(--mauve); }
+  .division-link:nth-child(4) { color: var(--champagne); }
+  .division-link:nth-child(n) p { color: var(--muted); }
+  .research-card .card-kicker, .split-aside, .section-start .corpus-number {
+    color: var(--muted);
+  }
+  .chip[data-corpus-domain="Ontology"],
+  .chip[data-corpus-domain="Epistemology"],
+  .chip[data-corpus-domain="Language"],
+  .chip[data-corpus-affiliation="Perpetualism"] { --chip-accent: var(--lavender); }
+  .chip[data-corpus-domain="Physics"],
+  .chip[data-corpus-affiliation="Methodology"] { --chip-accent: var(--mint); }
+  .chip[data-corpus-domain="Political Economy"] { --chip-accent: var(--champagne); }
+  .chip[data-corpus-domain="Consciousness"] { --chip-accent: var(--rose); }
+  .instrument-intro .instrument-name { color: var(--mauve); }
+  .instrument-tagline { color: var(--reading-ink); }
+  body:has(.instrument-intro) .instrument-methods dt { color: var(--mauve); }
+  body:has(.instrument-intro) .hero-actions .mint-button {
+    background: var(--mauve); border-color: var(--mauve); color: var(--bg);
+  }
+  .support-panel > h2, .institutional-next h2 { color: var(--champagne); }
+  .support-status { border-color: var(--champagne); }
+  .institutional-next .mint-button { background: var(--champagne); border-color: var(--champagne); color: var(--bg); }
+  .footer-links li:nth-child(n) a { color: var(--muted); }
+  .footer-links li:nth-child(3) a:is(:hover,:focus-visible) { color: var(--champagne); }
 }
