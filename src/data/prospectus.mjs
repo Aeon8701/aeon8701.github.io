@@ -1,5 +1,5 @@
 // Public release only. No confidential technical or financial details.
-export const edition = {version: "1.8", date: "11 December 2026", label: "Public Institutional Prospectus · Volume IV"};
+export const edition = {version: "1.9", date: "13 December 2026", label: "Public Institutional Prospectus · Volume IV"};
 export const sections = [
   {
     "id": "overview",
@@ -58,7 +58,7 @@ export const sections = [
         "text": "In the immediate development of the Society, priority belongs to maintaining the public corpus, advancing the research already underway and establishing the conditions for responsible evaluation of its emerging instruments. The proposed editorial and educational undertakings require further development of expertise, governance and resources before they can be brought into regular operation. As these capacities are established, the Society intends to pursue arrangements through which independent scholarship and responsible preservation of intellectual and cultural materials can be sustained. These directions are not a fixed delivery schedule, funding commitment or promise of institutional growth. They describe the dependencies that must be addressed if the present body of work is to become an institution capable of sustaining work beyond that of its founder."
       },
       {
-        "text": "The Open-Ground Society remains a developing institutional undertaking. Its designation does not imply separate incorporation, charitable status, an established governing board or funded programs. Administrative and financial arrangements, including the receiving entity and terms of any future contributions, remain subject to verification and disclosure; contributions are not currently open on the Society's website. The Prospectus is informational, not an offer of securities, a solicitation of investment or a representation of tax deductibility."
+        "text": "The Open-Ground Society remains a developing institutional undertaking. Its designation does not imply separate incorporation, charitable status, an established governing board or funded programs. Voluntary one-time contributions are now open through a founder-operated individual Stripe account. Current payment arrangements are disclosed on the Society's Support and Stewardship pages; separate institutional financial arrangements and formal governance remain under development. The Prospectus is informational, not an offer of securities, a solicitation of investment or a representation of tax deductibility."
       },
       {
         "id": "collaboration",

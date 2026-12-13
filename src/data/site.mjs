@@ -131,14 +131,14 @@ export const pages = {
   },
   support: {
     path: "/support",
-    title: titled("Support the Society"),
-    description: "The intended purposes of institutional patronage and the current status of contributions.",
+    title: titled("Support Intellectual Sovereignty"),
+    description: "Voluntary support for independent philosophical inquiry, Black and Indigenous intellectual sovereignty and the development of The Open-Ground Society.",
     kind: "support",
   },
   stewardship: {
     path: "/stewardship",
     title: titled("Stewardship & Accountability"),
-    description: "The forthcoming institutional record of stewardship, governance and accountability.",
+    description: "Current contribution arrangements and the developing institutional record of stewardship, governance and accountability.",
     kind: "stewardship",
   },
   books: {
