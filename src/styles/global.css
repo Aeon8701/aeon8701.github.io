@@ -2092,3 +2092,47 @@ body[data-atmosphere="atlas"] .commentary { background: var(--surface); }
     }
   }
 }
+
+/* Shared signature palette: three equal primary color roles (75%),
+   three restrained secondary accents (25%). Surface colors excluded.
+   Ratios are editorial targets, not literal pixel quotas. */
+@media screen {
+  :root {
+    --reading-ink: #C9C8CE;
+    --ink: var(--reading-ink);
+    --gold: var(--champagne);
+  }
+  .home-identity .hero-lines > span { color: var(--reading-ink); }
+  .home-identity .hero-lines .ground { color: var(--lavender); }
+  .home-identity .hero-lines .society { color: var(--champagne); }
+  .home-identity .identity-philosophy { color: var(--lavender); }
+  .home-identity .identity-culture { color: var(--reading-ink); }
+  .home-identity .identity-civilization { color: var(--champagne); }
+  .home-identity .identity-separator { color: var(--border); }
+  .wordmark, .footer-name { color: var(--reading-ink); }
+  .wordmark .mark circle:nth-child(1) { stroke: var(--reading-ink); }
+  .wordmark .mark circle:nth-child(2) { stroke: var(--lavender); }
+  .wordmark .mark circle:nth-child(3) { stroke: var(--champagne); }
+  .home-orientation .hero-dek { color: var(--reading-ink); }
+  .division-link:nth-child(1) { color: var(--lavender); }
+  .division-link:nth-child(2) { color: var(--champagne); }
+  .division-link:nth-child(3) { color: var(--mauve); }
+  .division-link:nth-child(4) { color: var(--champagne); }
+  .division-link:nth-child(4) span { color: var(--champagne); }
+  body[data-atmosphere="research"], .section-research {
+    --accent: var(--lavender);
+    --accent-secondary: var(--champagne);
+  }
+  .nav a:nth-child(1):is(:hover,:focus-visible,[aria-current="page"]) { color: var(--champagne); }
+  .research-card h3 { color: var(--lavender); }
+  .mint-button, .hero-actions .mint-button, .corpus-preview-search .mint-button {
+    background: var(--champagne); border-color: var(--champagne); color: var(--bg);
+  }
+  .support-panel > h2, .institutional-next h2 { color: var(--champagne); }
+  .instrument-intro .instrument-name { color: var(--reading-ink); }
+  .instrument-intro .trvce-v { color: var(--lavender); }
+  body:has(.instrument-intro) .hero-actions .mint-button {
+    background: var(--champagne); border-color: var(--champagne); color: var(--bg);
+  }
+  body:has(.instrument-intro) .instrument-methods dt { color: var(--lavender); }
+}
