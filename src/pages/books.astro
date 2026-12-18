@@ -10,6 +10,8 @@ import {
 } from "../data/site.mjs";
 
 const meta = pages.books;
+const release = books.find((book) => book.id === "de-philosophia-reconstituenda");
+const releaseTitle = splitTitle(release.title);
 
 const traversal = [
   { id: "the-aristotelian-periphery", number: "01", stage: "Encounter", description: "The generative incompletion of philosophical systems" },
@@ -30,6 +32,21 @@ const catalogue = traversal.map((entry) => {
     <header class="page-intro">
       <h1>Books</h1>
     </header>
+
+    <section class="books release" aria-labelledby="release-title">
+      <article class="book" id={release.id}>
+        <BookArtwork book={release} variant="catalogue" />
+        <div class="corpus-volume">
+          <p class="corpus-stage">New release · {release.format}</p>
+          <h2 id="release-title" translate="no">
+            <a href={sitePath(bookPath(release))}>{releaseTitle.heading}: <span class="sub">{releaseTitle.subtitle}</span></a>
+          </h2>
+          <p class="corpus-description"><em>{release.seriesTitle}</em></p>
+          <p class="corpus-description">{release.description}</p>
+          <p><a class="amazon" href={release.amazon} rel="noopener noreferrer" target="_blank">Paperback on Amazon<span class="vh"> (opens in a new tab)</span></a></p>
+        </div>
+      </article>
+    </section>
 
     <section class="corpus-architecture prose" aria-labelledby="architecture-heading">
       <h2 id="architecture-heading">The Architecture of the Corpus</h2>

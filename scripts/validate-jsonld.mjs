@@ -87,7 +87,7 @@ if (htmlFiles.length < 5) fail(`Expected at least 5 HTML files, found ${htmlFile
 const indexed = htmlFiles.filter((file) => !file.endsWith(`${join("404.html")}`) && !file.includes(`${join("404", "index.html")}`));
 
 for (const book of books) {
-  if (!isbnCheckDigitOk(book.isbn)) fail(`ISBN check digit failed for ${book.title}: ${book.isbn}`);
+  if ((book.isbn || !book.format) && !isbnCheckDigitOk(book.isbn)) fail(`ISBN check digit failed for ${book.title}: ${book.isbn}`);
 }
 
 for (const file of htmlFiles) {
@@ -191,7 +191,8 @@ for (const file of htmlFiles) {
         fail(`${rel} confirmed book publisher is not a reference to #organization`);
       }
       if (!confirmed && node.publisher) fail(`${rel} book publisher is set without a confirmed edition`);
-      if (typeof node.isbn !== "string" || node.isbn !== record?.isbn) fail(`${rel} isbn does not match the print record`);
+      if (node.isbn !== record?.isbn) fail(`${rel} isbn does not match the print record`);
+      if (record?.format === "Paperback" && node.bookFormat !== "https://schema.org/Paperback") fail(`${rel} paperback format missing`);
     }
     if (node["@id"] && node.author?.name) fail(`${rel} book duplicates the author object`);
   }

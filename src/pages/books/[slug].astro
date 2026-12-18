@@ -18,7 +18,7 @@ const path = bookPath(book);
 
 <Base
   title={`${book.title} — ${SITE_NAME}`}
-  description={book.spotify || book.audiobook ? `${book.title}. Audiobook on Spotify.` : `${book.title}. Published by ${SITE_NAME}.`}
+  description={book.description ?? (book.spotify || book.audiobook ? `${book.title}. Audiobook on Spotify.` : `${book.title}. Published by ${SITE_NAME}.`)}
   path={path}
   kind="book"
   book={book}
@@ -30,22 +30,24 @@ const path = bookPath(book);
         {parts.heading}{parts.subtitle ? ":" : ""}
         {parts.subtitle && <span class="sub">{parts.subtitle}</span>}
       </h1>
+      {book.seriesTitle && <p class="lede" translate="no"><em>{book.seriesTitle}</em></p>}
       <p class="lede" translate="no">by {PERSON_NAME}</p>
     </header>
     <article class="book">
       <BookArtwork book={book} variant="detail" />
       <div>
         <p class="book-meta">
-          {book.spotify || book.audiobook ? <span>Audiobook</span> : <span>ISBN <span translate="no">{book.isbn}</span></span>}
+          {book.spotify || book.audiobook ? <span>Audiobook</span> : book.isbn ? <span>ISBN <span translate="no">{book.isbn}</span></span> : <span>{book.format}</span>}
         </p>
         {!book.spotify && !book.audiobook && <p class="book-pub">{SITE_NAME}</p>}
+        {book.description && <p>{book.description}</p>}
         <AtlasLinks id={book.id} />
         {book.audiobook && !book.spotify ? (
                   <p class="book-meta">Available on Spotify</p>
                 ) : (
                   <p>
                     <a class="amazon" href={book.spotify || book.amazon} rel="noopener noreferrer" target="_blank">
-                      {book.spotify ? "Listen on Spotify" : "Amazon"}
+                      {book.spotify ? "Listen on Spotify" : book.format === "Paperback" ? "Paperback on Amazon" : "Amazon"}
                       <span class="vh"> — {book.title} (opens in a new tab)</span>
                     </a>
                   </p>

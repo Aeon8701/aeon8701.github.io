@@ -443,7 +443,19 @@ export const books = [
     delay: "-7s",
     dur: "10.5s",
   },
-].sort((a, b) => a.datePublished.localeCompare(b.datePublished));
+  {
+    id: "de-philosophia-reconstituenda",
+    title: "De Philosophia Reconstituenda: A Treatise on the Constitution of Philosophy",
+    seriesTitle: "The First: The Question & The Responsibility",
+    description: "What is philosophy responsible for when it claims more than it can warrant? This treatise begins from human finitude and uncertainty, then tests the responsibility it derives against Perpetualism itself.",
+    cover: "/de-philosophia-reconstituenda-cover.webp",
+    coverSize: 776,
+    coverHeight: 1100,
+    format: "Paperback",
+    amazon: "https://a.co/d/00q2Lw5r",
+    tone: "lavender",
+  },
+].sort((a, b) => (a.datePublished ?? "9999").localeCompare(b.datePublished ?? "9999"));
 
 // Resolve current work labels without rewriting historical edition attestations.
 export function historicalPrintSource(source) {
@@ -496,7 +508,7 @@ export function splitTitle(title) {
 }
 
 export function bookOrbs() {
-  return books.map((book) => {
+  return books.filter((book) => Number.isFinite(book.x)).map((book) => {
     const { heading } = splitTitle(book.title);
     return {
       id: book.id,
@@ -545,8 +557,9 @@ function bookNode(book) {
     ...(book.spotify || book.audiobook
       ? { bookFormat: "https://schema.org/AudiobookFormat", ...(book.spotify ? { sameAs: book.spotify } : {}) }
       : {
-          isbn: book.isbn,
-          datePublished: book.datePublished,
+          ...(book.isbn ? { isbn: book.isbn } : {}),
+          ...(book.datePublished ? { datePublished: book.datePublished } : {}),
+          ...(book.format === "Paperback" ? { bookFormat: "https://schema.org/Paperback" } : {}),
           ...(book.publisherConfirmed ? { publisher: { "@id": IDS.organization } } : {}),
           sameAs: book.amazon,
         }),
