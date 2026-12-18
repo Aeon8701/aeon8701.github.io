@@ -39,9 +39,9 @@ const catalogue = traversal.map((entry) => {
         <div class="corpus-volume">
           <p class="corpus-stage">New release · {release.format}</p>
           <h2 id="release-title" translate="no">
-            <a href={sitePath(bookPath(release))}>{releaseTitle.heading}: <span class="sub">{releaseTitle.subtitle}</span></a>
+            <a href={sitePath(bookPath(release))}>{releaseTitle.heading}<span class="sub">{release.seriesTitle}</span></a>
           </h2>
-          <p class="corpus-description"><em>{release.seriesTitle}</em></p>
+          <p class="corpus-description" translate="no">{releaseTitle.subtitle}</p>
           <p class="corpus-description">{release.description}</p>
           <p><a class="amazon" href={release.amazon} rel="noopener noreferrer" target="_blank">Paperback on Amazon<span class="vh"> (opens in a new tab)</span></a></p>
         </div>
