@@ -447,7 +447,7 @@ export const books = [
     id: "de-philosophia-reconstituenda",
     title: "De Philosophia Reconstituenda: A Treatise on the Constitution of Philosophy",
     seriesTitle: "The First: The Question & The Responsibility",
-    description: "What is philosophy responsible for when it claims more than it can warrant? This treatise begins from human finitude and uncertainty, then tests the responsibility it derives against Perpetualism itself.",
+    description: "What changes if philosophy begins not with the wisdom it seeks, but with the finitude and uncertainty of those who seek it? Æon Timæus Crux develops the First Responsibility: philosophical claims must answer to the conditions that make them possible and claim no more authority than their warrant permits. The treatise applies that demand to Perpetualism itself.",
     cover: "/de-philosophia-reconstituenda-cover.webp",
     coverSize: 776,
     coverHeight: 1100,
