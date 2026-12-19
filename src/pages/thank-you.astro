@@ -1,0 +1,43 @@
+---
+import Base from "../layouts/Base.astro";
+import { SITE_NAME, sitePath } from "../data/site.mjs";
+import "../styles/institutional.css";
+
+const destinations = [
+  { href: "/", label: "Return to the Society" },
+  { href: "/statement", label: "The Founding Statement" },
+  { href: "/writing", label: "Research" },
+  { href: "/books", label: "Books" },
+  { href: "/atlas", label: "Visual Atlas" },
+  { href: "/technology/trvce", label: "Technology" },
+  { href: "/stewardship", label: "Stewardship & Accountability" },
+];
+---
+
+<Base
+  title={`Thank you — ${SITE_NAME}`}
+  description="Confirmation of voluntary support for independent thought and intellectual sovereignty."
+  path="/thank-you"
+  indexed={false}
+>
+  <div class="wrap institutional-page">
+    <header class="page-intro">
+      <p class="eyebrow">Independent intellectual patronage</p>
+      <h1>Thank you.</h1>
+      <p class="lede">Thank you for supporting independent thought and intellectual sovereignty. Keep the Ground Open.</p>
+    </header>
+    <section class="support-panel" aria-labelledby="confirmation-heading">
+      <p class="eyebrow">Checkout confirmation</p>
+      <h2 id="confirmation-heading">The undertaking continues</h2>
+      <p>The contribution sustains independent philosophical research, publication, technological development and cultural stewardship. Financial patronage sustains the undertaking; it does not purchase authority over its direction or conclusions.</p>
+      <p class="support-status">Secure checkout is hosted by Stripe. No card details are collected on this website. Contributions are voluntary creator support received through a founder-operated individual Stripe account, not a separate charitable entity. No charitable tax deduction is represented.</p>
+      <p><a class="lavender-link" href={sitePath("/support")}>Support the Society →</a></p>
+    </section>
+    <nav class="band institutional-next" aria-labelledby="continue-heading">
+      <h2 id="continue-heading">Continue</h2>
+      {destinations.map((item) => (
+        <a class={item.href === "/" ? "mint-button" : "lavender-link"} href={sitePath(item.href)}>{item.label}{item.href === "/" ? "" : " →"}</a>
+      ))}
+    </nav>
+  </div>
+</Base>
