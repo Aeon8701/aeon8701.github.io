@@ -55,6 +55,8 @@ jobs:
         run: npm ci
 
       - name: Build
+        env:
+          PUBLIC_PATRONAGE_API_URL: ${{ vars.PUBLIC_PATRONAGE_API_URL }}
         run: npm run build
 
       - name: Upload Pages artifact
