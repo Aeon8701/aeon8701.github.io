@@ -15,75 +15,77 @@ const patronageApiUrl = String(import.meta.env.PUBLIC_PATRONAGE_API_URL || "").t
 ---
 
 <Base title={meta.title} description={meta.description} path={meta.path} kind={meta.kind}>
-  <div class="wrap institutional-page">
+  <div class="wrap institutional-page patronage-page">
     <header class="page-intro">
       <p class="eyebrow">Intellectual stewardship</p>
       <h1>Sustain the Open Ground.</h1>
     </header>
-    <section class="support-panel" aria-labelledby="contributions-heading">
-      <p class="eyebrow">Independent intellectual patronage</p>
-      <h2 id="contributions-heading">Support Intellectual Sovereignty</h2>
-      <p><strong>Thought does not require institutional permission.</strong></p>
-      <p>The Open-Ground Society represents a principled rebellion against the institutional monopolization of philosophical narratives and intellectual legitimacy. Our commitment to Black and Indigenous intellectual sovereignty extends beyond representation within inherited structures toward the capacity to originate, develop and sustain intellectual traditions on their own terms.</p>
-      <p>Intellectual independence, however, requires material conditions through which it can endure. Your contribution sustains independent philosophical research, publication, technological development, cultural stewardship and the cultivation of intellectual infrastructure beyond conventional academic dependencies.</p>
-      <p>We do not seek to replace one monopoly of intellectual authority with another. Financial patronage sustains the undertaking; it does not purchase authority over its direction or conclusions.</p>
-      <div class="support-options">
-        <div>
-          <h3>One-time support</h3>
-          <p>Suggested contribution: $15. Choose your own amount from $1 to $5,000 USD.</p>
+    <div class="patronage-layout">
+      <section class="support-panel" aria-labelledby="contributions-heading">
+        <p class="eyebrow">Independent intellectual patronage</p>
+        <h2 id="contributions-heading">Support Intellectual Sovereignty</h2>
+        <p><strong>Thought does not require institutional permission.</strong></p>
+        <p>The Open-Ground Society represents a principled rebellion against the institutional monopolization of philosophical narratives and intellectual legitimacy. Our commitment to Black and Indigenous intellectual sovereignty extends beyond representation within inherited structures toward the capacity to originate, develop and sustain intellectual traditions on their own terms.</p>
+        <p>Intellectual independence, however, requires material conditions through which it can endure. Your contribution sustains independent philosophical research, publication, technological development, cultural stewardship and the cultivation of intellectual infrastructure beyond conventional academic dependencies.</p>
+        <p>We do not seek to replace one monopoly of intellectual authority with another. Financial patronage sustains the undertaking; it does not purchase authority over its direction or conclusions.</p>
+        <div class="support-options">
+          <div>
+            <h3>One-time support</h3>
+            <p>Suggested contribution: $15. Choose your own amount from $1 to $5,000 USD.</p>
+          </div>
+          <div>
+            <h3>Independent commitment</h3>
+            <p>No subscription or purchase required.</p>
+          </div>
         </div>
-        <div>
-          <h3>Independent commitment</h3>
-          <p>No subscription or purchase required.</p>
-        </div>
-      </div>
-      <p><a class="support-checkout" href="https://buy.stripe.com/eVq14of7u65A0kUaGd7Zu00" rel="noopener noreferrer">Support the Endeavor →</a></p>
-      <p class="support-status">Secure checkout is hosted by Stripe. No card details are collected on this website. Contributions are voluntary creator support received through a founder-operated individual Stripe account, not a separate charitable entity. No charitable tax deduction is represented. Recurring support is not yet available.</p>
-      <p><a class="lavender-link" href={sitePath("/stewardship")}>Stewardship and accountability →</a></p>
-      <p><a class="lavender-link" href={sitePath("/contact")}>Public correspondence channels →</a></p>
-    </section>
+        <p><a class="support-checkout" href="https://buy.stripe.com/eVq14of7u65A0kUaGd7Zu00" rel="noopener noreferrer">Support the Endeavor →</a></p>
+        <p class="support-status">Secure checkout is hosted by Stripe. No card details are collected on this website. Contributions are voluntary creator support received through a founder-operated individual Stripe account, not a separate charitable entity. No charitable tax deduction is represented. Recurring support is not yet available.</p>
+        <p><a class="lavender-link" href={sitePath("/stewardship")}>Stewardship and accountability →</a></p>
+        <p><a class="lavender-link" href={sitePath("/contact")}>Public correspondence channels →</a></p>
+      </section>
 
-    <section class="band patronage-ledger" aria-labelledby="ledger-heading" data-patronage-ledger data-api-url={patronageApiUrl}>
-      <p class="eyebrow">Public record</p>
-      <h2 id="ledger-heading">Public Ledger &amp; Withdrawals</h2>
-      <p class="band-note">These figures are read from the founder-operated Stripe account. They record voluntary contributions, processing fees, the present Stripe balance, and manual payouts. Supporter identities are never published.</p>
-      <p class="ledger-status" data-ledger-status role="status" aria-live="polite">
-        {patronageApiUrl
-          ? "Reading the public ledger…"
-          : "The live ledger will appear here once the read-only reporting endpoint is connected. Contributions may still be made through Support the Endeavor above."}
-      </p>
-      <dl class="ledger-stats" data-ledger-stats>
-        <div>
-          <dt>Gross Raised</dt>
-          <dd data-stat="grossRaised">—</dd>
+      <section class="patronage-ledger" aria-labelledby="ledger-heading" data-patronage-ledger data-api-url={patronageApiUrl}>
+        <p class="eyebrow">Public record</p>
+        <h2 id="ledger-heading">Public Ledger &amp; Withdrawals</h2>
+        <p class="band-note">These figures are read from the founder-operated Stripe account. They record voluntary contributions, processing fees, the present Stripe balance, and manual payouts. Supporter identities are never published.</p>
+        <p class="ledger-status" data-ledger-status role="status" aria-live="polite">
+          {patronageApiUrl
+            ? "Reading the public ledger…"
+            : "The live ledger will appear here once the read-only reporting endpoint is connected. Contributions may still be made through Support the Endeavor above."}
+        </p>
+        <dl class="ledger-stats" data-ledger-stats>
+          <div>
+            <dt>Gross Raised</dt>
+            <dd data-stat="grossRaised">—</dd>
+          </div>
+          <div>
+            <dt>Net After Fees</dt>
+            <dd data-stat="netRaised">—</dd>
+            <p class="ledger-fee-note" data-stat="stripeFees" hidden></p>
+          </div>
+          <div>
+            <dt>Stripe Balance</dt>
+            <dd data-stat="balance">—</dd>
+          </div>
+          <div>
+            <dt>Total Withdrawn</dt>
+            <dd data-stat="totalWithdrawn">—</dd>
+          </div>
+          <div>
+            <dt>Contributions</dt>
+            <dd data-stat="contributionCount">—</dd>
+          </div>
+        </dl>
+        <p class="ledger-updated" data-ledger-updated hidden></p>
+        <div class="ledger-withdrawals">
+          <h3>Withdrawal Log</h3>
+          <div data-ledger-withdrawals>
+            <p class="ledger-empty">No withdrawals have been recorded yet. Each manual payout from Stripe will appear here automatically, with its date, amount, destination, and stated purpose.</p>
+          </div>
         </div>
-        <div>
-          <dt>Net After Fees</dt>
-          <dd data-stat="netRaised">—</dd>
-          <p class="ledger-fee-note" data-stat="stripeFees" hidden></p>
-        </div>
-        <div>
-          <dt>Stripe Balance</dt>
-          <dd data-stat="balance">—</dd>
-        </div>
-        <div>
-          <dt>Total Withdrawn</dt>
-          <dd data-stat="totalWithdrawn">—</dd>
-        </div>
-        <div>
-          <dt>Contributions</dt>
-          <dd data-stat="contributionCount">—</dd>
-        </div>
-      </dl>
-      <p class="ledger-updated" data-ledger-updated hidden></p>
-      <div class="ledger-withdrawals">
-        <h3>Withdrawal Log</h3>
-        <div data-ledger-withdrawals>
-          <p class="ledger-empty">No withdrawals have been recorded yet. Each manual payout from Stripe will appear here automatically, with its date, amount, destination, and stated purpose.</p>
-        </div>
-      </div>
-      <script type="application/json" data-withdrawal-notes set:html={JSON.stringify(withdrawalNotes)} />
-    </section>
+        <script type="application/json" data-withdrawal-notes set:html={JSON.stringify(withdrawalNotes)} />
+      </section>
+    </div>
 
     <section class="band" aria-labelledby="purposes-heading">
       <h2 id="purposes-heading">What support is intended to sustain</h2>
