@@ -84,7 +84,12 @@ const files = await walk(dist);
 const htmlFiles = files.filter((file) => file.endsWith(".html"));
 if (htmlFiles.length < 5) fail(`Expected at least 5 HTML files, found ${htmlFiles.length}`);
 
-const indexed = htmlFiles.filter((file) => !file.endsWith(`${join("404.html")}`) && !file.includes(`${join("404", "index.html")}`));
+const isUnindexedHtml = (file) =>
+  file.endsWith(`${join("404.html")}`) ||
+  file.includes(`${join("404", "index.html")}`) ||
+  file.endsWith(`${join("thank-you.html")}`) ||
+  file.includes(`${join("thank-you", "index.html")}`);
+const indexed = htmlFiles.filter((file) => !isUnindexedHtml(file));
 
 for (const book of books) {
   if ((book.isbn || !book.format) && !isbnCheckDigitOk(book.isbn)) fail(`ISBN check digit failed for ${book.title}: ${book.isbn}`);
@@ -94,6 +99,7 @@ for (const file of htmlFiles) {
   const html = await readFile(file, "utf8");
   const rel = file.slice(dist.length);
   const is404 = rel.includes("404");
+  const isThankYou = rel.includes("thank-you");
   const visible = visibleText(html);
   if (/Beaverton|Oregon/i.test(visible) || /Beaverton|Oregon/i.test(html)) {
     fail(`${rel} still mentions a location`);
@@ -104,9 +110,15 @@ for (const file of htmlFiles) {
   if (/mailto:/i.test(html)) fail(`${rel} contains a mailto link`);
 
   if (html.includes('content="noindex')) {
+    if (isThankYou) {
+      if (!html.includes('content="noindex, follow"')) fail(`${rel} should be noindex`);
+      if (extractJsonLd(html).length !== 0) fail(`${rel} should not include JSON-LD`);
+      continue;
+    }
     if (!is404 && !html.includes('rel="canonical"')) fail(`${rel} noindex page is missing a canonical`);
     continue;
   }
+  if (isThankYou) fail(`${rel} should be noindex`);
 
   const blocks = extractJsonLd(html);
   if (is404) {
@@ -363,7 +375,7 @@ async function validateWithSchemaOrg(file) {
   return parseValidator(await response.text());
 }
 
-const schemaTargets = indexed.filter((file) => !file.endsWith("404.html"));
+const schemaTargets = indexed.filter((file) => !isUnindexedHtml(file));
 const schemaReports = [];
 for (const file of schemaTargets) {
   const rel = file.slice(dist.length);
