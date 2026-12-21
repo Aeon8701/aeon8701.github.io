@@ -69,3 +69,9 @@ After that, rebuild. The canonical URLs follow `SITE` and `BASE`.
 Biographical copy is limited to facts that were supplied. Do not add credentials, quotations, or reviews. Where a field has no approved text, leave it off the page.
 
 Publisher of the books, and the society named on the site: The Open-Ground Society.
+
+## Patronage ledger
+
+The Patronage page can display a live public ledger of contributions and manual Stripe payouts. Stripe keys never belong in this static site. A read-only Vercel endpoint lives in `services/patronage-api/` and is documented there.
+
+After that endpoint is deployed, set the GitHub Actions repository variable `PUBLIC_PATRONAGE_API_URL` to the Vercel origin and rebuild Pages. Until that variable is set, `/support/` still builds and shows a quiet placeholder in place of the live figures.

@@ -31,7 +31,30 @@
 .support-purpose-list { max-width: 70ch; }
 .support-purpose { display: grid; grid-template-columns: 1.5rem 1fr; gap: 1rem; border-bottom: 1px solid var(--line); padding: 1rem 0; }
 .support-purpose .sphere { align-self: start; margin-top: .4rem; }
+.patronage-ledger { max-width: 860px; scroll-margin-top: 6rem; }
+.patronage-ledger h2 { margin-top: .35rem; }
+.ledger-status, .ledger-updated, .ledger-empty, .ledger-meta, .ledger-purpose { color: var(--ink-soft); }
+.ledger-status { max-width: 70ch; }
+.ledger-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin: 1.4rem 0 1rem; }
+.ledger-stats > div { border: 1px solid var(--line); background: var(--surface); padding: 1rem 1.1rem; }
+.ledger-stats dt { margin: 0 0 .35rem; font: 400 .75rem/1.4 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.ledger-stats dd { margin: 0; font-family: var(--display); font-size: clamp(1.6rem, 3vw, 2.2rem); line-height: 1.15; color: var(--champagne); white-space: pre-line; }
+.ledger-stats > div:last-child { grid-column: 1 / -1; }
+.ledger-fee-note { margin: .4rem 0 0; font: 400 .75rem/1.4 var(--mono); letter-spacing: .04em; color: var(--muted); }
+.ledger-updated { margin: 0 0 1.4rem; font: 400 .8rem/1.5 var(--mono); color: var(--muted); }
+.ledger-withdrawals h3 { margin: 0 0 .8rem; font-size: 1.6rem; }
+.ledger-empty { margin: 0; max-width: 70ch; border-inline-start: 2px solid var(--mint); padding-inline-start: 1rem; }
+.ledger-log { list-style: none; margin: 0; padding: 0; }
+.ledger-entry { border-top: 1px solid var(--line); padding: 1rem 0; }
+.ledger-entry-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .6rem 1rem; }
+.ledger-amount { margin: 0; font-family: var(--display); font-size: 1.7rem; color: var(--ink); }
+.ledger-badge { display: inline-flex; align-items: center; min-height: 1.8rem; padding: .15rem .55rem; border: 1px solid var(--line); font: 400 .72rem/1.3 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.ledger-badge-paid { border-color: var(--mint); color: var(--mint); }
+.ledger-badge-pending, .ledger-badge-in_transit { border-color: var(--champagne); color: var(--champagne); }
+.ledger-meta, .ledger-purpose { margin: .35rem 0 0; }
+.ledger-purpose { color: var(--ink); }
 @media (max-width: 600px) {
   .statement-contents ol { columns: 1; }
-  .support-options { grid-template-columns: 1fr; }
+  .support-options, .ledger-stats { grid-template-columns: 1fr; }
+  .ledger-stats > div:last-child { grid-column: auto; }
 }

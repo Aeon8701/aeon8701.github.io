@@ -1,6 +1,7 @@
 ---
 import Base from "../layouts/Base.astro";
 import { pages, sitePath } from "../data/site.mjs";
+import withdrawalNotes from "../data/withdrawal-notes.json";
 import "../styles/institutional.css";
 const meta = pages.support;
 const purposes = [
@@ -10,6 +11,7 @@ const purposes = [
   { title: "Civilizational literacy", tone: "teal", text: "The development of public scholarship and educational resources that support responsible orientation within changing institutional conditions." },
   { title: "Institutional continuity", tone: "olive", text: "The infrastructure, administration and future scholar-support initiatives necessary for the Society to develop responsibly over time." },
 ];
+const patronageApiUrl = String(import.meta.env.PUBLIC_PATRONAGE_API_URL || "").trim();
 ---
 
 <Base title={meta.title} description={meta.description} path={meta.path} kind={meta.kind}>
@@ -40,6 +42,49 @@ const purposes = [
       <p><a class="lavender-link" href={sitePath("/stewardship")}>Stewardship and accountability →</a></p>
       <p><a class="lavender-link" href={sitePath("/contact")}>Public correspondence channels →</a></p>
     </section>
+
+    <section class="band patronage-ledger" aria-labelledby="ledger-heading" data-patronage-ledger data-api-url={patronageApiUrl}>
+      <p class="eyebrow">Public record</p>
+      <h2 id="ledger-heading">Public Ledger &amp; Withdrawals</h2>
+      <p class="band-note">These figures are read from the founder-operated Stripe account. They record voluntary contributions, processing fees, the present Stripe balance, and manual payouts. Supporter identities are never published.</p>
+      <p class="ledger-status" data-ledger-status role="status" aria-live="polite">
+        {patronageApiUrl
+          ? "Reading the public ledger…"
+          : "The live ledger will appear here once the read-only reporting endpoint is connected. Contributions may still be made through Support the Endeavor above."}
+      </p>
+      <dl class="ledger-stats" data-ledger-stats>
+        <div>
+          <dt>Gross Raised</dt>
+          <dd data-stat="grossRaised">—</dd>
+        </div>
+        <div>
+          <dt>Net After Fees</dt>
+          <dd data-stat="netRaised">—</dd>
+          <p class="ledger-fee-note" data-stat="stripeFees" hidden></p>
+        </div>
+        <div>
+          <dt>Stripe Balance</dt>
+          <dd data-stat="balance">—</dd>
+        </div>
+        <div>
+          <dt>Total Withdrawn</dt>
+          <dd data-stat="totalWithdrawn">—</dd>
+        </div>
+        <div>
+          <dt>Contributions</dt>
+          <dd data-stat="contributionCount">—</dd>
+        </div>
+      </dl>
+      <p class="ledger-updated" data-ledger-updated hidden></p>
+      <div class="ledger-withdrawals">
+        <h3>Withdrawal Log</h3>
+        <div data-ledger-withdrawals>
+          <p class="ledger-empty">No withdrawals have been recorded yet. Each manual payout from Stripe will appear here automatically, with its date, amount, destination, and stated purpose.</p>
+        </div>
+      </div>
+      <script type="application/json" data-withdrawal-notes set:html={JSON.stringify(withdrawalNotes)} />
+    </section>
+
     <section class="band" aria-labelledby="purposes-heading">
       <h2 id="purposes-heading">What support is intended to sustain</h2>
       <p class="band-note">These are intended uses of support, not promises of funded or operating programs. See the <a href={sitePath("/prospectus")}>Prospectus</a> for the current state of development.</p>
@@ -60,3 +105,198 @@ const purposes = [
 .support-checkout { display: inline-block; max-width: 100%; padding: .8rem 1.25rem; background: var(--champagne); color: #151319; border: 1px solid var(--champagne); font-weight: 600; text-decoration: none; }
 .support-checkout:hover, .support-checkout:focus-visible { background: transparent; color: var(--champagne); }
 </style>
+
+<script>
+  type WithdrawalNote = { purpose?: string; category?: string };
+  type Withdrawal = {
+    id: string;
+    amount: number;
+    currency: string;
+    status: string;
+    createdAt: string;
+    arrivalDate: string | null;
+    destination: string;
+    purpose: string | null;
+    category: string | null;
+  };
+  type Ledger = {
+    currency: string;
+    grossRaised: number;
+    stripeFees?: number;
+    netRaised: number;
+    contributionCount: number;
+    balance: { available: number; pending: number; currency: string };
+    totalWithdrawn: number;
+    withdrawals: Withdrawal[];
+    updatedAt: string;
+  };
+
+  const root = document.querySelector<HTMLElement>("[data-patronage-ledger]");
+  if (root) {
+    const statusEl = root.querySelector<HTMLElement>("[data-ledger-status]");
+    const updatedEl = root.querySelector<HTMLElement>("[data-ledger-updated]");
+    const withdrawalsEl = root.querySelector<HTMLElement>("[data-ledger-withdrawals]");
+    const notesNode = root.querySelector("[data-withdrawal-notes]");
+    const notes = parseNotes(notesNode?.textContent || "{}");
+    const apiUrl = ledgerEndpoint(root.dataset.apiUrl || "");
+
+    if (apiUrl) {
+      loadLedger(apiUrl, notes).catch(() => {
+        showUnavailable("The live ledger could not be read just now. Support the Endeavor above remains available.");
+      });
+    }
+
+    async function loadLedger(url: string, noteMap: Record<string, WithdrawalNote>) {
+      const response = await fetch(url, { headers: { Accept: "application/json" } });
+      if (!response.ok) throw new Error("unavailable");
+      const ledger = (await response.json()) as Ledger;
+      if (!isLedger(ledger)) throw new Error("invalid");
+      renderLedger(ledger, noteMap);
+    }
+
+    function renderLedger(ledger: Ledger, noteMap: Record<string, WithdrawalNote>) {
+      setStat("grossRaised", formatMoney(ledger.grossRaised, ledger.currency));
+      setStat("netRaised", formatMoney(ledger.netRaised, ledger.currency));
+      const feeNote = root?.querySelector<HTMLElement>('[data-stat="stripeFees"]');
+      if (feeNote && typeof ledger.stripeFees === "number") {
+        feeNote.hidden = false;
+        feeNote.textContent = `${formatMoney(ledger.stripeFees, ledger.currency)} in Stripe fees`;
+      }
+      setStat(
+        "balance",
+        `${formatMoney(ledger.balance.available, ledger.balance.currency)} available\n${formatMoney(ledger.balance.pending, ledger.balance.currency)} pending`,
+      );
+      setStat("totalWithdrawn", formatMoney(ledger.totalWithdrawn, ledger.currency));
+      setStat("contributionCount", String(ledger.contributionCount));
+      if (statusEl) {
+        statusEl.textContent = "Live figures from the founder-operated Stripe account. Amounts may trail Stripe by about a minute.";
+      }
+      if (updatedEl) {
+        updatedEl.hidden = false;
+        updatedEl.textContent = `Updated ${formatDateTime(ledger.updatedAt)}.`;
+      }
+      renderWithdrawals(ledger.withdrawals, noteMap);
+    }
+
+    function renderWithdrawals(withdrawals: Withdrawal[], noteMap: Record<string, WithdrawalNote>) {
+      if (!withdrawalsEl) return;
+      withdrawalsEl.replaceChildren();
+      if (!withdrawals.length) {
+        const empty = document.createElement("p");
+        empty.className = "ledger-empty";
+        empty.textContent = "No withdrawals have been recorded yet. Each manual payout from Stripe will appear here automatically, with its date, amount, destination, and stated purpose.";
+        withdrawalsEl.append(empty);
+        return;
+      }
+
+      const list = document.createElement("ol");
+      list.className = "ledger-log";
+      for (const entry of withdrawals) {
+        const note = noteMap[entry.id] || {};
+        const purpose = note.purpose || entry.purpose || "Purpose not yet recorded";
+        const category = note.category || entry.category;
+        const item = document.createElement("li");
+        item.className = "ledger-entry";
+
+        const heading = document.createElement("div");
+        heading.className = "ledger-entry-head";
+        const amount = document.createElement("p");
+        amount.className = "ledger-amount";
+        amount.textContent = formatMoney(entry.amount, entry.currency);
+        const badge = document.createElement("span");
+        badge.className = `ledger-badge ledger-badge-${cssToken(entry.status)}`;
+        badge.textContent = statusLabel(entry.status);
+        heading.append(amount, badge);
+
+        const meta = document.createElement("p");
+        meta.className = "ledger-meta";
+        meta.textContent = `${formatDate(entry.createdAt)} · ${entry.destination || "Bank account"}`;
+
+        const purposeEl = document.createElement("p");
+        purposeEl.className = "ledger-purpose";
+        purposeEl.textContent = category ? `${purpose} · ${category}` : purpose;
+
+        item.append(heading, meta, purposeEl);
+        list.append(item);
+      }
+      withdrawalsEl.append(list);
+    }
+
+    function showUnavailable(message: string) {
+      if (statusEl) statusEl.textContent = message;
+    }
+
+    function setStat(name: string, value: string) {
+      const node = root?.querySelector(`[data-stat="${name}"]`);
+      if (node) node.textContent = value;
+    }
+  }
+
+  function parseNotes(raw: string): Record<string, WithdrawalNote> {
+    try {
+      const parsed = JSON.parse(raw) as Record<string, WithdrawalNote>;
+      return parsed && typeof parsed === "object" ? parsed : {};
+    } catch {
+      return {};
+    }
+  }
+
+  function ledgerEndpoint(base: string): string {
+    const trimmed = base.trim().replace(/\/+$/, "");
+    if (!trimmed) return "";
+    return trimmed.endsWith("/api/ledger") ? trimmed : `${trimmed}/api/ledger`;
+  }
+
+  function isLedger(value: Ledger): boolean {
+    return Boolean(
+      value &&
+        typeof value.grossRaised === "number" &&
+        typeof value.netRaised === "number" &&
+        typeof value.contributionCount === "number" &&
+        typeof value.totalWithdrawn === "number" &&
+        value.balance &&
+        Array.isArray(value.withdrawals),
+    );
+  }
+
+  function formatMoney(cents: number, currency: string): string {
+    try {
+      return new Intl.NumberFormat("en-US", {
+        style: "currency",
+        currency: (currency || "usd").toUpperCase(),
+      }).format((Number(cents) || 0) / 100);
+    } catch {
+      return `$${((Number(cents) || 0) / 100).toFixed(2)}`;
+    }
+  }
+
+  function formatDate(iso: string): string {
+    const date = new Date(iso);
+    if (Number.isNaN(date.getTime())) return "Date unavailable";
+    return new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "long", year: "numeric" }).format(date);
+  }
+
+  function formatDateTime(iso: string): string {
+    const date = new Date(iso);
+    if (Number.isNaN(date.getTime())) return "just now";
+    return new Intl.DateTimeFormat("en-GB", {
+      day: "numeric",
+      month: "long",
+      year: "numeric",
+      hour: "2-digit",
+      minute: "2-digit",
+      timeZoneName: "short",
+    }).format(date);
+  }
+
+  function statusLabel(status: string): string {
+    if (status === "in_transit") return "In transit";
+    if (status === "pending") return "Pending";
+    if (status === "paid") return "Paid";
+    return status;
+  }
+
+  function cssToken(value: string): string {
+    return value.replace(/[^a-z0-9_-]/gi, "").toLowerCase() || "unknown";
+  }
+</script>

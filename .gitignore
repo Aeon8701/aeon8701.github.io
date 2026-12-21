@@ -16,6 +16,11 @@ pnpm-debug.log*
 # environment variables
 .env
 .env.production
+.env.local
+
+# patronage API local artifacts
+services/patronage-api/node_modules/
+services/patronage-api/.vercel/
 
 # macOS-specific files
 .DS_Store
