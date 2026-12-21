@@ -56,7 +56,7 @@ jobs:
 
       - name: Build
         env:
-          PUBLIC_PATRONAGE_API_URL: ${{ vars.PUBLIC_PATRONAGE_API_URL }}
+          PUBLIC_PATRONAGE_API_URL: ${{ vars.PUBLIC_PATRONAGE_API_URL || 'https://open-ground-patronage-api.vercel.app' }}
         run: npm run build
 
       - name: Upload Pages artifact
