@@ -230,7 +230,7 @@ export const profiles = [
     kicker: "Amazon",
     label: "Amazon author page",
     href: "https://www.amazon.com/stores/author/B0DJ3P61FS",
-    tone: "olive",
+    tone: "mauve",
     sameAs: true,
   },
 ];

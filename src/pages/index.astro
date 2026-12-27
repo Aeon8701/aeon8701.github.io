@@ -19,13 +19,37 @@ const divisions = [
    <div class="home-orientation">
     <div class="orientation-visual" data-orientation-visual>
      <svg class="orientation-mark" viewBox="0 0 320 156" fill="none" aria-hidden="true" focusable="false">
-      <g stroke="var(--lavender)" stroke-width=".75" opacity=".32">
+      <defs>
+       <radialGradient id="orb-mint" cx="32%" cy="28%" r="72%">
+        <stop offset="0%" stop-color="#f4fbf8"/>
+        <stop offset="42%" stop-color="#B5D5C9"/>
+        <stop offset="100%" stop-color="#6f9a8c"/>
+       </radialGradient>
+       <radialGradient id="orb-mauve" cx="32%" cy="28%" r="72%">
+        <stop offset="0%" stop-color="#f8eef6"/>
+        <stop offset="42%" stop-color="#D6B9D2"/>
+        <stop offset="100%" stop-color="#9a7a98"/>
+       </radialGradient>
+       <radialGradient id="orb-lavender" cx="32%" cy="28%" r="72%">
+        <stop offset="0%" stop-color="#f3effb"/>
+        <stop offset="42%" stop-color="#BEB2DF"/>
+        <stop offset="100%" stop-color="#8578ad"/>
+       </radialGradient>
+       <filter id="orb-glow" x="-90%" y="-90%" width="280%" height="280%">
+        <feGaussianBlur in="SourceGraphic" stdDeviation="2.4" result="blur"/>
+        <feMerge>
+         <feMergeNode in="blur"/>
+         <feMergeNode in="SourceGraphic"/>
+        </feMerge>
+       </filter>
+      </defs>
+      <g stroke="var(--lavender)" stroke-width=".75" opacity=".38">
        <circle cx="184" cy="76" r="66"/><circle cx="184" cy="76" r="44"/>
        <path data-orientation-lines d="M125 46L238 104L160 137L125 46M125 46L184 76L238 104M184 76L160 137"/>
       </g>
-      <circle data-orientation-node cx="125" cy="46" r="4" fill="var(--mint)"/>
-      <circle data-orientation-node cx="238" cy="104" r="6" fill="var(--mauve)"/>
-      <circle data-orientation-node cx="160" cy="137" r="2.5" fill="var(--lavender)"/>
+      <circle data-orientation-node cx="125" cy="46" r="7.2" fill="url(#orb-mint)" filter="url(#orb-glow)"/>
+      <circle data-orientation-node cx="238" cy="104" r="9.2" fill="url(#orb-mauve)" filter="url(#orb-glow)"/>
+      <circle data-orientation-node cx="160" cy="137" r="5.4" fill="url(#orb-lavender)" filter="url(#orb-glow)"/>
      </svg>
      <button class="orientation-toggle" data-orientation-toggle type="button" aria-label="Pause orbital animation" hidden>
       <svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true" fill="currentColor"><path data-orientation-icon d="M4 3h3v10H4zM9 3h3v10H9z"/></svg>
@@ -55,8 +79,8 @@ const divisions = [
 .hero-lines .ground{margin-left:.16em}
 .hero-lines .society{margin-left:.4em}
 .home-orientation{max-width:30rem;justify-self:end;padding-top:.4rem}
-.orientation-visual{position:relative;width:min(100%,320px);margin:0 auto .5rem}
-.orientation-mark{display:block;width:100%;height:auto;max-height:155px;margin:0;pointer-events:none}
+.orientation-visual{position:relative;width:min(100%,320px);margin:0 auto .85rem}
+.orientation-mark{display:block;width:100%;height:auto;max-height:168px;margin:0;pointer-events:none;filter:drop-shadow(0 0 18px rgba(190,178,223,.12))}
 .orientation-toggle{position:absolute;right:0;top:0;width:44px;height:44px;display:grid;place-items:center;background:transparent;border:0;color:var(--muted);cursor:pointer;opacity:.65}
 .orientation-toggle[hidden]{display:none}
 .orientation-toggle:hover,.orientation-toggle:focus-visible{opacity:1;color:var(--reading-ink)}
@@ -67,13 +91,16 @@ const divisions = [
 .home-statement{margin:1.15rem 0 0}
 .home-divisions{margin-top:clamp(2.2rem,4.6vw,4rem)}
 .home-divisions::before{display:none}
-.division-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(1rem,2.4vw,2.5rem);width:100%;border-top:1px solid var(--line);padding-top:1.4rem}
-.division-link{display:block;min-width:0;position:relative;padding:.3rem 1.2rem .6rem 0;text-decoration:none;color:inherit}
-.division-link h3{margin:0 0 .55rem;font-size:clamp(1.5rem,2.5vw,2.25rem);line-height:1.1;color:inherit}
+.division-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(1rem,2.4vw,2.5rem);width:100%;border-top:1px solid transparent;border-image:linear-gradient(90deg,var(--lavender),var(--champagne),var(--mauve),var(--mint)) 1;padding-top:1.4rem}
+.division-link{display:block;min-width:0;position:relative;padding:.85rem 1.2rem .7rem 0;text-decoration:none}
+.division-link::before{content:"";position:absolute;top:0;left:0;right:1.2rem;height:1px;background:linear-gradient(90deg,currentColor,transparent 88%);opacity:.55}
+.division-link h3{margin:0 0 .55rem;font-size:clamp(1.5rem,2.5vw,2.25rem);line-height:1.1;color:var(--heading)}
 .division-link p{margin:0;line-height:1.45;font-size:clamp(.98rem,1.4vw,1.15rem)}
-.division-link span{position:absolute;right:0;top:.35rem}
+.division-link span{position:absolute;right:0;top:.85rem}
+.division-link:hover::before,.division-link:focus-visible::before{opacity:1}
+.division-link:hover span,.division-link:focus-visible span{color:var(--rose)}
 @media(max-width:1000px){.society-home{width:calc(100% - 48px)}.home-composition{gap:2rem}.home-identity .hero-title{font-size:clamp(3.5rem,8.5vw,6rem)}.division-grid{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:1.8rem}}
-@media(max-width:760px){.society-home{width:calc(100% - 40px)}.home-composition{grid-template-columns:1fr;gap:2rem;padding-top:2.6rem}.home-identity .hero-title{font-size:clamp(3.2rem,14vw,6rem)}.home-orientation{justify-self:start;max-width:34rem;padding:0}.orientation-visual{display:none}.home-orientation .hero-dek{font-size:1.5rem}.home-divisions{margin-top:2.5rem}.division-grid{gap:1.4rem 1.2rem}}
+@media(max-width:760px){.society-home{width:calc(100% - 40px)}.home-composition{grid-template-columns:1fr;gap:1.6rem;padding-top:2.6rem}.home-identity .hero-title{font-size:clamp(3.2rem,14vw,6rem)}.home-orientation{justify-self:start;max-width:34rem;padding:0}.orientation-visual{width:min(100%,240px);margin:0 0 .7rem}.orientation-mark{max-height:128px}.home-orientation .hero-dek{font-size:1.5rem}.home-divisions{margin-top:2.5rem}.division-grid{gap:1.4rem 1.2rem}}
 @media(max-width:400px){.division-grid{grid-template-columns:1fr}.division-link{border-bottom:1px solid var(--line);padding-bottom:.9rem}}
 @media print{.home-composition{display:block}.orientation-visual{display:none}.home-orientation{max-width:none}.division-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
