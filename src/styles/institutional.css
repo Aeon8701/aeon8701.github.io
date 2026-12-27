@@ -49,7 +49,7 @@
 .ledger-entry-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .6rem 1rem; }
 .ledger-amount { margin: 0; font-family: var(--display); font-size: 1.7rem; color: var(--ink); }
 .ledger-badge { display: inline-flex; align-items: center; min-height: 1.8rem; padding: .15rem .55rem; border: 1px solid var(--line); font: 400 .72rem/1.3 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
-.ledger-badge-paid { border-color: var(--lavender); color: var(--lavender); }
+.ledger-badge-paid, .ledger-badge-posted { border-color: var(--lavender); color: var(--lavender); }
 .ledger-badge-pending, .ledger-badge-in_transit { border-color: var(--champagne); color: var(--champagne); }
 .ledger-meta, .ledger-purpose { margin: .35rem 0 0; }
 .ledger-purpose { color: var(--ink); }

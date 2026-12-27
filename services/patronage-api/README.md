@@ -16,7 +16,7 @@ Returns JSON with:
 - contribution count
 - current Stripe balance (available, pending, currency)
 - total withdrawn
-- withdrawals, newest first
+- withdrawals, newest first, including standard payouts and Stripe outbound payments
 - `updatedAt`
 
 The response never includes supporter names, emails, billing addresses, card details, IP addresses, routing numbers, full account numbers, or raw bank-account identifiers.
@@ -36,13 +36,13 @@ Grant **Read** only on these resources, and leave every other resource at **None
 | Dashboard resource | API permission | Used for |
 | --- | --- | --- |
 | Balance | `balance_read` | Current available and pending balance |
-| Balance transactions | `balance_read` | Processing fees and Radar / Stripe fees |
+| Balance transactions | `balance_read` | Processing fees, Radar / Stripe fees, and outbound-payment withdrawals |
 | Charges | `charge_read` | Gross raised, refunds, and contribution count |
-| Payouts | `payout_read` | Withdrawal totals and the public withdrawal log |
+| Payouts | `payout_read` | Standard payout withdrawals in the public withdrawal log |
 
 No write permissions are required. The key cannot create charges, issue refunds, or send payouts.
 
-If payout destination expansion is refused, the API still lists each withdrawal and labels the destination as a bank account without last-four digits.
+If payout destination expansion is refused, the API still lists each withdrawal and labels the destination as a bank account without last-four digits. Outbound payments are read from balance transactions already fetched for fees, so they need no extra Stripe permission. Those entries always use the generic destination label `Bank account`.
 
 Store the key only as the Vercel environment variable `STRIPE_RESTRICTED_KEY`. Never put it in the Astro site, GitHub Pages workflow, or browser code.
 
