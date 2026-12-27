@@ -1,10 +1,12 @@
 :root {
   --bg: #080809;
-  --surface: #121216;
+  --surface: #15151D;
+  --surface-raised: #1A1922;
   --reading-ink: #C9C8CE;
+  --heading: #E5E4EA;
   --ink: var(--reading-ink);
   --ink-soft: #C4C3CE;
-  --muted: #A9A8B3;
+  --muted: #9D9CA8;
   --champagne: #E4CEA7;
   --gold: var(--champagne);
   --lavender: #BEB2DF;
@@ -13,6 +15,7 @@
   --rose: #DFB5BE;
   --line: #393640;
   --line-soft: #393640;
+  --line-strong: #4A4656;
   --border: #77717F;
   --accent: var(--lavender);
   --accent-secondary: var(--mint);
@@ -181,8 +184,8 @@ main {
   position: sticky;
   top: 0;
   z-index: 8;
-  background: #080809;
-  border-bottom: 1px solid var(--line);
+  background: var(--surface);
+  border-bottom: 1px solid var(--line-strong);
 }
 
 .header-bar {
@@ -871,8 +874,8 @@ p a[href^="http"],
   z-index: 0;
   margin-top: 4rem;
   padding-block: 1.4rem 1.8rem;
-  border-top: 1px solid var(--line);
-  background: linear-gradient(to top, rgba(5, 5, 6, 0.94), rgba(5, 5, 6, 0.78));
+  border-top: 1px solid var(--line-strong);
+  background: var(--surface);
 }
 
 .footer-name {
@@ -2170,6 +2173,110 @@ body[data-atmosphere="atlas"] .commentary { background: var(--surface); }
   body[data-atmosphere="support"] .support-panel::before,
   body[data-atmosphere="support"] .page-intro::after {
     background: linear-gradient(90deg, var(--champagne), var(--mint), transparent 86%);
+  }
+}
+
+/* 60-30-10 editorial distribution: obsidian ground, distinct surface tier,
+   unified headings, and one sitewide accent system. Blackprint stays untouched. */
+@media screen {
+  :root {
+    --surface: #15151D;
+    --surface-raised: #1A1922;
+    --heading: #E5E4EA;
+    --muted: #9D9CA8;
+    --line-strong: #4A4656;
+    --accent: var(--lavender);
+    --accent-secondary: var(--mint);
+    --hall-ink: var(--mint);
+  }
+
+  h1, h2, h3,
+  .page-intro h1, .page-intro h1 .sub,
+  .book h2, .book h2 .sub,
+  .research-card h3, .atlas-card-title,
+  .division-link, .division-link h3,
+  .support-panel > h2, .institutional-next h2,
+  .prospectus-narrative section h2,
+  .statement-article section h2 {
+    color: var(--heading);
+  }
+  .division-link:nth-child(n),
+  .division-link:nth-child(n) h3,
+  .division-link:nth-child(4) span {
+    color: var(--heading);
+  }
+  .division-link span { color: var(--lavender); }
+  .division-link:nth-child(2) span { color: var(--mint); }
+  .division-link:nth-child(3) span { color: var(--lavender); }
+  .division-link:nth-child(4) span { color: var(--mint); }
+  .division-link::before { background: linear-gradient(90deg, var(--lavender), var(--mint), transparent 88%); }
+  .division-link:hover h3, .division-link:focus-visible h3 { color: var(--heading); }
+
+  .page-intro .eyebrow,
+  .instrument-intro .eyebrow,
+  .statement-article section .eyebrow,
+  body[data-atmosphere="books"] .page-intro .eyebrow,
+  body[data-atmosphere="corpus"] .page-intro .eyebrow,
+  body[data-atmosphere="research"] .page-intro .eyebrow {
+    color: var(--lavender);
+  }
+  .corpus-row .publication-type,
+  .prospectus-version,
+  .book-meta,
+  .corpus-stage,
+  body[data-atmosphere="books"] .corpus-stage,
+  body[data-atmosphere="books"] .book-meta {
+    color: var(--mint);
+  }
+  .research-card h3 a { color: var(--heading); }
+
+  .nav a:nth-child(n):is(:hover, :focus-visible, [aria-current="page"]),
+  .nav a:nth-child(6) {
+    color: var(--champagne);
+  }
+
+  .site-header { background: var(--surface); border-bottom-color: var(--line-strong); }
+  .site-footer {
+    background: var(--surface);
+    border-top: 1px solid transparent;
+    border-image: linear-gradient(90deg, var(--lavender), var(--mint), transparent 88%) 1;
+  }
+
+  .research-card,
+  .support-panel,
+  .atlas-grid a,
+  .atlas-tiles a,
+  .ledger-stats > div,
+  .search-field,
+  .support-options > div {
+    background: var(--surface-raised);
+    border-color: var(--line-strong);
+  }
+
+  main .wrap > .band:nth-of-type(even),
+  main .wrap > section.band:nth-of-type(even),
+  main .wrap > .books:nth-of-type(even) {
+    padding: 1.5rem 1.15rem 1.7rem;
+    background: var(--surface);
+    border: 1px solid var(--line-strong);
+  }
+  .home-divisions {
+    background: var(--surface);
+    border-block: 1px solid var(--line-strong);
+    padding: 1.5rem 0 0.4rem;
+  }
+
+  .page-intro::after,
+  .band::after,
+  .books.release::after,
+  .research-card::before,
+  .support-panel::before,
+  .instrument-intro::before {
+    background: linear-gradient(90deg, var(--lavender), var(--mint), transparent 88%);
+  }
+
+  body:has(.repositioning-blackprint) {
+    --hall-ink: var(--champagne);
   }
 }
 
