@@ -46,7 +46,7 @@ const patronageApiUrl = String(import.meta.env.PUBLIC_PATRONAGE_API_URL || "").t
     <section class="band patronage-ledger" aria-labelledby="ledger-heading" data-patronage-ledger data-api-url={patronageApiUrl}>
       <p class="eyebrow">Public record</p>
       <h2 id="ledger-heading">Public Ledger &amp; Withdrawals</h2>
-      <p class="band-note">These figures are read from the founder-operated Stripe account. They record voluntary contributions, processing fees, the present Stripe balance, and manual payouts. Supporter identities are never published.</p>
+      <p class="band-note">These figures are read from the founder-operated Stripe account. They record voluntary contributions, processing fees, the present Stripe balance, and withdrawals. Supporter identities are never published.</p>
       <p class="ledger-status" data-ledger-status role="status" aria-live="polite">
         {patronageApiUrl
           ? "Reading the public ledger…"
@@ -79,7 +79,7 @@ const patronageApiUrl = String(import.meta.env.PUBLIC_PATRONAGE_API_URL || "").t
       <div class="ledger-withdrawals">
         <h3>Withdrawal Log</h3>
         <div data-ledger-withdrawals>
-          <p class="ledger-empty">No withdrawals have been recorded yet. Each manual payout from Stripe will appear here automatically, with its date, amount, destination, and stated purpose.</p>
+          <p class="ledger-empty">No withdrawals have been recorded yet. Each withdrawal from Stripe will appear here automatically, with its date, amount, destination, and stated purpose.</p>
         </div>
       </div>
       <script type="application/json" data-withdrawal-notes set:html={JSON.stringify(withdrawalNotes)} />
@@ -184,7 +184,7 @@ const patronageApiUrl = String(import.meta.env.PUBLIC_PATRONAGE_API_URL || "").t
       if (!withdrawals.length) {
         const empty = document.createElement("p");
         empty.className = "ledger-empty";
-        empty.textContent = "No withdrawals have been recorded yet. Each manual payout from Stripe will appear here automatically, with its date, amount, destination, and stated purpose.";
+        empty.textContent = "No withdrawals have been recorded yet. Each withdrawal from Stripe will appear here automatically, with its date, amount, destination, and stated purpose.";
         withdrawalsEl.append(empty);
         return;
       }
@@ -293,6 +293,7 @@ const patronageApiUrl = String(import.meta.env.PUBLIC_PATRONAGE_API_URL || "").t
     if (status === "in_transit") return "In transit";
     if (status === "pending") return "Pending";
     if (status === "paid") return "Paid";
+    if (status === "posted") return "Posted";
     return status;
   }
 

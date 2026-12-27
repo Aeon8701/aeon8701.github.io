@@ -98,6 +98,46 @@ export function toPublicWithdrawal(payout: StripePayout): PublicWithdrawal | nul
   };
 }
 
+function outboundPaymentId(transaction: StripeBalanceTransaction): string | null {
+  if (typeof transaction.source === "string" && transaction.source.trim()) {
+    return transaction.source.trim();
+  }
+  if (typeof transaction.id === "string" && transaction.id.trim()) {
+    return transaction.id.trim();
+  }
+  return null;
+}
+
+function outboundPaymentStatus(status: unknown): string {
+  if (status === "available") return "posted";
+  if (status === "pending") return "pending";
+  if (typeof status === "string" && status.trim()) return status.trim();
+  return "posted";
+}
+
+export function toPublicOutboundWithdrawal(
+  transaction: StripeBalanceTransaction,
+): PublicWithdrawal | null {
+  if (transaction.type !== "outbound_payment") return null;
+  const amount = asInteger(transaction.amount);
+  if (amount >= 0) return null;
+  const createdAt = unixToIso(transaction.created);
+  const id = outboundPaymentId(transaction);
+  if (!createdAt || !id) return null;
+
+  return {
+    id,
+    amount: Math.abs(amount),
+    currency: currencyOf(transaction.currency),
+    status: outboundPaymentStatus(transaction.status),
+    createdAt,
+    arrivalDate: unixToIso(transaction.available_on),
+    destination: "Bank account",
+    purpose: sanitizePublicText(transaction.description),
+    category: null,
+  };
+}
+
 export function assembleLedger(sources: LedgerSources): PublicLedger {
   const currency = pickBalanceCurrency(sources.balance);
   let grossRaised = 0;
@@ -117,8 +157,10 @@ export function assembleLedger(sources: LedgerSources): PublicLedger {
     stripeFees += feeFromTransaction(transaction);
   }
 
-  const withdrawals = sources.payouts
-    .map(toPublicWithdrawal)
+  const withdrawals = [
+    ...sources.payouts.map(toPublicWithdrawal),
+    ...sources.balanceTransactions.map(toPublicOutboundWithdrawal),
+  ]
     .filter((entry): entry is PublicWithdrawal => entry !== null)
     .filter((entry) => entry.currency === currency)
     .sort((a, b) => b.createdAt.localeCompare(a.createdAt));

@@ -40,6 +40,9 @@ export type StripeBalanceTransaction = {
   reporting_category?: string;
   description?: string | null;
   source?: unknown;
+  created?: number;
+  available_on?: number;
+  status?: string;
 };
 
 export type StripeBankAccount = {

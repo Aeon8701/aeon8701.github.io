@@ -2,14 +2,25 @@ import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import { corsHeaders, isAllowedOrigin } from "../src/cors.ts";
 import { handleLedgerRequest } from "../src/handler.ts";
-import { assembleLedger, emptyLedger, toPublicWithdrawal } from "../src/ledger.ts";
+import {
+  assembleLedger,
+  emptyLedger,
+  toPublicOutboundWithdrawal,
+  toPublicWithdrawal,
+} from "../src/ledger.ts";
 import {
   containsSensitiveLiteral,
   findForbiddenPublicKeys,
   sanitizeDestination,
 } from "../src/privacy.ts";
 import { listAll } from "../src/stripe.ts";
-import type { PublicLedger, StripeBalance, StripeCharge, StripePayout } from "../src/types.ts";
+import type {
+  PublicLedger,
+  StripeBalance,
+  StripeBalanceTransaction,
+  StripeCharge,
+  StripePayout,
+} from "../src/types.ts";
 
 const NOW = new Date("2026-12-21T18:00:00.000Z");
 
@@ -187,6 +198,170 @@ describe("assembleLedger", () => {
       [],
     );
   });
+
+  it("excludes canceled payouts and counts outbound_payment balance transactions", () => {
+    const payouts: StripePayout[] = [
+      {
+        id: "po_canceled",
+        amount: 2842,
+        currency: "usd",
+        status: "canceled",
+        created: 1_766_700_000,
+        type: "bank_account",
+        destination: {
+          object: "bank_account",
+          bank_name: "Chase",
+          last4: "6789",
+          account_holder_name: "Recipient Legal Name",
+        },
+      },
+    ];
+    const balanceTransactions: StripeBalanceTransaction[] = [
+      {
+        id: "txn_charge",
+        type: "charge",
+        currency: "usd",
+        amount: 3000,
+        fee: 158,
+        net: 2842,
+        created: 1_766_600_000,
+        status: "available",
+      },
+      {
+        id: "txn_outbound",
+        type: "outbound_payment",
+        currency: "usd",
+        amount: -2842,
+        fee: 0,
+        net: -2842,
+        created: 1_766_710_000,
+        available_on: 1_766_710_000,
+        status: "available",
+        description: "LULU BOOKS PAYMENT",
+        source: "obp_live_outbound",
+      },
+      {
+        id: "txn_outbound_reversal",
+        type: "outbound_payment",
+        currency: "usd",
+        amount: 2842,
+        fee: 0,
+        net: 2842,
+        created: 1_766_720_000,
+        status: "available",
+        description: "LULU BOOKS PAYMENT reversal",
+        source: "obp_reversal",
+      },
+      {
+        id: "txn_outbound_fallback",
+        type: "outbound_payment",
+        currency: "usd",
+        amount: -500,
+        created: 1_766_500_000,
+        status: "pending",
+        description: "Earlier outbound payment",
+        source: { id: "obp_expanded_should_not_leak", recipient_name: "Recipient Legal Name" },
+      },
+    ];
+
+    const ledger = assembleLedger({
+      charges: [],
+      balanceTransactions,
+      payouts,
+      balance: emptyBalance,
+      now: NOW,
+    });
+
+    assert.equal(ledger.totalWithdrawn, 3342);
+    assert.deepEqual(
+      ledger.withdrawals.map((entry) => entry.id),
+      ["obp_live_outbound", "txn_outbound_fallback"],
+    );
+    assert.equal(ledger.withdrawals[0]?.amount, 2842);
+    assert.equal(ledger.withdrawals[0]?.status, "posted");
+    assert.equal(ledger.withdrawals[0]?.destination, "Bank account");
+    assert.equal(ledger.withdrawals[0]?.purpose, "LULU BOOKS PAYMENT");
+    assert.equal(ledger.withdrawals[0]?.category, null);
+    assert.equal(ledger.withdrawals[0]?.createdAt, new Date(1_766_710_000 * 1000).toISOString());
+    assert.equal(ledger.withdrawals[0]?.arrivalDate, new Date(1_766_710_000 * 1000).toISOString());
+    assert.equal(ledger.withdrawals[1]?.status, "pending");
+    assert.equal(ledger.withdrawals[1]?.destination, "Bank account");
+    assert.equal(toPublicWithdrawal(payouts[0]!), null);
+    assert.equal(
+      toPublicOutboundWithdrawal({
+        id: "txn_payout",
+        type: "payout",
+        amount: -2842,
+        created: 1_766_710_000,
+      }),
+      null,
+    );
+
+    const serialized = JSON.stringify(ledger);
+    assert.deepEqual(findForbiddenPublicKeys(ledger), []);
+    assert.deepEqual(
+      containsSensitiveLiteral(serialized, [
+        "Recipient Legal Name",
+        "obp_expanded_should_not_leak",
+        "po_canceled",
+        "obp_reversal",
+      ]),
+      [],
+    );
+  });
+
+  it("sorts standard payouts and outbound payments newest first", () => {
+    const ledger = assembleLedger({
+      charges: [],
+      balanceTransactions: [
+        {
+          id: "txn_mid",
+          type: "outbound_payment",
+          currency: "usd",
+          amount: -700,
+          created: 1_710_000_000,
+          status: "available",
+          source: "obp_mid",
+        },
+      ],
+      payouts: [
+        {
+          id: "po_old",
+          amount: 1000,
+          currency: "usd",
+          status: "paid",
+          created: 1_700_000_000,
+          type: "bank_account",
+        },
+        {
+          id: "po_new",
+          amount: 400,
+          currency: "usd",
+          status: "pending",
+          created: 1_720_000_000,
+          type: "bank_account",
+        },
+        {
+          id: "po_canceled",
+          amount: 900,
+          currency: "usd",
+          status: "canceled",
+          created: 1_730_000_000,
+          type: "bank_account",
+        },
+      ],
+      balance: emptyBalance,
+      now: NOW,
+    });
+
+    assert.equal(ledger.totalWithdrawn, 2100);
+    assert.deepEqual(
+      ledger.withdrawals.map((entry) => entry.id),
+      ["po_new", "obp_mid", "po_old"],
+    );
+    assert.equal(ledger.withdrawals[1]?.destination, "Bank account");
+    assert.equal(ledger.withdrawals[1]?.status, "posted");
+  });
 });
 
 describe("privacy helpers", () => {
@@ -311,7 +486,22 @@ describe("pagination and handler", () => {
         return Response.json({
           object: "list",
           has_more: false,
-          data: [{ id: "txn_live", type: "charge", currency: "usd", fee: 74, amount: 1500, net: 1426 }],
+          data: [
+            { id: "txn_live", type: "charge", currency: "usd", fee: 74, amount: 1500, net: 1426 },
+            {
+              id: "txn_outbound_live",
+              type: "outbound_payment",
+              currency: "usd",
+              amount: -426,
+              fee: 0,
+              net: -426,
+              created: 1_710_000_000,
+              available_on: 1_710_000_000,
+              status: "available",
+              description: "LULU BOOKS PAYMENT",
+              source: "obp_live",
+            },
+          ],
         });
       }
       return Response.json({
@@ -335,6 +525,18 @@ describe("pagination and handler", () => {
               account_holder_name: "Account Holder",
             },
           },
+          {
+            id: "po_canceled_live",
+            amount: 426,
+            currency: "usd",
+            status: "canceled",
+            created: 1_709_000_000,
+            type: "bank_account",
+            destination: {
+              object: "bank_account",
+              account_holder_name: "Account Holder",
+            },
+          },
         ],
       });
     };
@@ -351,8 +553,14 @@ describe("pagination and handler", () => {
     assert.equal(body.stripeFees, 74);
     assert.equal(body.netRaised, 1426);
     assert.equal(body.contributionCount, 1);
-    assert.equal(body.totalWithdrawn, 1000);
-    assert.equal(body.withdrawals[0]?.destination, "Chase ···· 6789");
+    assert.equal(body.totalWithdrawn, 1426);
+    assert.deepEqual(
+      body.withdrawals.map((entry) => entry.id),
+      ["obp_live", "po_live"],
+    );
+    assert.equal(body.withdrawals[0]?.destination, "Bank account");
+    assert.equal(body.withdrawals[0]?.status, "posted");
+    assert.equal(body.withdrawals[1]?.destination, "Chase ···· 6789");
     assert.deepEqual(
       containsSensitiveLiteral(serialized, [
         "secret-donor@example.com",
@@ -361,6 +569,7 @@ describe("pagination and handler", () => {
         "021000021",
         "Account Holder",
         "rk_test_dummy",
+        "po_canceled_live",
       ]),
       [],
     );
