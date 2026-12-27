@@ -1,7 +1,7 @@
 /* Institutional pages inherit the established Garamond / mono palette and hall. */
 .institutional-page .page-intro { max-width: 78ch; }
 .institutional-page .lede { max-width: 65ch; }
-.statement-contents { margin: 2rem 0 3rem; max-width: 72ch; border-block: 1px solid var(--line); padding: 1rem 0; }
+.statement-contents { margin: 2rem 0 3rem; max-width: 72ch; border-block: 1px solid color-mix(in srgb, var(--mint) 42%, var(--line)); padding: 1rem 0; }
 .statement-contents ol { margin: 0; padding-inline-start: 1.5rem; columns: 2; column-gap: 2rem; }
 .statement-contents li { break-inside: avoid; }
 .statement-contents a { display: inline-flex; align-items: center; min-height: 44px; padding: .3rem 0; color: var(--ink-soft); font: 400 .8rem/1.5 var(--mono); overflow-wrap: anywhere; }

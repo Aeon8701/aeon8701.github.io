@@ -2116,6 +2116,61 @@ body[data-atmosphere="atlas"] .commentary { background: var(--surface); }
   }
   .home-orientation .hero-dek span { color: var(--lavender); }
   .amazon:hover, .amazon:focus-visible { color: var(--rose); }
+
+  /* Mint as a quiet recurring thread on interior pages.
+     Section primaries stay intact; Blackprint and Atlas keep their own line color. */
+  body:not(:has(.society-home)):not(:has(.repositioning-blackprint)):not([data-atmosphere="atlas"]) {
+    --hall-ink: var(--mint);
+  }
+  body:not(:has(.society-home)):not(:has(.repositioning-blackprint)) .veil {
+    background:
+      radial-gradient(ellipse 78% 52% at 14% 10%, color-mix(in srgb, var(--accent) 8%, transparent), transparent 70%),
+      radial-gradient(ellipse 62% 48% at 90% 24%, color-mix(in srgb, var(--accent-secondary) 7%, transparent), transparent 72%),
+      radial-gradient(ellipse 54% 42% at 62% 78%, color-mix(in srgb, var(--mint) 6%, transparent), transparent 74%),
+      linear-gradient(to bottom, rgba(5, 5, 6, 0.82) 0%, rgba(5, 5, 6, 0.2) 16%, rgba(5, 5, 6, 0.05) 46%, rgba(5, 5, 6, 0.55) 100%);
+  }
+  body:not(:has(.society-home)):not(:has(.repositioning-blackprint)) .page-intro::after,
+  body:not(:has(.society-home)):not(:has(.repositioning-blackprint)) .band::after,
+  body:not(:has(.society-home)):not(:has(.repositioning-blackprint)) .books.release::after {
+    background: linear-gradient(90deg, var(--accent), var(--accent-secondary), var(--mint), transparent 90%);
+  }
+
+  body[data-atmosphere="corpus"] .page-intro .eyebrow,
+  body[data-atmosphere="corpus"] details.quiet > summary {
+    color: var(--mint);
+  }
+  body[data-atmosphere="corpus"] .research-card {
+    box-shadow:
+      0 0 42px color-mix(in srgb, var(--lavender) 7%, transparent),
+      0 0 56px color-mix(in srgb, var(--mint) 6%, transparent);
+  }
+  body[data-atmosphere="corpus"] .page-intro::after {
+    background: linear-gradient(90deg, var(--lavender), var(--mint), transparent 88%);
+    opacity: .88;
+  }
+
+  body[data-atmosphere="technology"] .concept-role,
+  body:has(.instrument-intro) .concept-role {
+    color: var(--mint);
+  }
+  body[data-atmosphere="technology"] .instrument-intro::before,
+  body:has(.instrument-intro) .instrument-intro::before,
+  body[data-atmosphere="technology"] .page-intro::after {
+    background: linear-gradient(90deg, var(--mauve), var(--lavender), var(--mint), transparent 92%);
+  }
+
+  body[data-atmosphere="books"] .book-meta,
+  body[data-atmosphere="philosophy"] .concept-role,
+  body[data-atmosphere="research"] .page-intro .eyebrow {
+    color: var(--mint);
+  }
+  body[data-atmosphere="statement"] .statement-contents {
+    border-block-color: color-mix(in srgb, var(--mint) 42%, var(--line));
+  }
+  body[data-atmosphere="support"] .support-panel::before,
+  body[data-atmosphere="support"] .page-intro::after {
+    background: linear-gradient(90deg, var(--champagne), var(--mint), transparent 86%);
+  }
 }
 
 @media print {
