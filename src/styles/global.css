@@ -132,6 +132,8 @@ img {
 .veil {
   z-index: 1;
   background:
+    radial-gradient(ellipse 78% 52% at 14% 10%, color-mix(in srgb, var(--accent) 8%, transparent), transparent 70%),
+    radial-gradient(ellipse 62% 48% at 90% 24%, color-mix(in srgb, var(--accent-secondary) 7%, transparent), transparent 72%),
     linear-gradient(to bottom, rgba(5, 5, 6, 0.82) 0%, rgba(5, 5, 6, 0.2) 16%, rgba(5, 5, 6, 0.05) 46%, rgba(5, 5, 6, 0.55) 100%);
 }
 
@@ -151,11 +153,11 @@ img {
   vector-effect: non-scaling-stroke;
 }
 
-.ink-major { stroke-width: 1.05; opacity: 0.14; }
-.ink-column { stroke-width: 0.85; opacity: 0.11; }
-.ink-fine { stroke-width: 0.7; opacity: 0.1; }
-.ink-wall { stroke-width: 0.75; opacity: 0.08; }
-.ink-floor { stroke-width: 0.8; opacity: 0.09; }
+.ink-major { stroke-width: 1.05; opacity: 0.18; }
+.ink-column { stroke-width: 0.85; opacity: 0.14; }
+.ink-fine { stroke-width: 0.7; opacity: 0.12; }
+.ink-wall { stroke-width: 0.75; opacity: 0.1; }
+.ink-floor { stroke-width: 0.8; opacity: 0.11; }
 
 .site {
   position: relative;
@@ -487,7 +489,8 @@ h2.eyebrow {
     inset -8px -12px 16px rgba(0, 0, 0, 0.16),
     inset 5px 6px 10px rgba(255, 255, 255, 0.22),
     0 0 0 1px rgba(255, 255, 255, 0.2),
-    0 10px 22px rgba(0, 0, 0, 0.32);
+    0 10px 22px rgba(0, 0, 0, 0.32),
+    0 0 18px color-mix(in srgb, var(--mid) 38%, transparent);
 }
 
 .tone-rose { --lit: #f4dde3; --mid: #dfb5be; --shade: #b88896; }
@@ -505,7 +508,8 @@ h2.eyebrow {
   box-shadow:
     inset -4px -6px 8px rgba(0, 0, 0, 0.28),
     inset 3px 3px 6px rgba(255, 255, 255, 0.3),
-    0 0 0 1px rgba(255, 255, 255, 0.22);
+    0 0 0 1px rgba(255, 255, 255, 0.22),
+    0 0 14px color-mix(in srgb, var(--mid) 42%, transparent);
 }
 
 .sphere.mark {
@@ -1674,7 +1678,7 @@ body[data-atmosphere="atlas"] .note-text { margin-inline: 0; padding-inline-star
 body[data-atmosphere="atlas"] .commentary { background: var(--surface); }
 .section-corpus .search-field { background: var(--surface); border-color: var(--border); }
 .search-field input::placeholder { color: var(--muted); opacity: 1; }
-.search-field svg { stroke: var(--lavender); }
+.search-field svg { stroke: var(--mint); }
 .corpus-filters { align-items: center; }
 .filter-heading { flex-basis: 100%; font: 400 13px/1.4 var(--mono); color: var(--muted); margin: 0 0 2px; }
 .chip { color: var(--chip-accent, var(--ink)); border-color: var(--chip-accent, var(--border)); }
@@ -2008,9 +2012,9 @@ body[data-atmosphere="atlas"] .commentary { background: var(--surface); }
   .division-link:nth-child(1) { color: var(--lavender); }
   .division-link:nth-child(2) { color: var(--champagne); }
   .division-link:nth-child(3) { color: var(--mauve); }
-  .division-link:nth-child(4) { color: var(--champagne); }
+  .division-link:nth-child(4) { color: var(--mint); }
   .division-link:nth-child(n) p { color: var(--muted); }
-  .division-link:nth-child(4) span { color: var(--champagne); }
+  .division-link:nth-child(4) span { color: var(--mint); }
   .division-link:hover h3, .division-link:focus-visible h3 {
     text-decoration: underline;
     text-underline-offset: .2em;
@@ -2049,5 +2053,77 @@ body[data-atmosphere="atlas"] .commentary { background: var(--surface); }
   .page-intro h1, .band > h2:not(.eyebrow), .home-identity .hero-lines .ground,
   .home-orientation .hero-dek, .division-link h3, .book h2 .sub { font-style: italic; }
   .home-identity .hero-lines .ground { font-synthesis: style; }
+
+  .page-intro,
+  .band,
+  .books.release,
+  .research-card,
+  .support-panel,
+  .instrument-intro {
+    position: relative;
+  }
+  .page-intro::after,
+  .band::after,
+  .books.release::after {
+    content: "";
+    display: block;
+    height: 1px;
+    margin-top: 1.15rem;
+    background: linear-gradient(90deg, var(--accent), var(--accent-secondary), transparent 86%);
+    opacity: .72;
+  }
+  .research-card::before,
+  .support-panel::before,
+  .instrument-intro::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, var(--accent), var(--accent-secondary), transparent 88%);
+    opacity: .85;
+    pointer-events: none;
+  }
+  .research-card {
+    border-color: color-mix(in srgb, var(--accent) 28%, var(--line));
+    box-shadow: 0 0 42px color-mix(in srgb, var(--accent) 7%, transparent);
+  }
+  body[data-atmosphere="corpus"] .research-card::before,
+  body[data-atmosphere="research"] .research-card::before {
+    background: linear-gradient(90deg, var(--lavender), var(--mint), transparent 88%);
+  }
+  body[data-atmosphere="corpus"] .card-kicker,
+  body[data-atmosphere="corpus"] .search-field svg {
+    color: var(--mint);
+    stroke: var(--mint);
+  }
+  body[data-atmosphere="books"] .books.release::after,
+  body[data-atmosphere="books"] .page-intro::after {
+    background: linear-gradient(90deg, var(--champagne), var(--rose), transparent 86%);
+  }
+  body[data-atmosphere="technology"] .instrument-intro::before,
+  body:has(.instrument-intro) .instrument-intro::before {
+    background: linear-gradient(90deg, var(--mauve), var(--lavender), transparent 88%);
+  }
+  body[data-atmosphere="support"] .support-panel,
+  body[data-atmosphere="support"] .page-intro::after {
+    border-color: color-mix(in srgb, var(--champagne) 32%, var(--line));
+  }
+  body[data-atmosphere="support"] .support-panel::before,
+  body[data-atmosphere="support"] .page-intro::after {
+    background: linear-gradient(90deg, var(--champagne), transparent 82%);
+  }
+  .home-orientation .hero-dek span { color: var(--lavender); }
+  .amazon:hover, .amazon:focus-visible { color: var(--rose); }
+}
+
+@media print {
+  .page-intro::after,
+  .band::after,
+  .books.release::after,
+  .research-card::before,
+  .support-panel::before,
+  .instrument-intro::before { display: none; }
 }
 

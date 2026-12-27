@@ -14,7 +14,7 @@
 .institutional-references ol { max-width: 70ch; padding-inline-start: 1.5rem; }
 .institutional-references li { margin: .8rem 0; overflow-wrap: anywhere; scroll-margin-top: 2rem; }
 .institutional-next a { display: inline-flex; align-items: center; min-height: 44px; margin: .6rem 1rem .4rem 0; }
-.support-panel { max-width: 760px; margin-top: 2rem; padding: clamp(1rem, 4vw, 2.5rem); border: 1px solid var(--line); background: var(--surface); }
+.support-panel { max-width: 760px; margin-top: 2rem; padding: clamp(1rem, 4vw, 2.5rem); border: 1px solid color-mix(in srgb, var(--champagne) 28%, var(--line)); background: var(--surface); box-shadow: 0 0 48px color-mix(in srgb, var(--champagne) 6%, transparent); }
 .support-panel h2 { margin-top: .5rem; }
 .support-constellation { position: relative; height: 100px; color: var(--muted); }
 .support-constellation svg { position: absolute; inset: 0; width: 100%; height: 85px; }
