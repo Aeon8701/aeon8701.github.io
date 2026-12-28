@@ -32,12 +32,13 @@
 .support-purpose-list { max-width: 70ch; }
 .support-purpose { display: grid; grid-template-columns: 1.5rem 1fr; gap: 1rem; border-bottom: 1px solid var(--line); padding: 1rem 0; }
 .support-purpose .sphere { align-self: start; margin-top: .4rem; }
-.patronage-ledger { max-width: none; margin-top: 0; padding: clamp(1rem, 4vw, 2.5rem); border: 1px solid var(--line-strong); background: var(--surface-raised); box-shadow: 0 0 48px color-mix(in srgb, var(--champagne) 6%, transparent); scroll-margin-top: 6rem; }
+.patronage-ledger { position: relative; max-width: none; margin-top: 0; padding: clamp(1rem, 4vw, 2.5rem); border: 1px solid color-mix(in srgb, var(--champagne) 32%, var(--line)); background: var(--surface-raised); box-shadow: 0 0 48px color-mix(in srgb, var(--champagne) 6%, transparent); scroll-margin-top: 6rem; }
+.patronage-ledger::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 1px; background: linear-gradient(90deg, var(--champagne), var(--mint), transparent 86%); opacity: .85; pointer-events: none; }
 .patronage-ledger h2 { margin-top: .35rem; color: var(--champagne); }
 .ledger-status, .ledger-updated, .ledger-empty, .ledger-meta, .ledger-purpose { color: var(--ink-soft); }
 .ledger-status { max-width: 70ch; }
 .ledger-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin: 1.4rem 0 1rem; }
-.ledger-stats > div { border: 1px solid var(--line-strong); background: var(--surface); padding: 1rem 1.1rem; }
+.ledger-stats > div { border: 1px solid var(--line-strong); background: var(--surface-raised); padding: 1rem 1.1rem; }
 .ledger-stats dt { margin: 0 0 .35rem; font: 400 .75rem/1.4 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
 .ledger-stats dd { margin: 0; font-family: var(--display); font-size: clamp(1.6rem, 3vw, 2.2rem); line-height: 1.15; color: var(--champagne); white-space: pre-line; }
 .ledger-stats > div:last-child { grid-column: 1 / -1; }
@@ -74,4 +75,7 @@
   .statement-contents ol { columns: 1; }
   .support-options, .ledger-stats { grid-template-columns: 1fr; }
   .ledger-stats > div:last-child { grid-column: auto; }
+}
+@media print {
+  .patronage-ledger::before { display: none; }
 }
