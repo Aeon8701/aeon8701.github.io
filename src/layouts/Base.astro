@@ -19,6 +19,7 @@ interface Props {
   path: string;
   indexed?: boolean;
   kind?: string;
+  themeColor?: string;
   book?: Record<string, unknown> | null;
   image?: {
     name: string;
@@ -30,7 +31,7 @@ interface Props {
   } | null;
 }
 
-const { title, description, path, indexed = true, kind = "page", book = null, image = null } = Astro.props;
+const { title, description, path, indexed = true, kind = "page", themeColor = "#080809", book = null, image = null } = Astro.props;
 const atmosphere = {
   home: "philosophy",
   writing: "corpus",
@@ -45,6 +46,7 @@ const atmosphere = {
   stewardship: "stewardship",
   statement: "statement",
   prospectus: "prospectus",
+  etvrna: "etvrna",
   page: "philosophy",
 }[kind] || "philosophy";
 const canonical = absoluteUrl(path);
@@ -61,7 +63,7 @@ const imageUrl = image ? absoluteUrl(image.contentUrl) : "";
     <meta name="description" content={description} />
     <meta name="author" content={PERSON_NAME} />
     <meta name="color-scheme" content="dark" />
-    <meta name="theme-color" content="#080809" />
+    <meta name="theme-color" content={themeColor} />
     <meta name="format-detection" content="telephone=no" />
     {
       indexed ? (
@@ -86,7 +88,10 @@ const imageUrl = image ? absoluteUrl(image.contentUrl) : "";
             ))}
         </>
       ) : (
-        <meta name="robots" content="noindex, follow" />
+        <>
+          <meta name="robots" content="noindex, follow" />
+          {path !== "/404" && <link rel="canonical" href={canonical} />}
+        </>
       )
     }
     <link rel="icon" href={sitePath("/favicon.svg")} type="image/svg+xml" />

@@ -1,0 +1,123 @@
+---
+/**
+ * Neutral hanger flat-lay plate. Generated SVG only — no brand photography.
+ * The plate carries its own warm-grey field so the garment image stays branded
+ * against the black ETVRNA ground.
+ */
+const {
+  kind = "overshirt",
+  view = "front",
+  title = "Example garment",
+  decorative = false,
+} = Astro.props;
+
+const label = decorative ? undefined : `${title}, ${view} view. Example illustration, not a photograph of a finished garment.`;
+const cloth = view === "detail" ? "#3a3936" : "#2a2926";
+const clothLight = view === "detail" ? "#4a4844" : "#35342f";
+const uid = `${kind}-${view}-${String(title).toLowerCase().replace(/[^a-z0-9]+/g, "-")}`;
+---
+
+<figure class="etvrna-plate">
+  <svg
+    class="etvrna-plate-svg"
+    viewBox="0 0 800 1000"
+    role={decorative ? "presentation" : "img"}
+    aria-hidden={decorative ? "true" : undefined}
+    aria-label={label}
+  >
+    <rect width="800" height="1000" fill="#cfcbc3"></rect>
+    <rect width="800" height="1000" fill={`url(#etvrna-plate-wash-${uid})`} opacity="0.35"></rect>
+    <defs>
+      <linearGradient id={`etvrna-plate-wash-${uid}`} x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#ddd9d1"></stop>
+        <stop offset="100%" stop-color="#c2beb6"></stop>
+      </linearGradient>
+      <filter id={`etvrna-drop-${uid}`} x="-20%" y="-10%" width="140%" height="140%">
+        <feDropShadow dx="0" dy="18" stdDeviation="16" flood-color="#5c5850" flood-opacity="0.38"></feDropShadow>
+      </filter>
+    </defs>
+
+    <ellipse cx="400" cy="868" rx="168" ry="22" fill="#8f8b84" opacity="0.28"></ellipse>
+
+    <g filter={`url(#etvrna-drop-${uid})`}>
+      <path d="M400 118 C400 92 428 86 438 104" fill="none" stroke="#8a8680" stroke-width="7" stroke-linecap="round"></path>
+      <path d="M292 168 L400 128 L508 168" fill="none" stroke="#9a958c" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"></path>
+      <path d="M292 168 H508" fill="none" stroke="#b0aba3" stroke-width="3"></path>
+
+      {kind === "trouser" && view !== "detail" && (
+        <g>
+          <path
+            d={view === "back"
+              ? "M318 198 H482 L498 248 H302 Z"
+              : "M318 198 H482 L498 248 H302 Z"}
+            fill={cloth}
+          ></path>
+          <path d="M302 248 H498 L478 820 H430 L400 430 L370 820 H322 Z" fill={cloth}></path>
+          <path d="M400 248 V430" fill="none" stroke={clothLight} stroke-width="2"></path>
+          {view === "front" && <path d="M352 268 H448" fill="none" stroke="#6a6660" stroke-width="2"></path>}
+          {view === "back" && (
+            <>
+              <rect x="332" y="268" width="46" height="38" fill="none" stroke="#6a6660" stroke-width="2"></rect>
+              <rect x="422" y="268" width="46" height="38" fill="none" stroke="#6a6660" stroke-width="2"></rect>
+            </>
+          )}
+        </g>
+      )}
+
+      {kind === "overshirt" && view !== "detail" && (
+        <g>
+          <path d="M250 210 L318 188 L400 214 L482 188 L550 210 L572 292 L528 308 L512 268 L512 760 L288 760 L288 268 L272 308 L228 292 Z" fill={cloth}></path>
+          <path d="M318 188 L400 214 L482 188 L456 248 L400 232 L344 248 Z" fill={clothLight}></path>
+          {view === "front" && (
+            <>
+              <path d="M400 232 V760" fill="none" stroke="#6a6660" stroke-width="2"></path>
+              <circle cx="400" cy="310" r="4" fill="#8a8680"></circle>
+              <circle cx="400" cy="390" r="4" fill="#8a8680"></circle>
+              <circle cx="400" cy="470" r="4" fill="#8a8680"></circle>
+              <circle cx="400" cy="550" r="4" fill="#8a8680"></circle>
+              <rect x="318" y="430" width="58" height="70" fill="none" stroke="#6a6660" stroke-width="2"></rect>
+              <rect x="424" y="430" width="58" height="70" fill="none" stroke="#6a6660" stroke-width="2"></rect>
+            </>
+          )}
+          {view === "back" && <path d="M400 214 V760" fill="none" stroke={clothLight} stroke-width="2"></path>}
+        </g>
+      )}
+
+      {kind === "tee" && view !== "detail" && (
+        <g>
+          <path d="M268 214 L330 190 L400 220 L470 190 L532 214 L556 286 L516 300 L500 262 L500 742 L300 742 L300 262 L284 300 L244 286 Z" fill={cloth}></path>
+          <path d="M348 198 C360 236 440 236 452 198" fill="none" stroke={clothLight} stroke-width="10"></path>
+          {view === "back" && <path d="M400 220 V742" fill="none" stroke={clothLight} stroke-width="2"></path>}
+        </g>
+      )}
+
+      {kind === "knit" && view !== "detail" && (
+        <g>
+          <path d="M246 216 L322 186 L400 218 L478 186 L554 216 L580 300 L532 318 L514 272 L514 768 L286 768 L286 272 L268 318 L220 300 Z" fill={cloth}></path>
+          <path d="M338 196 C356 246 444 246 462 196" fill="none" stroke={clothLight} stroke-width="14"></path>
+          <path d="M286 748 H514" fill="none" stroke={clothLight} stroke-width="10"></path>
+          {view === "front" && (
+            <>
+              <path d="M330 340 H470" stroke="#4a4844" stroke-width="1.4" opacity="0.7"></path>
+              <path d="M330 372 H470" stroke="#4a4844" stroke-width="1.4" opacity="0.7"></path>
+              <path d="M330 404 H470" stroke="#4a4844" stroke-width="1.4" opacity="0.7"></path>
+              <path d="M330 436 H470" stroke="#4a4844" stroke-width="1.4" opacity="0.7"></path>
+            </>
+          )}
+        </g>
+      )}
+
+      {view === "detail" && (
+        <g>
+          <rect x="214" y="250" width="372" height="500" fill={cloth}></rect>
+          <path d="M214 310 H586" stroke={clothLight} stroke-width="8"></path>
+          <path d="M250 390 H550" stroke="#6a6660" stroke-width="2"></path>
+          <path d="M250 430 H550" stroke="#6a6660" stroke-width="2"></path>
+          <path d="M250 470 H550" stroke="#6a6660" stroke-width="2"></path>
+          <circle cx="400" cy="560" r="10" fill="#8a8680"></circle>
+          <path d="M400 570 V690" stroke="#6a6660" stroke-width="2"></path>
+        </g>
+      )}
+    </g>
+  </svg>
+</figure>

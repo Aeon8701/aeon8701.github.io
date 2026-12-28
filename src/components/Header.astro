@@ -12,6 +12,12 @@ const current = bare(Astro.url.pathname);
 function linkRel(href) {
   return /^https?:\/\//.test(href) ? "noopener noreferrer" : undefined;
 }
+
+function isCurrent(href) {
+  const target = bare(href);
+  if (target === current) return true;
+  return target !== "/" && current.startsWith(`${target}/`);
+}
 ---
 
 <header class="site-header">
@@ -38,7 +44,7 @@ function linkRel(href) {
           <a
             href={item.href}
             rel={linkRel(item.href)}
-            aria-current={bare(item.href) === current ? "page" : undefined}
+            aria-current={isCurrent(item.href) ? "page" : undefined}
           >
             {item.label}
           </a>

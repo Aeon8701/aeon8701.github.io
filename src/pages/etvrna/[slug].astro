@@ -1,0 +1,292 @@
+---
+import Base from "../../layouts/Base.astro";
+import GarmentPlate from "../../components/etvrna/GarmentPlate.astro";
+import SizeGuide from "../../components/etvrna/SizeGuide.astro";
+import {
+  ETVRNA_NAME,
+  ETVRNA_PATH,
+  catalogueIsExample,
+  lookProducts,
+  plateKind,
+  productPath,
+  products,
+} from "../../data/etvrna.mjs";
+import { SITE_NAME, sitePath } from "../../data/site.mjs";
+import "@fontsource/eb-garamond/latin-600.css";
+import "../../styles/etvrna.css";
+
+export function getStaticPaths() {
+  return products.map((product) => ({
+    params: { slug: product.id },
+    props: { product },
+  }));
+}
+
+const { product } = Astro.props;
+const companions = lookProducts(product);
+const kind = plateKind(product);
+const checkoutReady = Boolean(product.checkoutUrl);
+const title = `${product.name} — ${ETVRNA_NAME} — ${SITE_NAME}`;
+const description = `${product.name}. ${product.priceNote}. ${product.summary}`;
+const accordions = [
+  { id: "details", title: "Details", body: product.details },
+  { id: "fit", title: "Fit & Sizing", body: product.fit, sizeLink: true },
+  { id: "materials", title: "Materials & Care", body: product.materials },
+  { id: "shipping", title: "Shipping & Returns", body: product.shipping },
+];
+---
+
+<Base
+  title={title}
+  description={description}
+  path={productPath(product)}
+  indexed={!catalogueIsExample}
+  kind="etvrna"
+  themeColor="#000000"
+>
+  <div class="etvrna-wrap">
+    <nav class="etvrna-crumb" aria-label="Breadcrumb">
+      <a href={sitePath(ETVRNA_PATH)}>{ETVRNA_NAME}</a>
+      <span aria-hidden="true"> / </span>
+      <span>{product.name}</span>
+    </nav>
+
+    <article class="etvrna-product">
+      <div class="etvrna-gallery">
+        {product.images?.length
+          ? product.images.map((image) => (
+              <figure class="etvrna-plate">
+                <img src={sitePath(image.src)} alt={image.alt} />
+              </figure>
+            ))
+          : product.views.map((view) => (
+              <GarmentPlate kind={kind} view={view} title={product.name} />
+            ))}
+      </div>
+
+      <div class="etvrna-panel">
+        {product.example && <p class="etvrna-example-flag">Example product</p>}
+        <h1>{product.name}</h1>
+        <p class="etvrna-price">{product.priceNote} · {product.price}</p>
+        <p class="etvrna-summary">{product.summary}</p>
+        <ul class="etvrna-facts">
+          {product.facts.map((fact) => <li>{fact}</li>)}
+        </ul>
+
+        <div class="etvrna-option">
+          <span class="etvrna-option-label" id="colour-label">Colour</span>
+          <div class="etvrna-swatches" role="group" aria-labelledby="colour-label">
+            {product.colors.map((color, index) => (
+              <button
+                class="etvrna-swatch"
+                type="button"
+                style={`--swatch: ${color.swatch}`}
+                aria-pressed={index === 0 ? "true" : "false"}
+                aria-label={color.name}
+                data-color={color.id}
+              ></button>
+            ))}
+          </div>
+        </div>
+
+        <div class="etvrna-option">
+          <span class="etvrna-option-label" id="size-label">Size</span>
+          <div class="etvrna-sizes" role="group" aria-labelledby="size-label">
+            {product.sizes.map((size, index) => (
+              <button
+                class="etvrna-size"
+                type="button"
+                aria-pressed={index === 0 ? "true" : "false"}
+                data-size={size}
+              >
+                {size}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        {checkoutReady ? (
+          <a class="etvrna-buy" href={product.checkoutUrl} rel="noopener noreferrer">Buy</a>
+        ) : (
+          <button class="etvrna-buy" type="button" disabled>Coming soon</button>
+        )}
+        <p class="etvrna-buy-note">
+          {checkoutReady
+            ? "Checkout is hosted by Stripe. No card details are collected on this website."
+            : "Checkout is not open. A payment link will be added when the piece is ready."}
+        </p>
+
+        <div class="etvrna-accordions">
+          {accordions.map((item, index) => (
+            <details class="etvrna-accordion" open={index === 0}>
+              <summary>{item.title}</summary>
+              <div class="etvrna-accordion-body">
+                {item.body.map((paragraph) => <p>{paragraph}</p>)}
+                {item.sizeLink && (
+                  <p><a href="#size-guide">Open the size guide</a></p>
+                )}
+              </div>
+            </details>
+          ))}
+        </div>
+      </div>
+    </article>
+
+    {companions.length > 0 && (
+      <section class="etvrna-look" aria-labelledby="look-heading">
+        <p class="etvrna-kicker">Complete the look</p>
+        <h2 id="look-heading">Pieces shown with this example</h2>
+        <p class="etvrna-look-lead">
+          Example companions for this layout. Open a piece to review colour, size, and the coming-soon checkout state.
+        </p>
+        <ul class="etvrna-look-list">
+          {companions.map((item) => (
+            <li>
+              <button class="etvrna-look-open" type="button" data-look-open={item.id}>
+                <GarmentPlate kind={plateKind(item)} view="front" title={item.name} decorative />
+                <span>
+                  <span class="etvrna-look-name">{item.name}</span>
+                  <span class="etvrna-card-price">{item.priceNote} · {item.price}</span>
+                  <span class="etvrna-look-action">Quick view</span>
+                </span>
+              </button>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )}
+
+    <SizeGuide product={product} />
+  </div>
+
+  <dialog class="etvrna-overlay" id="etvrna-look-overlay" aria-labelledby="etvrna-overlay-title">
+    <div class="etvrna-overlay-inner">
+      <button class="etvrna-overlay-close" type="button" data-look-close>Close</button>
+      <div class="etvrna-overlay-media" data-overlay-media></div>
+      <div class="etvrna-overlay-copy">
+        <p class="etvrna-example-flag">Example product</p>
+        <h2 id="etvrna-overlay-title" data-overlay-title></h2>
+        <p class="etvrna-price" data-overlay-price></p>
+        <div class="etvrna-option">
+          <span class="etvrna-option-label" id="overlay-colour-label">Colour</span>
+          <div class="etvrna-swatches" role="group" aria-labelledby="overlay-colour-label" data-overlay-colors></div>
+        </div>
+        <div class="etvrna-option">
+          <span class="etvrna-option-label" id="overlay-size-label">Size</span>
+          <div class="etvrna-sizes" role="group" aria-labelledby="overlay-size-label" data-overlay-sizes></div>
+        </div>
+        <button class="etvrna-buy" type="button" disabled data-overlay-buy>Coming soon</button>
+        <p class="etvrna-buy-note" data-overlay-note></p>
+        <p><a data-overlay-link href={sitePath(ETVRNA_PATH)}>View the example page</a></p>
+      </div>
+    </div>
+  </dialog>
+
+  <script type="application/json" id="etvrna-look-data" set:html={JSON.stringify(
+    companions.map((item) => ({
+      id: item.id,
+      name: item.name,
+      price: `${item.priceNote} · ${item.price}`,
+      checkoutUrl: item.checkoutUrl || "",
+      href: sitePath(productPath(item)),
+      colors: item.colors,
+      sizes: item.sizes,
+      kind: plateKind(item),
+    }))
+  )} />
+</Base>
+
+<script>
+  function bindPressed(group) {
+    if (!group) return;
+    group.addEventListener("click", (event) => {
+      const button = event.target.closest("button");
+      if (!button || !group.contains(button)) return;
+      for (const item of group.querySelectorAll("button")) {
+        item.setAttribute("aria-pressed", item === button ? "true" : "false");
+      }
+    });
+  }
+
+  for (const group of document.querySelectorAll(".etvrna-panel .etvrna-swatches, .etvrna-panel .etvrna-sizes")) {
+    bindPressed(group);
+  }
+
+  const overlay = document.getElementById("etvrna-look-overlay");
+  const dataNode = document.getElementById("etvrna-look-data");
+  if (overlay instanceof HTMLDialogElement && dataNode) {
+    const catalogue = JSON.parse(dataNode.textContent || "[]");
+    const title = overlay.querySelector("[data-overlay-title]");
+    const price = overlay.querySelector("[data-overlay-price]");
+    const media = overlay.querySelector("[data-overlay-media]");
+    const colors = overlay.querySelector("[data-overlay-colors]");
+    const sizes = overlay.querySelector("[data-overlay-sizes]");
+    const buy = overlay.querySelector("[data-overlay-buy]");
+    const note = overlay.querySelector("[data-overlay-note]");
+    const link = overlay.querySelector("[data-overlay-link]");
+    let lastFocus = null;
+
+    function plateMarkup(kind, name) {
+      return `<figure class="etvrna-plate"><svg class="etvrna-plate-svg" viewBox="0 0 800 1000" role="img" aria-label="${name}, front view. Example illustration, not a photograph of a finished garment.">
+        <rect width="800" height="1000" fill="#cfcbc3"></rect>
+        <ellipse cx="400" cy="868" rx="168" ry="22" fill="#8f8b84" opacity="0.28"></ellipse>
+        <path d="M400 118 C400 92 428 86 438 104" fill="none" stroke="#8a8680" stroke-width="7" stroke-linecap="round"></path>
+        <path d="M292 168 L400 128 L508 168" fill="none" stroke="#9a958c" stroke-width="8" stroke-linecap="round"></path>
+        <path d="M250 210 L318 188 L400 214 L482 188 L550 210 L572 292 L528 308 L512 268 L512 760 L288 760 L288 268 L272 308 L228 292 Z" fill="#2a2926"></path>
+      </svg></figure>`;
+    }
+
+    function fillOverlay(item) {
+      if (title) title.textContent = item.name;
+      if (price) price.textContent = item.price;
+      if (media) media.innerHTML = plateMarkup(item.kind, item.name);
+      if (colors) {
+        colors.innerHTML = item.colors.map((color, index) =>
+          `<button class="etvrna-swatch" type="button" style="--swatch: ${color.swatch}" aria-pressed="${index === 0 ? "true" : "false"}" aria-label="${color.name}"></button>`
+        ).join("");
+        bindPressed(colors);
+      }
+      if (sizes) {
+        sizes.innerHTML = item.sizes.map((size, index) =>
+          `<button class="etvrna-size" type="button" aria-pressed="${index === 0 ? "true" : "false"}">${size}</button>`
+        ).join("");
+        bindPressed(sizes);
+      }
+      if (buy instanceof HTMLButtonElement) {
+        buy.disabled = !item.checkoutUrl;
+        buy.textContent = item.checkoutUrl ? "Buy" : "Coming soon";
+        buy.onclick = item.checkoutUrl
+          ? () => {
+              window.location.href = item.checkoutUrl;
+            }
+          : null;
+      }
+      if (note) {
+        note.textContent = item.checkoutUrl
+          ? "Checkout is hosted by Stripe. No card details are collected on this website."
+          : "Checkout is not open. A payment link will be added when the piece is ready.";
+      }
+      if (link instanceof HTMLAnchorElement) link.href = item.href;
+    }
+
+    document.querySelectorAll("[data-look-open]").forEach((button) => {
+      button.addEventListener("click", () => {
+        const item = catalogue.find((entry) => entry.id === button.getAttribute("data-look-open"));
+        if (!item) return;
+        lastFocus = button;
+        fillOverlay(item);
+        const plate = button.querySelector(".etvrna-plate");
+        if (media && plate) media.replaceChildren(plate.cloneNode(true));
+        overlay.showModal();
+      });
+    });
+
+    overlay.querySelector("[data-look-close]")?.addEventListener("click", () => overlay.close());
+    overlay.addEventListener("close", () => {
+      if (lastFocus instanceof HTMLElement) lastFocus.focus();
+    });
+    overlay.addEventListener("click", (event) => {
+      if (event.target === overlay) overlay.close();
+    });
+  }
+</script>
