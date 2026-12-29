@@ -7,10 +7,10 @@ import {
   ETERNV_NAME,
   ETERNV_PATH,
   catalogueIsExample,
+  listedProducts,
   lookProducts,
   plateKind,
   productPath,
-  products,
 } from "../../data/eternv.mjs";
 import { sitePath } from "../../data/site.mjs";
 import "@fontsource/cormorant-garamond/latin-300.css";
@@ -18,7 +18,7 @@ import "@fontsource/cormorant-garamond/latin-400.css";
 import "../../styles/eternv.css";
 
 export function getStaticPaths() {
-  return products.map((product) => ({
+  return listedProducts().map((product) => ({
     params: { slug: product.id },
     props: { product },
   }));
@@ -35,7 +35,7 @@ const accordions = [
   { id: "fit", title: "Fit & Sizing", body: product.fit, sizeLink: true },
   { id: "materials", title: "Materials & Care", body: product.materials },
   { id: "shipping", title: "Shipping & Returns", body: product.shipping },
-];
+].filter((item) => item.body?.length);
 ---
 
 <Base
@@ -58,7 +58,10 @@ const accordions = [
         {product.images?.length
           ? product.images.map((image) => (
               <figure class="eternv-plate">
-                <img src={sitePath(image.src)} alt={image.alt} />
+                <picture>
+                  {image.webp && <source srcset={sitePath(image.webp)} type="image/webp" />}
+                  <img src={sitePath(image.src)} alt={image.alt} />
+                </picture>
               </figure>
             ))
           : product.views.map((view) => (
@@ -68,43 +71,58 @@ const accordions = [
 
       <div class="eternv-panel">
         <h1>{product.name}</h1>
-        <p class="eternv-price">{product.price}</p>
-        <p class="eternv-summary">{product.summary}</p>
-        <ul class="eternv-facts">
-          {product.facts.map((fact) => <li>{fact}</li>)}
-        </ul>
+        {(product.price || product.priceNote) && (
+          <p class="eternv-price">{product.price || product.priceNote}</p>
+        )}
+        {product.summary && <p class="eternv-summary">{product.summary}</p>}
+        {product.facts?.length > 0 && (
+          <ul class="eternv-facts">
+            {product.facts.map((fact) => <li>{fact}</li>)}
+          </ul>
+        )}
 
-        <div class="eternv-option">
-          <span class="eternv-option-label" id="colour-label">Colour</span>
-          <div class="eternv-swatches" role="group" aria-labelledby="colour-label">
-            {product.colors.map((color, index) => (
-              <button
-                class="eternv-swatch"
-                type="button"
-                style={`--swatch: ${color.swatch}`}
-                aria-pressed={index === 0 ? "true" : "false"}
-                aria-label={color.name}
-                data-color={color.id}
-              ></button>
-            ))}
+        {product.colour && (
+          <div class="eternv-option">
+            <span class="eternv-option-label">Colour</span>
+            <p class="eternv-colour-name">{product.colour}</p>
           </div>
-        </div>
+        )}
 
-        <div class="eternv-option">
-          <span class="eternv-option-label" id="size-label">Size</span>
-          <div class="eternv-sizes" role="group" aria-labelledby="size-label">
-            {product.sizes.map((size, index) => (
-              <button
-                class="eternv-size"
-                type="button"
-                aria-pressed={index === 0 ? "true" : "false"}
-                data-size={size}
-              >
-                {size}
-              </button>
-            ))}
+        {product.colors?.length > 0 && (
+          <div class="eternv-option">
+            <span class="eternv-option-label" id="colour-label">Colour</span>
+            <div class="eternv-swatches" role="group" aria-labelledby="colour-label">
+              {product.colors.map((color, index) => (
+                <button
+                  class="eternv-swatch"
+                  type="button"
+                  style={`--swatch: ${color.swatch}`}
+                  aria-pressed={index === 0 ? "true" : "false"}
+                  aria-label={color.name}
+                  data-color={color.id}
+                ></button>
+              ))}
+            </div>
           </div>
-        </div>
+        )}
+
+        {product.sizes?.length > 0 && (
+          <div class="eternv-option">
+            <span class="eternv-option-label" id="size-label">Size</span>
+            <div class="eternv-sizes" role="group" aria-labelledby="size-label">
+              {product.sizes.map((size, index) => (
+                <button
+                  class="eternv-size"
+                  type="button"
+                  aria-pressed={index === 0 ? "true" : "false"}
+                  data-size={size}
+                >
+                  {size}
+                </button>
+              ))}
+            </div>
+          </div>
+        )}
 
         {checkoutReady ? (
           <a class="eternv-buy" href={product.checkoutUrl} rel="noopener noreferrer">Buy</a>
@@ -117,6 +135,7 @@ const accordions = [
             : "Coming soon."}
         </p>
 
+        {accordions.length > 0 && (
         <div class="eternv-accordions">
           {accordions.map((item, index) => (
             <details class="eternv-accordion" open={index === 0}>
@@ -130,6 +149,7 @@ const accordions = [
             </details>
           ))}
         </div>
+        )}
       </div>
     </article>
 
@@ -156,40 +176,44 @@ const accordions = [
     <SizeGuide product={product} />
   </div>
 
-  <dialog class="eternv-overlay" id="eternv-look-overlay" aria-labelledby="eternv-overlay-title">
-    <div class="eternv-overlay-inner">
-      <button class="eternv-overlay-close" type="button" data-look-close>Close</button>
-      <div class="eternv-overlay-media" data-overlay-media></div>
-      <div class="eternv-overlay-copy">
-        <h2 id="eternv-overlay-title" data-overlay-title></h2>
-        <p class="eternv-price" data-overlay-price></p>
-        <div class="eternv-option">
-          <span class="eternv-option-label" id="overlay-colour-label">Colour</span>
-          <div class="eternv-swatches" role="group" aria-labelledby="overlay-colour-label" data-overlay-colors></div>
+  {companions.length > 0 && (
+    <>
+      <dialog class="eternv-overlay" id="eternv-look-overlay" aria-labelledby="eternv-overlay-title">
+        <div class="eternv-overlay-inner">
+          <button class="eternv-overlay-close" type="button" data-look-close>Close</button>
+          <div class="eternv-overlay-media" data-overlay-media></div>
+          <div class="eternv-overlay-copy">
+            <h2 id="eternv-overlay-title" data-overlay-title></h2>
+            <p class="eternv-price" data-overlay-price></p>
+            <div class="eternv-option">
+              <span class="eternv-option-label" id="overlay-colour-label">Colour</span>
+              <div class="eternv-swatches" role="group" aria-labelledby="overlay-colour-label" data-overlay-colors></div>
+            </div>
+            <div class="eternv-option">
+              <span class="eternv-option-label" id="overlay-size-label">Size</span>
+              <div class="eternv-sizes" role="group" aria-labelledby="overlay-size-label" data-overlay-sizes></div>
+            </div>
+            <button class="eternv-buy" type="button" disabled data-overlay-buy>Coming soon</button>
+            <p class="eternv-buy-note" data-overlay-note></p>
+            <p><a data-overlay-link href={sitePath(ETERNV_PATH)}>View</a></p>
+          </div>
         </div>
-        <div class="eternv-option">
-          <span class="eternv-option-label" id="overlay-size-label">Size</span>
-          <div class="eternv-sizes" role="group" aria-labelledby="overlay-size-label" data-overlay-sizes></div>
-        </div>
-        <button class="eternv-buy" type="button" disabled data-overlay-buy>Coming soon</button>
-        <p class="eternv-buy-note" data-overlay-note></p>
-        <p><a data-overlay-link href={sitePath(ETERNV_PATH)}>View</a></p>
-      </div>
-    </div>
-  </dialog>
+      </dialog>
 
-  <script type="application/json" id="eternv-look-data" set:html={JSON.stringify(
-    companions.map((item) => ({
-      id: item.id,
-      name: item.name,
-      price: item.price,
-      checkoutUrl: item.checkoutUrl || "",
-      href: sitePath(productPath(item)),
-      colors: item.colors,
-      sizes: item.sizes,
-      kind: plateKind(item),
-    }))
-  )} />
+      <script type="application/json" id="eternv-look-data" set:html={JSON.stringify(
+        companions.map((item) => ({
+          id: item.id,
+          name: item.name,
+          price: item.price,
+          checkoutUrl: item.checkoutUrl || "",
+          href: sitePath(productPath(item)),
+          colors: item.colors,
+          sizes: item.sizes,
+          kind: plateKind(item),
+        }))
+      )} />
+    </>
+  )}
 </Base>
 
 <script>

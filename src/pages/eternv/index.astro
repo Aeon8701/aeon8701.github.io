@@ -8,10 +8,9 @@ import {
   ETERNV_PATH,
   ETERNV_TITLE,
   catalogueIsExample,
-  exampleNotice,
+  listedProducts,
   plateKind,
   productPath,
-  products,
 } from "../../data/eternv.mjs";
 import { sitePath } from "../../data/site.mjs";
 import "@fontsource/cormorant-garamond/latin-300.css";
@@ -20,6 +19,7 @@ import "../../styles/eternv.css";
 
 const title = ETERNV_TITLE;
 const description = ETERNV_LINE;
+const catalogue = listedProducts();
 ---
 
 <Base
@@ -35,23 +35,27 @@ const description = ETERNV_LINE;
       <p class="eternv-kicker">{ETERNV_HOUSE}</p>
       <h1 translate="no">{ETERNV_NAME}</h1>
       <p class="eternv-label">{ETERNV_LINE}</p>
-      {catalogueIsExample && <p class="eternv-notice">{exampleNotice}</p>}
     </header>
 
     <ul class="eternv-grid">
-      {products.map((product) => (
+      {catalogue.map((product) => (
         <li>
           <a class="eternv-card" href={sitePath(productPath(product))}>
             {product.images?.[0] ? (
               <figure class="eternv-plate">
-                <img src={sitePath(product.images[0].src)} alt={product.images[0].alt} />
+                <picture>
+                  {product.images[0].webp && <source srcset={sitePath(product.images[0].webp)} type="image/webp" />}
+                  <img src={sitePath(product.images[0].src)} alt={product.images[0].alt} />
+                </picture>
               </figure>
             ) : (
               <GarmentPlate kind={plateKind(product)} view="front" title={product.name} />
             )}
             <div class="eternv-card-meta">
               <h2 class="eternv-card-name">{product.name}</h2>
-              <p class="eternv-card-price">{product.price}</p>
+              {(product.price || product.priceNote) && (
+                <p class="eternv-card-price">{product.price || product.priceNote}</p>
+              )}
             </div>
           </a>
         </li>

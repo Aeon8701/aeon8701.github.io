@@ -1,25 +1,20 @@
 /**
- * ETERNV catalogue — example records only.
+ * ETERNV catalogue.
  *
- * There is no real product data yet. Every name, price, measurement, and
- * sentence in this file is a labelled example so the storefront can be
- * reviewed. Replace these records with approved product facts before launch.
+ * Listed products are those without `hidden: true`. Example records stay in
+ * this file, flagged hidden, and do not appear in the shop.
  *
  * How to add a real product
  * 1. Copy one object in `products` and give it a unique `id` (the URL slug).
- * 2. Set `example: false` once the copy, price, and measurements are approved.
- * 3. Fill `name`, `price`, `description`, `facts`, accordion copy, colours,
- *    sizes, and `measurements` from the real garment.
- * 4. Point `images` at files under `public/eternv/` (flat lays on a hanger).
- *    Leave `images` empty to keep the generated SVG plate.
+ * 2. Set `example: false` and `hidden: false`.
+ * 3. Fill only approved facts. Leave unknown fields empty so the page hides them.
+ * 4. Point `images` at files under `public/eternv/`.
  * 5. Set `checkoutUrl` to a Stripe Payment Link when one exists. Leave it
  *    empty and the buy control stays in the disabled “Coming soon” state.
- * 6. List companion `id`s in `look` for Complete the look.
- * 7. When every listed product is real, set `catalogueIsExample` to false
- *    so the pages can be indexed.
+ * 6. List companion `id`s in `look` only when those pieces are ETERNV garments.
+ * 7. When the owner asks to index the shop, set `catalogueIsExample` to false.
  *
- * Do not invent materials, origin, fit, or policy claims. If a field is
- * unknown, keep the example wording or leave the field unused.
+ * Do not invent price, sizes, measurements, materials, fit, care, or shipping.
  */
 
 export const ETERNV_NAME = "ETERNV";
@@ -28,7 +23,7 @@ export const ETERNV_HOUSE = "House ETERNV";
 export const ETERNV_LINE = "Modern Artifacts for the Eternal.";
 export const ETERNV_TITLE = "ETERNV — Modern Artifacts for the Eternal";
 
-/** While true, ETERNV pages stay noindex and the shop shows an example notice. */
+/** While true, ETERNV pages stay noindex. */
 export const catalogueIsExample = true;
 
 export const exampleNotice = "Catalogue in preparation. Pieces shown are placeholders.";
@@ -41,9 +36,66 @@ const exampleSummary = "Placeholder.";
 
 export const products = [
   {
+    id: "perform-the-aporia-tee",
+    name: "ETERNV. Perform the Aporia Tee",
+    example: false,
+    hidden: false,
+    category: "tops",
+    diagram: "top",
+    price: "",
+    priceNote: "Price to be announced",
+    checkoutUrl: "",
+    colour: "Black",
+    summary: "",
+    facts: [],
+    details: [],
+    fit: [],
+    materials: [],
+    shipping: [],
+    colors: [],
+    sizes: [],
+    images: [
+      {
+        src: "/eternv/perform-the-aporia-tee-01-front-flat.jpg",
+        webp: "/eternv/perform-the-aporia-tee-01-front-flat.webp",
+        alt: "Black short-sleeve tee laid flat on white, front, with a rectangular print of APORIA in a purple-to-orange gradient above white contour lines of waves on black.",
+      },
+      {
+        src: "/eternv/perform-the-aporia-tee-02-model-front-full.jpg",
+        webp: "/eternv/perform-the-aporia-tee-02-model-front-full.webp",
+        alt: "Model standing front-facing in the black APORIA tee, with light blue denim shorts, white socks, and white sneakers, against a grey wall.",
+      },
+      {
+        src: "/eternv/perform-the-aporia-tee-03-model-front-close.jpg",
+        webp: "/eternv/perform-the-aporia-tee-03-model-front-close.webp",
+        alt: "Closer front view of the model wearing the black APORIA tee, looking down, hands clasped.",
+      },
+      {
+        src: "/eternv/perform-the-aporia-tee-04-model-side.jpg",
+        webp: "/eternv/perform-the-aporia-tee-04-model-side.webp",
+        alt: "Side view of the model wearing the black APORIA tee, looking down, one hand in a pocket.",
+      },
+      {
+        src: "/eternv/perform-the-aporia-tee-05-model-back.jpg",
+        webp: "/eternv/perform-the-aporia-tee-05-model-back.webp",
+        alt: "Back view of the model wearing the plain black tee, with light blue denim shorts, white socks, and white sneakers.",
+      },
+      {
+        src: "/eternv/perform-the-aporia-tee-06-back-flat.jpg",
+        webp: "/eternv/perform-the-aporia-tee-06-back-flat.webp",
+        alt: "Black short-sleeve tee laid flat on white, plain back.",
+      },
+    ],
+    views: [],
+    look: [],
+    showMeasurements: false,
+    measurements: null,
+  },
+  {
     id: "example-overshirt",
     name: "ETERNV. Example Overshirt",
     example: true,
+    hidden: true,
     category: "tops",
     diagram: "top",
     price: "$000",
@@ -86,6 +138,7 @@ export const products = [
     id: "example-trouser",
     name: "ETERNV. Example Trouser",
     example: true,
+    hidden: true,
     category: "bottoms",
     diagram: "bottom",
     price: "$000",
@@ -128,6 +181,7 @@ export const products = [
     id: "example-tee",
     name: "ETERNV. Example Tee",
     example: true,
+    hidden: true,
     category: "tops",
     diagram: "top",
     price: "$000",
@@ -169,6 +223,7 @@ export const products = [
     id: "example-knit",
     name: "ETERNV. Example Knit",
     example: true,
+    hidden: true,
     category: "tops",
     diagram: "top",
     price: "$000",
@@ -207,6 +262,10 @@ export const products = [
     },
   },
 ];
+
+export function listedProducts() {
+  return products.filter((product) => !product.hidden);
+}
 
 export function productPath(product) {
   return `/eternv/${product.id}/`;
