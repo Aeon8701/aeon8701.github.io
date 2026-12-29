@@ -102,7 +102,7 @@ export const products = [
     diagram: "top",
     price: "$30",
     priceNote: "",
-    checkoutUrl: "",
+    checkoutUrl: "https://buy.stripe.com/4gMcN63oM79EgjS01z7Zu01",
     colour: "Black",
     summary: "Your Appearing Is Eternal.",
     facts: [],
