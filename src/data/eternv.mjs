@@ -24,51 +24,42 @@
 
 export const ETERNV_NAME = "ETERNV";
 export const ETERNV_PATH = "/eternv/";
-export const ETERNV_LABEL = "An Open-Ground Society label";
+export const ETERNV_HOUSE = "House ETERNV";
+export const ETERNV_LINE = "Modern Artifacts for the Eternal.";
+export const ETERNV_AFFILIATION = "An Open-Ground Society house";
+export const ETERNV_TITLE = "ETERNV — Modern Artifacts for the Eternal";
 
 /** While true, ETERNV pages stay noindex and the shop shows an example notice. */
 export const catalogueIsExample = true;
 
-export const exampleNotice =
-  "Example catalogue. Names, prices, measurements, and descriptions below are labelled examples for layout review. They are not offers for sale.";
+export const exampleNotice = "Catalogue in preparation. Pieces shown are placeholders.";
 
-const exampleShipping = [
-  "Example shipping and returns text. Replace this accordion with the approved policy before launch.",
-  "No shipping times, carriers, destinations, or return windows are stated here, because none have been supplied.",
-];
-
-const exampleMaterials = [
-  "Example materials and care text. Fibre content, construction, and care instructions have not been supplied.",
-  "Replace this accordion with the approved composition and care notes for the finished garment.",
-];
+const exampleShipping = ["Policy pending."];
+const exampleMaterials = ["Composition pending."];
+const exampleDetails = ["Notes pending."];
+const exampleFit = ["Fit unconfirmed."];
+const exampleSummary = "Placeholder.";
 
 export const products = [
   {
     id: "example-overshirt",
-    name: "Example Overshirt",
+    name: "ETERNV. Example Overshirt",
     example: true,
     category: "tops",
     diagram: "top",
     price: "$000",
-    priceNote: "Example price",
+    priceNote: "Placeholder",
     checkoutUrl: "",
-    summary:
-      "Example product copy for layout review. This paragraph is not a description of a finished garment. Replace it with a short factual statement once the piece is approved.",
+    summary: exampleSummary,
     facts: [
-      "Example fact: garment type — overshirt",
-      "Example fact: closure — to be confirmed",
-      "Example fact: collar — to be confirmed",
-      "Example fact: pockets — to be confirmed",
-      "Example fact: hem — to be confirmed",
+      "Overshirt",
+      "Closure. Unconfirmed.",
+      "Collar. Unconfirmed.",
+      "Pockets. Unconfirmed.",
+      "Hem. Unconfirmed.",
     ],
-    details: [
-      "Example details. Use this accordion for construction notes that belong on the product page.",
-      "Do not add claims about cloth, origin, or finish until those facts are supplied.",
-    ],
-    fit: [
-      "Example fit and sizing text. The intended fit has not been supplied.",
-      "Use the size guide on this page for the measurement method. Replace the table with approved garment measurements.",
-    ],
+    details: exampleDetails,
+    fit: exampleFit,
     materials: exampleMaterials,
     shipping: exampleShipping,
     colors: [
@@ -81,7 +72,7 @@ export const products = [
     look: ["example-trouser", "example-tee"],
     measurements: {
       unit: "cm",
-      note: "Example measurements for layout only. Not taken from a finished garment.",
+      note: "Placeholder measurements.",
       columns: ["Size", "Chest", "Length", "Shoulder", "Sleeve"],
       rows: [
         ["XS", "00", "00", "00", "00"],
@@ -94,30 +85,23 @@ export const products = [
   },
   {
     id: "example-trouser",
-    name: "Example Trouser",
+    name: "ETERNV. Example Trouser",
     example: true,
     category: "bottoms",
     diagram: "bottom",
     price: "$000",
-    priceNote: "Example price",
+    priceNote: "Placeholder",
     checkoutUrl: "",
-    summary:
-      "Example product copy for layout review. This paragraph is not a description of a finished garment. Replace it with a short factual statement once the piece is approved.",
+    summary: exampleSummary,
     facts: [
-      "Example fact: garment type — trouser",
-      "Example fact: waistband — to be confirmed",
-      "Example fact: closure — to be confirmed",
-      "Example fact: pockets — to be confirmed",
-      "Example fact: hem — to be confirmed",
+      "Trouser",
+      "Waistband. Unconfirmed.",
+      "Closure. Unconfirmed.",
+      "Pockets. Unconfirmed.",
+      "Hem. Unconfirmed.",
     ],
-    details: [
-      "Example details. Use this accordion for construction notes that belong on the product page.",
-      "Do not add claims about cloth, origin, or finish until those facts are supplied.",
-    ],
-    fit: [
-      "Example fit and sizing text. The intended fit has not been supplied.",
-      "Use the size guide on this page for the measurement method. Replace the table with approved garment measurements.",
-    ],
+    details: exampleDetails,
+    fit: exampleFit,
     materials: exampleMaterials,
     shipping: exampleShipping,
     colors: [
@@ -130,7 +114,7 @@ export const products = [
     look: ["example-overshirt", "example-knit"],
     measurements: {
       unit: "cm",
-      note: "Example measurements for layout only. Not taken from a finished garment.",
+      note: "Placeholder measurements.",
       columns: ["Size", "Waist", "Hip", "Rise", "Inseam"],
       rows: [
         ["XS", "00", "00", "00", "00"],
@@ -143,29 +127,22 @@ export const products = [
   },
   {
     id: "example-tee",
-    name: "Example Tee",
+    name: "ETERNV. Example Tee",
     example: true,
     category: "tops",
     diagram: "top",
     price: "$000",
-    priceNote: "Example price",
+    priceNote: "Placeholder",
     checkoutUrl: "",
-    summary:
-      "Example product copy for layout review. This paragraph is not a description of a finished garment. Replace it with a short factual statement once the piece is approved.",
+    summary: exampleSummary,
     facts: [
-      "Example fact: garment type — tee",
-      "Example fact: neckline — to be confirmed",
-      "Example fact: sleeve — to be confirmed",
-      "Example fact: hem — to be confirmed",
+      "Tee",
+      "Neckline. Unconfirmed.",
+      "Sleeve. Unconfirmed.",
+      "Hem. Unconfirmed.",
     ],
-    details: [
-      "Example details. Use this accordion for construction notes that belong on the product page.",
-      "Do not add claims about cloth, origin, or finish until those facts are supplied.",
-    ],
-    fit: [
-      "Example fit and sizing text. The intended fit has not been supplied.",
-      "Use the size guide on this page for the measurement method. Replace the table with approved garment measurements.",
-    ],
+    details: exampleDetails,
+    fit: exampleFit,
     materials: exampleMaterials,
     shipping: exampleShipping,
     colors: [
@@ -178,7 +155,7 @@ export const products = [
     look: ["example-trouser", "example-overshirt"],
     measurements: {
       unit: "cm",
-      note: "Example measurements for layout only. Not taken from a finished garment.",
+      note: "Placeholder measurements.",
       columns: ["Size", "Chest", "Length", "Shoulder", "Sleeve"],
       rows: [
         ["XS", "00", "00", "00", "00"],
@@ -191,29 +168,22 @@ export const products = [
   },
   {
     id: "example-knit",
-    name: "Example Knit",
+    name: "ETERNV. Example Knit",
     example: true,
     category: "tops",
     diagram: "top",
     price: "$000",
-    priceNote: "Example price",
+    priceNote: "Placeholder",
     checkoutUrl: "",
-    summary:
-      "Example product copy for layout review. This paragraph is not a description of a finished garment. Replace it with a short factual statement once the piece is approved.",
+    summary: exampleSummary,
     facts: [
-      "Example fact: garment type — knit",
-      "Example fact: neckline — to be confirmed",
-      "Example fact: sleeve — to be confirmed",
-      "Example fact: hem — to be confirmed",
+      "Knit",
+      "Neckline. Unconfirmed.",
+      "Sleeve. Unconfirmed.",
+      "Hem. Unconfirmed.",
     ],
-    details: [
-      "Example details. Use this accordion for construction notes that belong on the product page.",
-      "Do not add claims about cloth, origin, or finish until those facts are supplied.",
-    ],
-    fit: [
-      "Example fit and sizing text. The intended fit has not been supplied.",
-      "Use the size guide on this page for the measurement method. Replace the table with approved garment measurements.",
-    ],
+    details: exampleDetails,
+    fit: exampleFit,
     materials: exampleMaterials,
     shipping: exampleShipping,
     colors: [
@@ -226,7 +196,7 @@ export const products = [
     look: ["example-trouser", "example-tee"],
     measurements: {
       unit: "cm",
-      note: "Example measurements for layout only. Not taken from a finished garment.",
+      note: "Placeholder measurements.",
       columns: ["Size", "Chest", "Length", "Shoulder", "Sleeve"],
       rows: [
         ["XS", "00", "00", "00", "00"],

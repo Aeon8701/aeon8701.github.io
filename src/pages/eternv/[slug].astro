@@ -3,6 +3,7 @@ import Base from "../../layouts/Base.astro";
 import GarmentPlate from "../../components/eternv/GarmentPlate.astro";
 import SizeGuide from "../../components/eternv/SizeGuide.astro";
 import {
+  ETERNV_LINE,
   ETERNV_NAME,
   ETERNV_PATH,
   catalogueIsExample,
@@ -11,7 +12,7 @@ import {
   productPath,
   products,
 } from "../../data/eternv.mjs";
-import { SITE_NAME, sitePath } from "../../data/site.mjs";
+import { sitePath } from "../../data/site.mjs";
 import "@fontsource/cormorant-garamond/latin-300.css";
 import "@fontsource/cormorant-garamond/latin-400.css";
 import "../../styles/eternv.css";
@@ -27,8 +28,8 @@ const { product } = Astro.props;
 const companions = lookProducts(product);
 const kind = plateKind(product);
 const checkoutReady = Boolean(product.checkoutUrl);
-const title = `${product.name} — ${ETERNV_NAME} — ${SITE_NAME}`;
-const description = `${product.name}. ${product.priceNote}. ${product.summary}`;
+const title = `${product.name} — ${ETERNV_LINE.replace(/\.$/, "")}`;
+const description = `${product.name}. ${ETERNV_LINE}`;
 const accordions = [
   { id: "details", title: "Details", body: product.details },
   { id: "fit", title: "Fit & Sizing", body: product.fit, sizeLink: true },
@@ -66,9 +67,8 @@ const accordions = [
       </div>
 
       <div class="eternv-panel">
-        {product.example && <p class="eternv-example-flag">Example product</p>}
         <h1>{product.name}</h1>
-        <p class="eternv-price">{product.priceNote} · {product.price}</p>
+        <p class="eternv-price">{product.price}</p>
         <p class="eternv-summary">{product.summary}</p>
         <ul class="eternv-facts">
           {product.facts.map((fact) => <li>{fact}</li>)}
@@ -114,7 +114,7 @@ const accordions = [
         <p class="eternv-buy-note">
           {checkoutReady
             ? "Checkout is hosted by Stripe. No card details are collected on this website."
-            : "Checkout is not open. A payment link will be added when the piece is ready."}
+            : "Coming soon."}
         </p>
 
         <div class="eternv-accordions">
@@ -124,7 +124,7 @@ const accordions = [
               <div class="eternv-accordion-body">
                 {item.body.map((paragraph) => <p>{paragraph}</p>)}
                 {item.sizeLink && (
-                  <p><a href="#size-guide">Open the size guide</a></p>
+                  <p><a href="#size-guide">Size guide</a></p>
                 )}
               </div>
             </details>
@@ -135,11 +135,7 @@ const accordions = [
 
     {companions.length > 0 && (
       <section class="eternv-look" aria-labelledby="look-heading">
-        <p class="eternv-kicker">Complete the look</p>
-        <h2 id="look-heading">Pieces shown with this example</h2>
-        <p class="eternv-look-lead">
-          Example companions for this layout. Open a piece to review colour, size, and the coming-soon checkout state.
-        </p>
+        <h2 id="look-heading">Worn with</h2>
         <ul class="eternv-look-list">
           {companions.map((item) => (
             <li>
@@ -147,8 +143,8 @@ const accordions = [
                 <GarmentPlate kind={plateKind(item)} view="front" title={item.name} decorative />
                 <span>
                   <span class="eternv-look-name">{item.name}</span>
-                  <span class="eternv-card-price">{item.priceNote} · {item.price}</span>
-                  <span class="eternv-look-action">Quick view</span>
+                  <span class="eternv-card-price">{item.price}</span>
+                  <span class="eternv-look-action">View</span>
                 </span>
               </button>
             </li>
@@ -165,7 +161,6 @@ const accordions = [
       <button class="eternv-overlay-close" type="button" data-look-close>Close</button>
       <div class="eternv-overlay-media" data-overlay-media></div>
       <div class="eternv-overlay-copy">
-        <p class="eternv-example-flag">Example product</p>
         <h2 id="eternv-overlay-title" data-overlay-title></h2>
         <p class="eternv-price" data-overlay-price></p>
         <div class="eternv-option">
@@ -178,7 +173,7 @@ const accordions = [
         </div>
         <button class="eternv-buy" type="button" disabled data-overlay-buy>Coming soon</button>
         <p class="eternv-buy-note" data-overlay-note></p>
-        <p><a data-overlay-link href={sitePath(ETERNV_PATH)}>View the example page</a></p>
+        <p><a data-overlay-link href={sitePath(ETERNV_PATH)}>View</a></p>
       </div>
     </div>
   </dialog>
@@ -187,7 +182,7 @@ const accordions = [
     companions.map((item) => ({
       id: item.id,
       name: item.name,
-      price: `${item.priceNote} · ${item.price}`,
+      price: item.price,
       checkoutUrl: item.checkoutUrl || "",
       href: sitePath(productPath(item)),
       colors: item.colors,
@@ -265,7 +260,7 @@ const accordions = [
       if (note) {
         note.textContent = item.checkoutUrl
           ? "Checkout is hosted by Stripe. No card details are collected on this website."
-          : "Checkout is not open. A payment link will be added when the piece is ready.";
+          : "Coming soon.";
       }
       if (link instanceof HTMLAnchorElement) link.href = item.href;
     }

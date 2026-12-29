@@ -4,11 +4,8 @@ const top = product.diagram !== "bottom";
 ---
 
 <section class="eternv-size-guide" id="size-guide" aria-labelledby="size-guide-heading">
-  <p class="eternv-kicker">Size guide</p>
-  <h2 id="size-guide-heading">How to measure the garment</h2>
-  <p class="eternv-size-lead">
-    Lay the garment flat and measure as shown. Figures in the table are example values for layout only.
-  </p>
+  <h2 id="size-guide-heading">Size guide</h2>
+  <p class="eternv-size-lead">Garment, laid flat.</p>
 
   <div class="eternv-size-layout">
     <figure class="eternv-diagram">
@@ -57,12 +54,12 @@ const top = product.diagram !== "bottom";
           </g>
         </svg>
       )}
-      <figcaption>Measurement lines show where to read the garment, not a body size.</figcaption>
+      <figcaption>Garment measurements.</figcaption>
     </figure>
 
     <div class="eternv-measure-wrap">
       <table class="eternv-measure">
-        <caption>{product.measurements.note} Unit: {product.measurements.unit}.</caption>
+        <caption>{product.measurements.note} {product.measurements.unit}.</caption>
         <thead>
           <tr>
             {product.measurements.columns.map((column) => <th scope="col">{column}</th>)}

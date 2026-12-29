@@ -159,6 +159,13 @@ body[data-atmosphere="eternv"] main:not(:has(.society-home)) .eternv-hero h1 {
   font-size: 1.2rem;
 }
 
+.eternv-house-line {
+  margin: 0.7rem 0 0;
+  color: var(--eternv-muted);
+  font-size: 0.98rem;
+  letter-spacing: 0.08em;
+}
+
 .eternv-notice {
   margin: 1.4rem 0 0;
   max-width: 62ch;
@@ -269,10 +276,10 @@ body[data-atmosphere="eternv"] main:not(:has(.society-home)) .eternv-panel h1 {
   font-family: var(--eternv-serif, "Cormorant Garamond", Garamond, "Times New Roman", serif);
   font-weight: 300;
   font-style: normal;
-  font-size: clamp(2.2rem, 4.4vw, 3.3rem);
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  line-height: 1.05;
+  font-size: clamp(2rem, 4vw, 2.8rem);
+  letter-spacing: 0.04em;
+  text-transform: none;
+  line-height: 1.1;
 }
 
 .eternv-summary {
