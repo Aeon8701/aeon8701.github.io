@@ -793,6 +793,10 @@ body:has(dialog.eternv-lightbox[open]) {
     grid-template-columns: minmax(0, 28rem);
   }
 
+  .eternv-grid:has(> :nth-child(2):last-child) {
+    grid-template-columns: repeat(2, minmax(0, 28rem));
+  }
+
   .eternv-product {
     grid-template-columns: minmax(0, 1.55fr) minmax(18rem, 0.72fr);
     gap: 2.4rem 2.8rem;
