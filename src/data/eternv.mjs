@@ -26,7 +26,6 @@ export const ETERNV_NAME = "ETERNV";
 export const ETERNV_PATH = "/eternv/";
 export const ETERNV_HOUSE = "House ETERNV";
 export const ETERNV_LINE = "Modern Artifacts for the Eternal.";
-export const ETERNV_AFFILIATION = "An Open-Ground Society house";
 export const ETERNV_TITLE = "ETERNV — Modern Artifacts for the Eternal";
 
 /** While true, ETERNV pages stay noindex and the shop shows an example notice. */
