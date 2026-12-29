@@ -1,0 +1,695 @@
+/* ETERNV storefront. True black, white type, burnished gold as the only accent. */
+
+body[data-atmosphere="eternv"] {
+  --eternv-ground: #000000;
+  --eternv-ink: #f3f0e8;
+  --eternv-heading: #ffffff;
+  --eternv-muted: #d4d0c6;
+  --eternv-line: #2c2c2c;
+  --eternv-line-strong: #3d3d3d;
+  --eternv-gold: #c4a36a;
+  --eternv-gold-bright: #d4bc8a;
+  --eternv-plate: #d8d4cc;
+  --eternv-serif: "Cormorant Garamond", Garamond, "Times New Roman", serif;
+  background: var(--eternv-ground);
+  color: var(--eternv-ink);
+  font-family: var(--eternv-serif);
+  font-size: 1.2rem;
+  font-weight: 400;
+  font-variant-numeric: lining-nums;
+}
+
+body[data-atmosphere="eternv"] :is(
+  h1, h2, h3, p, a, button, summary, li, th, td, caption, figcaption,
+  label, span, nav, footer, header, dialog, table, strong
+) {
+  font-family: var(--eternv-serif);
+  font-weight: 400;
+}
+
+body[data-atmosphere="eternv"] .wordmark,
+body[data-atmosphere="eternv"] .nav a,
+body[data-atmosphere="eternv"] .footer-name,
+body[data-atmosphere="eternv"] .footer-links a,
+body[data-atmosphere="eternv"] .skip {
+  font-family: var(--eternv-serif);
+  font-weight: 400;
+}
+
+body[data-atmosphere="eternv"] .nav a,
+body[data-atmosphere="eternv"] .footer-links a {
+  font-variant-caps: all-small-caps;
+  font-size: 1.12rem;
+  letter-spacing: 0.16em;
+  text-transform: none;
+  color: var(--eternv-ink);
+}
+
+body[data-atmosphere="eternv"] .nav a:hover,
+body[data-atmosphere="eternv"] .nav a:focus-visible,
+body[data-atmosphere="eternv"] .nav a[aria-current="page"],
+body[data-atmosphere="eternv"] .nav a:nth-child(n):is(:hover, :focus-visible, [aria-current="page"]),
+body[data-atmosphere="eternv"] .footer-links a:hover,
+body[data-atmosphere="eternv"] .footer-links a:focus-visible {
+  color: var(--eternv-gold);
+}
+
+body[data-atmosphere="eternv"] .wordmark,
+body[data-atmosphere="eternv"] .footer-name {
+  color: var(--eternv-heading);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  font-size: 1.05rem;
+}
+
+body[data-atmosphere="eternv"] .wordmark .mark circle,
+body[data-atmosphere="eternv"] .wordmark .mark circle:nth-child(1),
+body[data-atmosphere="eternv"] .wordmark .mark circle:nth-child(2),
+body[data-atmosphere="eternv"] .wordmark .mark circle:nth-child(3) {
+  stroke: var(--eternv-heading);
+}
+
+body[data-atmosphere="eternv"] h1,
+body[data-atmosphere="eternv"] h2,
+body[data-atmosphere="eternv"] h3 {
+  color: var(--eternv-heading);
+}
+
+body[data-atmosphere="eternv"] :focus-visible {
+  outline-color: var(--eternv-gold);
+}
+
+body[data-atmosphere="eternv"] ::selection {
+  background: var(--eternv-gold);
+  color: #000000;
+}
+
+body[data-atmosphere="eternv"] .hall,
+body[data-atmosphere="eternv"] .veil,
+body[data-atmosphere="eternv"] .frame {
+  display: none;
+}
+
+body[data-atmosphere="eternv"] .site-header,
+body[data-atmosphere="eternv"] .site-footer {
+  background: #000000;
+  border-color: var(--eternv-line-strong);
+}
+
+body[data-atmosphere="eternv"] .site-header {
+  border-bottom: 1px solid color-mix(in srgb, var(--eternv-gold) 42%, #000000);
+}
+
+body[data-atmosphere="eternv"] .site-footer {
+  margin-top: 5rem;
+  border-top: 1px solid color-mix(in srgb, var(--eternv-gold) 42%, #000000);
+  border-image: none;
+}
+
+body[data-atmosphere="eternv"] main:not(:has(.society-home)) .page-intro h1:not(.instrument-name) {
+  font-style: normal;
+  font-weight: 300;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  font-size: clamp(2.4rem, 6vw, 4.4rem);
+  line-height: 1;
+}
+
+.eternv-wrap {
+  width: min(1280px, calc(100% - 40px));
+  margin-inline: auto;
+}
+
+.eternv-kicker,
+.eternv-example-flag {
+  font-family: var(--eternv-serif, "Cormorant Garamond", Garamond, "Times New Roman", serif);
+  font-weight: 400;
+  font-size: 1.08rem;
+  font-variant-caps: all-small-caps;
+  letter-spacing: 0.18em;
+  text-transform: none;
+  color: var(--eternv-gold);
+  margin: 0 0 0.75rem;
+}
+
+.eternv-hero {
+  padding: clamp(2.4rem, 6vw, 4.5rem) 0 1.5rem;
+  border-bottom: 1px solid color-mix(in srgb, var(--eternv-gold) 38%, #000000);
+}
+
+body[data-atmosphere="eternv"] main:not(:has(.society-home)) .eternv-hero h1,
+body[data-atmosphere="eternv"] main:not(:has(.society-home)) .eternv-panel h1 {
+  margin: 0;
+  color: var(--eternv-heading);
+  font-family: var(--eternv-serif, "Cormorant Garamond", Garamond, "Times New Roman", serif);
+  font-weight: 300;
+  font-style: normal;
+}
+
+body[data-atmosphere="eternv"] main:not(:has(.society-home)) .eternv-hero h1 {
+  letter-spacing: 0.34em;
+  text-transform: uppercase;
+  font-size: clamp(2.8rem, 8vw, 5.4rem);
+  line-height: 1;
+}
+
+.eternv-label {
+  margin: 0.85rem 0 0;
+  color: var(--eternv-ink);
+  font-size: 1.2rem;
+}
+
+.eternv-notice {
+  margin: 1.4rem 0 0;
+  max-width: 62ch;
+  color: var(--eternv-muted);
+  font-size: 1.08rem;
+  line-height: 1.5;
+}
+
+.eternv-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2.2rem 1.4rem;
+  padding: 2.4rem 0 1rem;
+  list-style: none;
+  margin: 0;
+}
+
+.eternv-card {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+}
+
+.eternv-card:hover .eternv-card-name,
+.eternv-card:focus-visible .eternv-card-name {
+  color: var(--eternv-gold);
+}
+
+.eternv-plate {
+  margin: 0;
+  background: #d8d4cc;
+}
+
+.eternv-plate-svg,
+.eternv-plate img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.eternv-card-meta {
+  padding: 0.95rem 0 0;
+}
+
+body[data-atmosphere="eternv"] main:not(:has(.society-home)) h2.eternv-card-name {
+  margin: 0;
+  font-family: var(--eternv-serif, "Cormorant Garamond", Garamond, "Times New Roman", serif);
+  font-size: 1.7rem;
+  font-weight: 400;
+  font-style: normal;
+  color: var(--eternv-heading);
+  letter-spacing: 0.04em;
+  line-height: 1.15;
+}
+
+.eternv-card-price,
+.eternv-price {
+  margin: 0.25rem 0 0;
+  font-family: var(--eternv-serif, "Cormorant Garamond", Garamond, "Times New Roman", serif);
+  font-size: 1.12rem;
+  font-weight: 400;
+  font-variant-caps: all-small-caps;
+  font-variant-numeric: lining-nums;
+  letter-spacing: 0.12em;
+  text-transform: none;
+  color: var(--eternv-heading);
+}
+
+.eternv-crumb {
+  padding: 1.4rem 0 0;
+  font-family: var(--eternv-serif, "Cormorant Garamond", Garamond, "Times New Roman", serif);
+  font-size: 1.1rem;
+  font-weight: 400;
+  font-variant-caps: all-small-caps;
+  letter-spacing: 0.16em;
+  text-transform: none;
+}
+
+.eternv-crumb a {
+  color: var(--eternv-muted);
+  text-decoration: none;
+}
+
+.eternv-crumb a:hover,
+.eternv-crumb a:focus-visible {
+  color: var(--eternv-gold);
+}
+
+.eternv-product {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+  padding: 1.4rem 0 0;
+}
+
+.eternv-gallery {
+  display: grid;
+  gap: 0.85rem;
+}
+
+.eternv-panel {
+  min-width: 0;
+}
+
+body[data-atmosphere="eternv"] main:not(:has(.society-home)) .eternv-panel h1 {
+  margin: 0;
+  color: var(--eternv-heading);
+  font-family: var(--eternv-serif, "Cormorant Garamond", Garamond, "Times New Roman", serif);
+  font-weight: 300;
+  font-style: normal;
+  font-size: clamp(2.2rem, 4.4vw, 3.3rem);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  line-height: 1.05;
+}
+
+.eternv-summary {
+  margin: 1.15rem 0 0;
+  max-width: 42ch;
+  color: var(--eternv-ink);
+  line-height: 1.55;
+}
+
+.eternv-facts {
+  margin: 1.1rem 0 0;
+  padding: 0;
+  list-style: none;
+  max-width: 42ch;
+}
+
+.eternv-facts li {
+  padding: 0.38rem 0;
+  border-top: 1px solid var(--eternv-line);
+  color: var(--eternv-ink);
+  font-size: 1.08rem;
+}
+
+.eternv-option {
+  margin: 1.35rem 0 0;
+}
+
+.eternv-option-label {
+  display: block;
+  margin: 0 0 0.55rem;
+  font-family: var(--eternv-serif, "Cormorant Garamond", Garamond, "Times New Roman", serif);
+  font-size: 1.1rem;
+  font-weight: 400;
+  font-variant-caps: all-small-caps;
+  letter-spacing: 0.16em;
+  text-transform: none;
+  color: var(--eternv-heading);
+}
+
+.eternv-swatches,
+.eternv-sizes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.eternv-swatch,
+.eternv-size,
+.eternv-buy,
+.eternv-look-open,
+.eternv-overlay-close {
+  min-height: 44px;
+  min-width: 44px;
+  font-family: var(--eternv-serif, "Cormorant Garamond", Garamond, "Times New Roman", serif);
+  font-size: 1.12rem;
+  font-weight: 400;
+  font-variant-caps: all-small-caps;
+  font-variant-numeric: lining-nums;
+  letter-spacing: 0.14em;
+  text-transform: none;
+  cursor: pointer;
+}
+
+.eternv-swatch {
+  width: 44px;
+  padding: 0;
+  border: 1px solid var(--eternv-line-strong);
+  background: var(--swatch, #1c1c1e);
+}
+
+.eternv-swatch[aria-pressed="true"] {
+  outline: 1px solid var(--eternv-gold);
+  outline-offset: 3px;
+}
+
+.eternv-size {
+  padding: 0 0.85rem;
+  color: var(--eternv-heading);
+  background: transparent;
+  border: 1px solid var(--eternv-line-strong);
+}
+
+.eternv-size[aria-pressed="true"] {
+  border-color: var(--eternv-gold);
+  color: var(--eternv-gold);
+}
+
+.eternv-buy {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  margin-top: 1.4rem;
+  padding: 0.85rem 1rem;
+  color: #000000;
+  background: var(--eternv-heading);
+  border: 1px solid var(--eternv-heading);
+  text-decoration: none;
+}
+
+.eternv-buy:disabled,
+.eternv-buy[aria-disabled="true"] {
+  color: var(--eternv-heading);
+  background: #111111;
+  border-color: var(--eternv-gold);
+  cursor: not-allowed;
+}
+
+.eternv-buy-note {
+  margin: 0.55rem 0 0;
+  color: var(--eternv-muted);
+  font-size: 1.02rem;
+}
+
+.eternv-accordions {
+  margin-top: 1.8rem;
+  border-top: 1px solid var(--eternv-line);
+}
+
+.eternv-accordion {
+  border-bottom: 1px solid var(--eternv-line);
+}
+
+.eternv-accordion summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 52px;
+  padding: 0.7rem 0;
+  cursor: pointer;
+  list-style: none;
+  font-family: var(--eternv-serif, "Cormorant Garamond", Garamond, "Times New Roman", serif);
+  font-size: 1.16rem;
+  font-weight: 400;
+  font-variant-caps: all-small-caps;
+  letter-spacing: 0.16em;
+  text-transform: none;
+  color: var(--eternv-heading);
+}
+
+.eternv-accordion summary::-webkit-details-marker {
+  display: none;
+}
+
+.eternv-accordion summary::after {
+  content: "+";
+  color: var(--eternv-gold);
+  font-size: 1.2rem;
+}
+
+.eternv-accordion[open] summary::after {
+  content: "–";
+}
+
+.eternv-accordion-body {
+  padding: 0 0 1.1rem;
+  max-width: 46ch;
+  color: var(--eternv-ink);
+}
+
+.eternv-accordion-body p {
+  margin: 0 0 0.7rem;
+}
+
+.eternv-accordion-body a {
+  color: var(--eternv-gold);
+}
+
+.eternv-look,
+.eternv-size-guide {
+  margin-top: clamp(2.8rem, 6vw, 4.5rem);
+  padding-top: 1.6rem;
+  border-top: 1px solid color-mix(in srgb, var(--eternv-gold) 38%, #000000);
+}
+
+body[data-atmosphere="eternv"] main:not(:has(.society-home)) .eternv-look h2,
+body[data-atmosphere="eternv"] main:not(:has(.society-home)) .eternv-size-guide h2,
+body[data-atmosphere="eternv"] main:not(:has(.society-home)) dialog.eternv-overlay h2,
+body[data-atmosphere="eternv"] dialog.eternv-overlay h2 {
+  margin: 0;
+  color: var(--eternv-heading);
+  font-family: var(--eternv-serif, "Cormorant Garamond", Garamond, "Times New Roman", serif);
+  font-weight: 300;
+  font-style: normal;
+  font-size: clamp(1.9rem, 3.2vw, 2.6rem);
+  line-height: 1.1;
+  letter-spacing: 0.06em;
+}
+
+.eternv-look-lead,
+.eternv-size-lead {
+  margin: 0.7rem 0 1.3rem;
+  max-width: 58ch;
+  color: var(--eternv-muted);
+}
+
+.eternv-look-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.eternv-look-open {
+  display: grid;
+  grid-template-columns: 7.5rem minmax(0, 1fr);
+  gap: 1rem;
+  width: 100%;
+  padding: 0;
+  text-align: left;
+  color: inherit;
+  background: transparent;
+  border: 0;
+}
+
+.eternv-look-open .eternv-plate {
+  width: 7.5rem;
+}
+
+.eternv-look-name {
+  display: block;
+  font-family: var(--eternv-serif, "Cormorant Garamond", Garamond, "Times New Roman", serif);
+  font-size: 1.45rem;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  text-transform: none;
+  color: var(--eternv-heading);
+}
+
+.eternv-look-action {
+  display: block;
+  margin-top: 0.35rem;
+  color: var(--eternv-gold);
+}
+
+.eternv-size-layout {
+  display: grid;
+  gap: 1.4rem;
+}
+
+.eternv-diagram {
+  margin: 0;
+}
+
+.eternv-diagram svg {
+  display: block;
+  width: 100%;
+  max-width: 420px;
+  height: auto;
+  border: 1px solid var(--eternv-line);
+}
+
+.eternv-diagram figcaption {
+  margin-top: 0.6rem;
+  color: var(--eternv-muted);
+  font-size: 1.02rem;
+}
+
+.eternv-measure-wrap {
+  overflow-x: auto;
+}
+
+.eternv-measure {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 1.08rem;
+  font-family: var(--eternv-serif, "Cormorant Garamond", Garamond, "Times New Roman", serif);
+}
+
+.eternv-measure caption {
+  caption-side: bottom;
+  margin-top: 0.7rem;
+  text-align: left;
+  color: var(--eternv-muted);
+  font-size: 1.02rem;
+}
+
+.eternv-measure th,
+.eternv-measure td {
+  padding: 0.65rem 0.7rem;
+  border-bottom: 1px solid var(--eternv-line);
+  text-align: left;
+  font-weight: 400;
+}
+
+@media (max-width: 719px) {
+  .eternv-measure th,
+  .eternv-measure td {
+    padding: 0.55rem 0.35rem;
+    font-size: 1.02rem;
+  }
+}
+
+.eternv-measure thead th {
+  font-family: var(--eternv-serif, "Cormorant Garamond", Garamond, "Times New Roman", serif);
+  font-size: 1.1rem;
+  font-weight: 400;
+  font-variant-caps: all-small-caps;
+  letter-spacing: 0.12em;
+  text-transform: none;
+  color: var(--eternv-heading);
+}
+
+html:has(dialog.eternv-overlay[open]),
+body:has(dialog.eternv-overlay[open]) {
+  overflow: hidden;
+}
+
+.eternv-overlay {
+  width: min(920px, calc(100% - 1.5rem));
+  max-height: calc(100% - 1.5rem);
+  padding: 0;
+  border: 1px solid color-mix(in srgb, var(--eternv-gold) 45%, #000000);
+  background: #000000;
+  color: var(--eternv-ink);
+  overflow: auto;
+}
+
+.eternv-overlay::backdrop {
+  background: rgba(0, 0, 0, 0.82);
+}
+
+.eternv-overlay-inner {
+  display: grid;
+  gap: 1.2rem;
+  padding: 1.1rem;
+}
+
+.eternv-overlay-close {
+  justify-self: end;
+  padding: 0 0.8rem;
+  color: var(--eternv-heading);
+  background: transparent;
+  border: 1px solid var(--eternv-line-strong);
+}
+
+.eternv-overlay h2 {
+  margin: 0;
+  color: var(--eternv-heading);
+  font-family: var(--eternv-serif, "Cormorant Garamond", Garamond, "Times New Roman", serif);
+  font-weight: 300;
+  font-size: 2.15rem;
+}
+
+.eternv-overlay-copy {
+  min-width: 0;
+}
+
+@media (min-width: 720px) {
+  .eternv-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .eternv-look-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .eternv-size-layout {
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    align-items: start;
+  }
+}
+
+@media (min-width: 980px) {
+  .eternv-wrap {
+    width: min(1320px, calc(100% - 96px));
+  }
+
+  .eternv-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .eternv-product {
+    grid-template-columns: minmax(0, 1.55fr) minmax(18rem, 0.72fr);
+    gap: 2.4rem 2.8rem;
+    align-items: start;
+  }
+
+  .eternv-panel {
+    position: sticky;
+    top: 5.6rem;
+  }
+
+  .eternv-overlay-inner {
+    grid-template-columns: minmax(0, 1.15fr) minmax(16rem, 0.85fr);
+    padding: 1.4rem;
+  }
+
+  .eternv-overlay-close {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 720px) {
+  body[data-atmosphere="eternv"] .wordmark {
+    letter-spacing: 0.06em;
+    font-size: 0.92rem;
+    max-width: calc(100% - 3.2rem);
+  }
+
+  body[data-atmosphere="eternv"] .wordmark span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}
+
+@media (max-width: 719px) {
+  .eternv-wrap {
+    width: min(1280px, calc(100% - 32px));
+  }
+
+  .eternv-overlay .eternv-plate-svg {
+    max-height: 38vh;
+    object-fit: contain;
+    background: #d8d4cc;
+  }
+}

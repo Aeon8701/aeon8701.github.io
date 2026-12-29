@@ -99,7 +99,7 @@ export const nav = [
   { href: sitePath("/atlas"), label: "Atlas" },
   { href: sitePath(TRVCE_PATH), label: "Technology" },
   { href: sitePath("/support"), label: "Patronage" },
-  { href: sitePath("/etvrna"), label: "ETVRNA" },
+  { href: sitePath("/eternv"), label: "ETERNV" },
 ];
 
 function titled(page) {

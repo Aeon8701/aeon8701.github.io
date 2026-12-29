@@ -2,7 +2,7 @@
 /**
  * Neutral hanger flat-lay plate. Generated SVG only — no brand photography.
  * The plate carries its own warm-grey field so the garment image stays branded
- * against the black ETVRNA ground.
+ * against the black ETERNV ground. Light neutral field so the garment reads.
  */
 const {
   kind = "overshirt",
@@ -17,29 +17,29 @@ const clothLight = view === "detail" ? "#4a4844" : "#35342f";
 const uid = `${kind}-${view}-${String(title).toLowerCase().replace(/[^a-z0-9]+/g, "-")}`;
 ---
 
-<figure class="etvrna-plate">
+<figure class="eternv-plate">
   <svg
-    class="etvrna-plate-svg"
+    class="eternv-plate-svg"
     viewBox="0 0 800 1000"
     role={decorative ? "presentation" : "img"}
     aria-hidden={decorative ? "true" : undefined}
     aria-label={label}
   >
     <rect width="800" height="1000" fill="#cfcbc3"></rect>
-    <rect width="800" height="1000" fill={`url(#etvrna-plate-wash-${uid})`} opacity="0.35"></rect>
+    <rect width="800" height="1000" fill={`url(#eternv-plate-wash-${uid})`} opacity="0.35"></rect>
     <defs>
-      <linearGradient id={`etvrna-plate-wash-${uid}`} x1="0" y1="0" x2="0" y2="1">
+      <linearGradient id={`eternv-plate-wash-${uid}`} x1="0" y1="0" x2="0" y2="1">
         <stop offset="0%" stop-color="#ddd9d1"></stop>
         <stop offset="100%" stop-color="#c2beb6"></stop>
       </linearGradient>
-      <filter id={`etvrna-drop-${uid}`} x="-20%" y="-10%" width="140%" height="140%">
+      <filter id={`eternv-drop-${uid}`} x="-20%" y="-10%" width="140%" height="140%">
         <feDropShadow dx="0" dy="18" stdDeviation="16" flood-color="#5c5850" flood-opacity="0.38"></feDropShadow>
       </filter>
     </defs>
 
     <ellipse cx="400" cy="868" rx="168" ry="22" fill="#8f8b84" opacity="0.28"></ellipse>
 
-    <g filter={`url(#etvrna-drop-${uid})`}>
+    <g filter={`url(#eternv-drop-${uid})`}>
       <path d="M400 118 C400 92 428 86 438 104" fill="none" stroke="#8a8680" stroke-width="7" stroke-linecap="round"></path>
       <path d="M292 168 L400 128 L508 168" fill="none" stroke="#9a958c" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"></path>
       <path d="M292 168 H508" fill="none" stroke="#b0aba3" stroke-width="3"></path>

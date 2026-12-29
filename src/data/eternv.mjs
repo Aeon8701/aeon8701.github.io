@@ -1,5 +1,5 @@
 /**
- * ETVRNA catalogue — example records only.
+ * ETERNV catalogue — example records only.
  *
  * There is no real product data yet. Every name, price, measurement, and
  * sentence in this file is a labelled example so the storefront can be
@@ -10,7 +10,7 @@
  * 2. Set `example: false` once the copy, price, and measurements are approved.
  * 3. Fill `name`, `price`, `description`, `facts`, accordion copy, colours,
  *    sizes, and `measurements` from the real garment.
- * 4. Point `images` at files under `public/etvrna/` (flat lays on a hanger).
+ * 4. Point `images` at files under `public/eternv/` (flat lays on a hanger).
  *    Leave `images` empty to keep the generated SVG plate.
  * 5. Set `checkoutUrl` to a Stripe Payment Link when one exists. Leave it
  *    empty and the buy control stays in the disabled “Coming soon” state.
@@ -22,11 +22,11 @@
  * unknown, keep the example wording or leave the field unused.
  */
 
-export const ETVRNA_NAME = "ETVRNA";
-export const ETVRNA_PATH = "/etvrna/";
-export const ETVRNA_LABEL = "An Open-Ground Society label";
+export const ETERNV_NAME = "ETERNV";
+export const ETERNV_PATH = "/eternv/";
+export const ETERNV_LABEL = "An Open-Ground Society label";
 
-/** While true, ETVRNA pages stay noindex and the shop shows an example notice. */
+/** While true, ETERNV pages stay noindex and the shop shows an example notice. */
 export const catalogueIsExample = true;
 
 export const exampleNotice =
@@ -240,7 +240,7 @@ export const products = [
 ];
 
 export function productPath(product) {
-  return `/etvrna/${product.id}/`;
+  return `/eternv/${product.id}/`;
 }
 
 export function getProduct(id) {
