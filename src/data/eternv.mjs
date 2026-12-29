@@ -140,11 +140,6 @@ export const products = [
         webp: "/eternv/la-perpetuv-eternv-sweater-05-model-back.webp",
         alt: "Back view of the model wearing the plain black crewneck sweatshirt and black leggings.",
       },
-      {
-        src: "/eternv/la-perpetuv-eternv-sweater-06-model-side.jpg",
-        webp: "/eternv/la-perpetuv-eternv-sweater-06-model-side.webp",
-        alt: "Side view of the model wearing the black crewneck sweatshirt and black leggings.",
-      },
     ],
     views: [],
     look: [],
