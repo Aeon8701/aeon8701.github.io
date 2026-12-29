@@ -98,10 +98,10 @@ const accordions = [
 
       <div class="eternv-panel">
         <h1>{product.name}</h1>
+        {product.summary && <p class="eternv-summary">{product.summary}</p>}
         {(product.price || product.priceNote) && (
           <p class="eternv-price">{product.price || product.priceNote}</p>
         )}
-        {product.summary && <p class="eternv-summary">{product.summary}</p>}
         {product.facts?.length > 0 && (
           <ul class="eternv-facts">
             {product.facts.map((fact) => <li>{fact}</li>)}
