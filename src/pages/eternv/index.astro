@@ -1,0 +1,63 @@
+---
+import Base from "../../layouts/Base.astro";
+import GarmentPlate from "../../components/eternv/GarmentPlate.astro";
+import {
+  ETERNV_AFFILIATION,
+  ETERNV_HOUSE,
+  ETERNV_LINE,
+  ETERNV_NAME,
+  ETERNV_PATH,
+  ETERNV_TITLE,
+  catalogueIsExample,
+  exampleNotice,
+  plateKind,
+  productPath,
+  products,
+} from "../../data/eternv.mjs";
+import { sitePath } from "../../data/site.mjs";
+import "@fontsource/cormorant-garamond/latin-300.css";
+import "@fontsource/cormorant-garamond/latin-400.css";
+import "../../styles/eternv.css";
+
+const title = ETERNV_TITLE;
+const description = ETERNV_LINE;
+---
+
+<Base
+  title={title}
+  description={description}
+  path={ETERNV_PATH}
+  indexed={!catalogueIsExample}
+  kind="eternv"
+  themeColor="#000000"
+>
+  <div class="eternv-wrap">
+    <header class="eternv-hero">
+      <p class="eternv-kicker">{ETERNV_HOUSE}</p>
+      <h1 translate="no">{ETERNV_NAME}</h1>
+      <p class="eternv-label">{ETERNV_LINE}</p>
+      <p class="eternv-house-line">{ETERNV_AFFILIATION}</p>
+      {catalogueIsExample && <p class="eternv-notice">{exampleNotice}</p>}
+    </header>
+
+    <ul class="eternv-grid">
+      {products.map((product) => (
+        <li>
+          <a class="eternv-card" href={sitePath(productPath(product))}>
+            {product.images?.[0] ? (
+              <figure class="eternv-plate">
+                <img src={sitePath(product.images[0].src)} alt={product.images[0].alt} />
+              </figure>
+            ) : (
+              <GarmentPlate kind={plateKind(product)} view="front" title={product.name} />
+            )}
+            <div class="eternv-card-meta">
+              <h2 class="eternv-card-name">{product.name}</h2>
+              <p class="eternv-card-price">{product.price}</p>
+            </div>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</Base>

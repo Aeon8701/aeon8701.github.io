@@ -1,0 +1,80 @@
+---
+const { product } = Astro.props;
+const top = product.diagram !== "bottom";
+---
+
+<section class="eternv-size-guide" id="size-guide" aria-labelledby="size-guide-heading">
+  <h2 id="size-guide-heading">Size guide</h2>
+  <p class="eternv-size-lead">Garment, laid flat.</p>
+
+  <div class="eternv-size-layout">
+    <figure class="eternv-diagram">
+      {top ? (
+        <svg viewBox="0 0 420 460" role="img" aria-label="Diagram of a top with chest, length, shoulder, and sleeve measurement lines.">
+          <rect width="420" height="460" fill="#0a0a0a"></rect>
+          <path d="M118 78 L168 52 L210 78 L252 52 L302 78 L328 128 L292 142 L278 112 L278 390 L142 390 L142 112 L128 142 L92 128 Z" fill="none" stroke="#c9c8ce" stroke-width="1.6"></path>
+          <path d="M176 62 C188 92 232 92 244 62" fill="none" stroke="#c9c8ce" stroke-width="1.6"></path>
+          <g stroke="#c4a36a" stroke-width="1.2" fill="none">
+            <path d="M142 168 H278"></path>
+            <path d="M142 162 V174 M278 162 V174"></path>
+            <path d="M210 78 V390"></path>
+            <path d="M204 78 H216 M204 390 H216"></path>
+            <path d="M168 52 H252"></path>
+            <path d="M168 46 V58 M252 46 V58"></path>
+            <path d="M278 112 L328 128"></path>
+            <path d="M274 106 L282 118 M324 122 L332 134"></path>
+          </g>
+          <g fill="#c4a36a" font-family="Cormorant Garamond, Garamond, Times New Roman, serif" font-size="16" letter-spacing="0.08em">
+            <text x="286" y="188">CHEST</text>
+            <text x="48" y="250">LENGTH</text>
+            <text x="168" y="36">SHOULDER</text>
+            <text x="318" y="108">SLEEVE</text>
+          </g>
+        </svg>
+      ) : (
+        <svg viewBox="0 0 420 460" role="img" aria-label="Diagram of a trouser with waist, hip, rise, and inseam measurement lines.">
+          <rect width="420" height="460" fill="#0a0a0a"></rect>
+          <path d="M140 70 H280 L292 112 H128 Z" fill="none" stroke="#c9c8ce" stroke-width="1.6"></path>
+          <path d="M128 112 H292 L268 400 H228 L210 210 L192 400 H152 Z" fill="none" stroke="#c9c8ce" stroke-width="1.6"></path>
+          <g stroke="#c4a36a" stroke-width="1.2" fill="none">
+            <path d="M140 86 H280"></path>
+            <path d="M140 80 V92 M280 80 V92"></path>
+            <path d="M128 150 H292"></path>
+            <path d="M128 144 V156 M292 144 V156"></path>
+            <path d="M210 86 V210"></path>
+            <path d="M204 86 H216 M204 210 H216"></path>
+            <path d="M192 210 V400"></path>
+            <path d="M186 210 H198 M186 400 H198"></path>
+          </g>
+          <g fill="#c4a36a" font-family="Cormorant Garamond, Garamond, Times New Roman, serif" font-size="16" letter-spacing="0.08em">
+            <text x="292" y="82">WAIST</text>
+            <text x="304" y="148">HIP</text>
+            <text x="218" y="168">RISE</text>
+            <text x="132" y="310">INSEAM</text>
+          </g>
+        </svg>
+      )}
+      <figcaption>Garment measurements.</figcaption>
+    </figure>
+
+    <div class="eternv-measure-wrap">
+      <table class="eternv-measure">
+        <caption>{product.measurements.note} {product.measurements.unit}.</caption>
+        <thead>
+          <tr>
+            {product.measurements.columns.map((column) => <th scope="col">{column}</th>)}
+          </tr>
+        </thead>
+        <tbody>
+          {product.measurements.rows.map((row) => (
+            <tr>
+              {row.map((cell, index) =>
+                index === 0 ? <th scope="row">{cell}</th> : <td>{cell}</td>
+              )}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
