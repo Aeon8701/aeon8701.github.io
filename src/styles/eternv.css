@@ -159,13 +159,6 @@ body[data-atmosphere="eternv"] main:not(:has(.society-home)) .eternv-hero h1 {
   font-size: 1.2rem;
 }
 
-.eternv-house-line {
-  margin: 0.7rem 0 0;
-  color: var(--eternv-muted);
-  font-size: 0.98rem;
-  letter-spacing: 0.08em;
-}
-
 .eternv-notice {
   margin: 1.4rem 0 0;
   max-width: 62ch;

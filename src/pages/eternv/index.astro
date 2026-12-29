@@ -2,7 +2,6 @@
 import Base from "../../layouts/Base.astro";
 import GarmentPlate from "../../components/eternv/GarmentPlate.astro";
 import {
-  ETERNV_AFFILIATION,
   ETERNV_HOUSE,
   ETERNV_LINE,
   ETERNV_NAME,
@@ -36,7 +35,6 @@ const description = ETERNV_LINE;
       <p class="eternv-kicker">{ETERNV_HOUSE}</p>
       <h1 translate="no">{ETERNV_NAME}</h1>
       <p class="eternv-label">{ETERNV_LINE}</p>
-      <p class="eternv-house-line">{ETERNV_AFFILIATION}</p>
       {catalogueIsExample && <p class="eternv-notice">{exampleNotice}</p>}
     </header>
 
