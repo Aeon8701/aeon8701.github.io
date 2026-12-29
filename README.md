@@ -65,7 +65,7 @@ After that, rebuild. The canonical URLs follow `SITE` and `BASE`.
 - `/writing` — the Open Ontology canonical statement and the public channels
 - `/about` — the supplied biography, pen-name note, and principal contributions
 - `/contact` — links only, no form
-- `/eternv` — House ETERNV. Modern Artifacts for the Eternal. The catalogue is driven by `src/data/eternv.mjs`. While `catalogueIsExample` is true, the pages stay noindex and the listed pieces are placeholders.
+- `/eternv` — House ETERNV. Modern Artifacts for the Eternal. The catalogue is driven by `src/data/eternv.mjs`. While `catalogueIsExample` is true, the pages stay noindex.
 
 Biographical copy is limited to facts that were supplied. Do not add credentials, quotations, or reviews. Where a field has no approved text, leave it off the page.
 

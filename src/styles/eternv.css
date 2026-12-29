@@ -193,10 +193,17 @@ body[data-atmosphere="eternv"] main:not(:has(.society-home)) .eternv-hero h1 {
 }
 
 .eternv-plate-svg,
+.eternv-plate picture,
 .eternv-plate img {
   display: block;
   width: 100%;
   height: auto;
+}
+
+.eternv-colour-name {
+  margin: 0;
+  color: var(--eternv-heading);
+  font-size: 1.15rem;
 }
 
 .eternv-card-meta {
@@ -637,6 +644,10 @@ body:has(dialog.eternv-overlay[open]) {
     grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
     align-items: start;
   }
+
+  .eternv-size-layout:not(:has(.eternv-measure-wrap)) {
+    grid-template-columns: minmax(0, 420px);
+  }
 }
 
 @media (min-width: 980px) {
@@ -646,6 +657,10 @@ body:has(dialog.eternv-overlay[open]) {
 
   .eternv-grid {
     grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .eternv-grid:has(> :only-child) {
+    grid-template-columns: minmax(0, 28rem);
   }
 
   .eternv-product {
