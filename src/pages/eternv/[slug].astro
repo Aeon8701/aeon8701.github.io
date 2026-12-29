@@ -156,11 +156,11 @@ const accordions = [
         ) : (
           <button class="eternv-buy" type="button" disabled>Coming soon</button>
         )}
-        <p class="eternv-buy-note">
-          {checkoutReady
-            ? "Checkout is hosted by Stripe. No card details are collected on this website."
-            : "Coming soon."}
-        </p>
+        {checkoutReady && (
+          <p class="eternv-buy-note">
+            Checkout is hosted by Stripe. No card details are collected on this website.
+          </p>
+        )}
 
         {accordions.length > 0 && (
         <div class="eternv-accordions">
