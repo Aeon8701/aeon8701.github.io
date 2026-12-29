@@ -9,7 +9,7 @@ body[data-atmosphere="eternv"] {
   --eternv-line-strong: #3d3d3d;
   --eternv-gold: #c4a36a;
   --eternv-gold-bright: #d4bc8a;
-  --eternv-plate: #d8d4cc;
+  --eternv-plate: #dcdcdc;
   --eternv-serif: "Cormorant Garamond", Garamond, "Times New Roman", serif;
   background: var(--eternv-ground);
   color: var(--eternv-ink);
@@ -189,12 +189,12 @@ body[data-atmosphere="eternv"] main:not(:has(.society-home)) .eternv-hero h1 {
 
 .eternv-plate {
   margin: 0;
-  background: #d8d4cc;
+  background: #dcdcdc;
   scroll-margin-top: 5.6rem;
 }
 
 .eternv-plate-flat {
-  background: #efefef;
+  background: #dcdcdc;
 }
 
 .eternv-plate-svg,
@@ -676,6 +676,7 @@ body:has(dialog.eternv-lightbox[open]) {
   max-height: 100vh;
   width: auto;
   height: auto;
+  background: #dcdcdc;
   cursor: zoom-in;
 }
 
@@ -855,6 +856,6 @@ body:has(dialog.eternv-lightbox[open]) {
   .eternv-overlay .eternv-plate-svg {
     max-height: 38vh;
     object-fit: contain;
-    background: #d8d4cc;
+    background: #dcdcdc;
   }
 }
