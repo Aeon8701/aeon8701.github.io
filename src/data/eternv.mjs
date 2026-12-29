@@ -58,12 +58,14 @@ export const products = [
       {
         src: "/eternv/perform-the-aporia-tee-01-front-flat.jpg",
         webp: "/eternv/perform-the-aporia-tee-01-front-flat.webp",
-        alt: "Black short-sleeve tee laid flat on white, front, with a rectangular print of APORIA in a purple-to-orange gradient above white contour lines of waves on black.",
+        flat: true,
+        alt: "Black short-sleeve tee laid flat on light grey, front, with a rectangular print of APORIA in a purple-to-orange gradient above white contour lines of waves on black.",
       },
       {
         src: "/eternv/perform-the-aporia-tee-02-back-flat.jpg",
         webp: "/eternv/perform-the-aporia-tee-02-back-flat.webp",
-        alt: "Black short-sleeve tee laid flat on white, plain back.",
+        flat: true,
+        alt: "Black short-sleeve tee laid flat on light grey, plain back.",
       },
       {
         src: "/eternv/perform-the-aporia-tee-03-model-front-full.jpg",
