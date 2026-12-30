@@ -23,6 +23,14 @@ export const ETERNV_HOUSE = "House ETERNV";
 export const ETERNV_LINE = "Modern Artifacts for the Eternal.";
 export const ETERNV_TITLE = "ETERNV — Modern Artifacts for the Eternal";
 
+/** Store categories that the current catalogue can actually fill. */
+export const ETERNV_COLLECTIONS = [
+  { id: "all", label: "All", path: "/eternv/", title: "Shop All" },
+  { id: "women", label: "Women", path: "/eternv/collections/women/", title: "Women" },
+  { id: "tees", label: "Tees", path: "/eternv/collections/tees/", title: "Tees" },
+  { id: "knitwear", label: "Knitwear", path: "/eternv/collections/knitwear/", title: "Knitwear" },
+];
+
 /** While true, ETERNV pages stay noindex. */
 export const catalogueIsExample = true;
 
@@ -41,6 +49,7 @@ export const products = [
     example: false,
     hidden: false,
     category: "tops",
+    collections: ["tees"],
     diagram: "top",
     price: "",
     priceNote: "Price to be announced",
@@ -99,6 +108,7 @@ export const products = [
     example: false,
     hidden: false,
     category: "tops",
+    collections: ["women", "knitwear"],
     diagram: "top",
     price: "$30",
     priceNote: "",
@@ -320,6 +330,25 @@ export const products = [
 
 export function listedProducts() {
   return products.filter((product) => !product.hidden);
+}
+
+export function collectionById(id) {
+  return ETERNV_COLLECTIONS.find((collection) => collection.id === id) ?? null;
+}
+
+export function productsInCollection(id = "all") {
+  const catalogue = listedProducts();
+  if (!id || id === "all") return catalogue;
+  return catalogue.filter((product) => (product.collections ?? []).includes(id));
+}
+
+export function priceValue(product) {
+  const match = String(product.price || "").match(/[\d.]+/);
+  return match ? Number(match[0]) : null;
+}
+
+export function relatedProducts(product) {
+  return listedProducts().filter((item) => item.id !== product.id);
 }
 
 export function productPath(product) {

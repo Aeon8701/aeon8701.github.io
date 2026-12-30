@@ -1,6 +1,7 @@
 ---
 import Base from "../../layouts/Base.astro";
 import GarmentPlate from "../../components/eternv/GarmentPlate.astro";
+import ProductCard from "../../components/eternv/ProductCard.astro";
 import SizeGuide from "../../components/eternv/SizeGuide.astro";
 import {
   ETERNV_LINE,
@@ -11,6 +12,7 @@ import {
   lookProducts,
   plateKind,
   productPath,
+  relatedProducts,
 } from "../../data/eternv.mjs";
 import { sitePath } from "../../data/site.mjs";
 import "@fontsource/cormorant-garamond/latin-300.css";
@@ -26,6 +28,7 @@ export function getStaticPaths() {
 
 const { product } = Astro.props;
 const companions = lookProducts(product);
+const related = relatedProducts(product);
 const kind = plateKind(product);
 const checkoutReady = Boolean(product.checkoutUrl);
 const title = `${product.name} — ${ETERNV_LINE.replace(/\.$/, "")}`;
@@ -201,6 +204,19 @@ const accordions = [
     )}
 
     <SizeGuide product={product} />
+
+    {related.length > 0 && (
+      <section class="eternv-related" aria-labelledby="related-heading">
+        <h2 id="related-heading">You may also like</h2>
+        <ul class="eternv-grid">
+          {related.map((item) => (
+            <li>
+              <ProductCard product={item} />
+            </li>
+          ))}
+        </ul>
+      </section>
+    )}
   </div>
 
   {product.images?.length > 0 && (

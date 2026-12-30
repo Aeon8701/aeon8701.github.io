@@ -1,12 +1,60 @@
 ---
-import { ETERNV_NAME, ETERNV_PATH } from "../../data/eternv.mjs";
+import { ETERNV_COLLECTIONS, ETERNV_LINE, ETERNV_NAME, ETERNV_PATH } from "../../data/eternv.mjs";
 import { sitePath } from "../../data/site.mjs";
+
+function bare(path) {
+  const value = String(path).split("#")[0];
+  if (value === "/") return "/";
+  return value.replace(/\/+$/, "") || "/";
+}
+
+const current = bare(Astro.url.pathname);
+
+function isCurrent(href) {
+  return bare(sitePath(href)) === current;
+}
 ---
 
+<div class="eternv-announcement">
+  <p>{ETERNV_LINE}</p>
+</div>
 <header class="site-header eternv-header">
-  <div class="wrap header-bar eternv-header-bar">
+  <div class="eternv-header-bar">
+    <button class="eternv-menu-toggle" type="button" aria-expanded="false" aria-controls="eternv-nav">
+      <span class="vh">Menu</span>
+      <svg viewBox="0 0 24 16" aria-hidden="true">
+        <path d="M1 1.5h22M1 8h22M1 14.5h22"></path>
+      </svg>
+    </button>
+    <nav class="eternv-nav" id="eternv-nav" aria-label="Shop">
+      {ETERNV_COLLECTIONS.map((collection) => (
+        <a href={sitePath(collection.path)} aria-current={isCurrent(collection.path) ? "page" : undefined}>
+          {collection.label}
+        </a>
+      ))}
+    </nav>
     <a class="wordmark eternv-wordmark" href={sitePath(ETERNV_PATH)} translate="no">
       <span>{ETERNV_NAME}</span>
     </a>
+    <div class="eternv-header-end" aria-hidden="true"></div>
   </div>
 </header>
+<script>
+  const button = document.querySelector(".eternv-menu-toggle");
+  const menu = document.getElementById("eternv-nav");
+  if (button && menu) {
+    function setOpen(open) {
+      button.setAttribute("aria-expanded", open ? "true" : "false");
+      menu.classList.toggle("is-open", open);
+    }
+    button.addEventListener("click", () => {
+      setOpen(button.getAttribute("aria-expanded") !== "true");
+    });
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && button.getAttribute("aria-expanded") === "true") {
+        setOpen(false);
+        button.focus();
+      }
+    });
+  }
+</script>
