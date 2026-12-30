@@ -11,6 +11,8 @@ import "@fontsource/ibm-plex-mono/latin-500.css";
 import Hall from "../components/Hall.astro";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
+import EternvHeader from "../components/eternv/Header.astro";
+import EternvFooter from "../components/eternv/Footer.astro";
 import { absoluteUrl, buildGraph, jsonLd, profiles, PERSON_NAME, SITE_NAME, sitePath } from "../data/site.mjs";
 
 interface Props {
@@ -49,6 +51,7 @@ const atmosphere = {
   eternv: "eternv",
   page: "philosophy",
 }[kind] || "philosophy";
+const storefront = kind === "eternv";
 const canonical = absoluteUrl(path);
 const graph = indexed ? jsonLd(buildGraph({ path, title, description, kind, book, image })) : "";
 const imageUrl = image ? absoluteUrl(image.contentUrl) : "";
@@ -100,13 +103,13 @@ const imageUrl = image ? absoluteUrl(image.contentUrl) : "";
   </head>
   <body data-atmosphere={atmosphere}>
     <a class="skip" href="#content">Skip to content</a>
-    <Hall />
+    {!storefront && <Hall />}
     <div class="site">
-      <Header />
+      {storefront ? <EternvHeader /> : <Header />}
       <main id="content" tabindex="-1">
         <slot />
       </main>
-      <Footer />
+      {storefront ? <EternvFooter /> : <Footer />}
     </div>
   </body>
 </html>
