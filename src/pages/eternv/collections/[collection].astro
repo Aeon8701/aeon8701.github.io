@@ -1,0 +1,41 @@
+---
+import Base from "../../../layouts/Base.astro";
+import CollectionGrid from "../../../components/eternv/CollectionGrid.astro";
+import {
+  ETERNV_COLLECTIONS,
+  ETERNV_LINE,
+  ETERNV_NAME,
+  catalogueIsExample,
+  collectionById,
+  productsInCollection,
+} from "../../../data/eternv.mjs";
+import "@fontsource/cormorant-garamond/latin-300.css";
+import "@fontsource/cormorant-garamond/latin-400.css";
+import "../../../styles/eternv.css";
+
+export function getStaticPaths() {
+  return ETERNV_COLLECTIONS.filter((collection) => collection.id !== "all").map((collection) => ({
+    params: { collection: collection.id },
+  }));
+}
+
+const collection = collectionById(Astro.params.collection);
+if (!collection) {
+  throw new Error(`Unknown ETERNV collection: ${Astro.params.collection}`);
+}
+const catalogue = productsInCollection(collection.id);
+const title = `${collection.title} — ${ETERNV_NAME}`;
+---
+
+<Base
+  title={title}
+  description={`${collection.title}. ${ETERNV_LINE}`}
+  path={collection.path}
+  indexed={!catalogueIsExample}
+  kind="eternv"
+  themeColor="#000000"
+>
+  <div class="eternv-wrap eternv-collection-page">
+    <CollectionGrid products={catalogue} heading={collection.title} collectionId={collection.id} />
+  </div>
+</Base>

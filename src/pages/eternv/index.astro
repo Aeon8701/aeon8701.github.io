@@ -1,6 +1,6 @@
 ---
 import Base from "../../layouts/Base.astro";
-import GarmentPlate from "../../components/eternv/GarmentPlate.astro";
+import CollectionGrid from "../../components/eternv/CollectionGrid.astro";
 import {
   ETERNV_HOUSE,
   ETERNV_LINE,
@@ -9,7 +9,6 @@ import {
   ETERNV_TITLE,
   catalogueIsExample,
   listedProducts,
-  plateKind,
   productPath,
 } from "../../data/eternv.mjs";
 import { sitePath } from "../../data/site.mjs";
@@ -30,36 +29,35 @@ const catalogue = listedProducts();
   kind="eternv"
   themeColor="#000000"
 >
-  <div class="eternv-wrap">
-    <header class="eternv-hero">
+  <section class="eternv-hero eternv-hero-home">
+    <div class="eternv-wrap">
       <p class="eternv-kicker">{ETERNV_HOUSE}</p>
       <h1 translate="no">{ETERNV_NAME}</h1>
       <p class="eternv-label">{ETERNV_LINE}</p>
-    </header>
+      <p class="eternv-hero-actions">
+        <a class="eternv-hero-link" href="#collection">Shop all</a>
+      </p>
+    </div>
+  </section>
 
-    <ul class="eternv-grid">
-      {catalogue.map((product) => (
-        <li>
-          <a class="eternv-card" href={sitePath(productPath(product))}>
-            {product.images?.[0] ? (
-              <figure class="eternv-plate">
-                <picture>
-                  {product.images[0].webp && <source srcset={sitePath(product.images[0].webp)} type="image/webp" />}
-                  <img src={sitePath(product.images[0].src)} alt={product.images[0].alt} />
-                </picture>
-              </figure>
-            ) : (
-              <GarmentPlate kind={plateKind(product)} view="front" title={product.name} />
-            )}
-            <div class="eternv-card-meta">
-              <h2 class="eternv-card-name">{product.name}</h2>
-              {(product.price || product.priceNote) && (
-                <p class="eternv-card-price">{product.price || product.priceNote}</p>
-              )}
-            </div>
-          </a>
-        </li>
-      ))}
-    </ul>
+  <section class="eternv-editorial" aria-label="Current pieces">
+    {catalogue.map((product) => (
+      <a class="eternv-editorial-card" href={sitePath(productPath(product))}>
+        {product.images?.[0] && (
+          <picture>
+            {product.images[0].webp && <source srcset={sitePath(product.images[0].webp)} type="image/webp" />}
+            <img src={sitePath(product.images[0].src)} alt={product.images[0].alt} />
+          </picture>
+        )}
+        <span class="eternv-editorial-copy">
+          <span class="eternv-editorial-name">{product.name}</span>
+          <span class="eternv-card-price">{product.price || product.priceNote}</span>
+        </span>
+      </a>
+    ))}
+  </section>
+
+  <div class="eternv-wrap">
+    <CollectionGrid products={catalogue} heading="Shop All" collectionId="all" headingLevel="h2" />
   </div>
 </Base>

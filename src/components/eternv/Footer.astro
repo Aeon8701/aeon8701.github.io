@@ -1,9 +1,22 @@
 ---
+import { ETERNV_COLLECTIONS, ETERNV_LINE, ETERNV_NAME } from "../../data/eternv.mjs";
 import { SITE_NAME, sitePath } from "../../data/site.mjs";
 ---
 
 <footer class="site-footer eternv-footer">
-  <div class="wrap">
+  <div class="eternv-footer-grid">
+    <div>
+      <p class="eternv-footer-name" translate="no">{ETERNV_NAME}</p>
+      <p class="eternv-footer-line">{ETERNV_LINE}</p>
+    </div>
+    <nav aria-label="Shop">
+      <p class="eternv-footer-label">Shop</p>
+      <ul class="eternv-footer-links">
+        {ETERNV_COLLECTIONS.map((collection) => (
+          <li><a href={sitePath(collection.path)}>{collection.label}</a></li>
+        ))}
+      </ul>
+    </nav>
     <p class="eternv-society">
       <a href={sitePath("/")}>{SITE_NAME}</a>
     </p>

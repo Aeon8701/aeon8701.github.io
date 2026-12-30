@@ -1,0 +1,63 @@
+---
+import ProductCard from "./ProductCard.astro";
+
+const { products, heading, collectionId = "all", headingLevel = "h1" } = Astro.props;
+const Heading = headingLevel;
+const count = products.length;
+---
+
+<section class="eternv-collection" id="collection" aria-labelledby="collection-heading">
+  <div class="eternv-toolbar">
+    <div>
+      <Heading id="collection-heading" class="eternv-collection-title">{heading}</Heading>
+      <p class="eternv-collection-count">{count} {count === 1 ? "piece" : "pieces"}</p>
+    </div>
+    {count > 1 && (
+      <label class="eternv-sort">
+        <span>Sort</span>
+        <select data-eternv-sort>
+          <option value="featured">Featured</option>
+          <option value="price-asc">Price, low to high</option>
+          <option value="price-desc">Price, high to low</option>
+        </select>
+      </label>
+    )}
+  </div>
+
+  {count > 0 ? (
+    <ul class="eternv-grid" data-eternv-grid data-collection={collectionId}>
+      {products.map((product, index) => (
+        <li data-featured={index}>
+          <ProductCard product={product} />
+        </li>
+      ))}
+    </ul>
+  ) : (
+    <p class="eternv-empty">No pieces in this view.</p>
+  )}
+</section>
+
+<script>
+  const grid = document.querySelector("[data-eternv-grid]");
+  const sort = document.querySelector("[data-eternv-sort]");
+  if (grid && sort) {
+    const items = [...grid.children];
+    sort.addEventListener("change", () => {
+      const mode = sort.value;
+      const ranked = [...items].sort((a, b) => {
+        if (mode === "featured") {
+          return Number(a.getAttribute("data-featured")) - Number(b.getAttribute("data-featured"));
+        }
+        const priceA = a.querySelector("[data-price]")?.getAttribute("data-price");
+        const priceB = b.querySelector("[data-price]")?.getAttribute("data-price");
+        const valueA = priceA === "" || priceA == null ? null : Number(priceA);
+        const valueB = priceB === "" || priceB == null ? null : Number(priceB);
+        if (valueA == null && valueB == null) return 0;
+        if (valueA == null) return 1;
+        if (valueB == null) return -1;
+        return mode === "price-desc" ? valueB - valueA : valueA - valueB;
+      });
+      for (const item of ranked) grid.append(item);
+    });
+  }
+</script>

@@ -1,0 +1,40 @@
+---
+import GarmentPlate from "./GarmentPlate.astro";
+import { plateKind, priceValue, productPath } from "../../data/eternv.mjs";
+import { sitePath } from "../../data/site.mjs";
+
+const { product } = Astro.props;
+const primary = product.images?.[0];
+const alternate = product.images?.[1];
+const price = product.price || product.priceNote;
+const sortPrice = priceValue(product);
+---
+
+<a
+  class="eternv-card"
+  href={sitePath(productPath(product))}
+  data-price={sortPrice ?? ""}
+  data-order={product.id}
+>
+  {primary ? (
+    <figure class="eternv-plate eternv-card-media">
+      <picture class="eternv-card-primary">
+        {primary.webp && <source srcset={sitePath(primary.webp)} type="image/webp" />}
+        <img src={sitePath(primary.src)} alt={primary.alt} />
+      </picture>
+      {alternate && (
+        <picture class="eternv-card-alternate">
+          {alternate.webp && <source srcset={sitePath(alternate.webp)} type="image/webp" />}
+          <img src={sitePath(alternate.src)} alt="" />
+        </picture>
+      )}
+    </figure>
+  ) : (
+    <GarmentPlate kind={plateKind(product)} view="front" title={product.name} />
+  )}
+  <div class="eternv-card-meta">
+    <h2 class="eternv-card-name">{product.name}</h2>
+    {price && <p class="eternv-card-price">{price}</p>}
+    {product.colour && <p class="eternv-card-colour">{product.colour}</p>}
+  </div>
+</a>
