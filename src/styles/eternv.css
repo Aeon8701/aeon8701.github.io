@@ -28,45 +28,42 @@ body[data-atmosphere="eternv"] :is(
 }
 
 body[data-atmosphere="eternv"] .wordmark,
-body[data-atmosphere="eternv"] .nav a,
-body[data-atmosphere="eternv"] .footer-name,
-body[data-atmosphere="eternv"] .footer-links a,
+body[data-atmosphere="eternv"] .eternv-society a,
 body[data-atmosphere="eternv"] .skip {
   font-family: var(--eternv-serif);
   font-weight: 400;
 }
 
-body[data-atmosphere="eternv"] .nav a,
-body[data-atmosphere="eternv"] .footer-links a {
-  font-variant-caps: all-small-caps;
-  font-size: 1.12rem;
-  letter-spacing: 0.16em;
-  text-transform: none;
-  color: var(--eternv-ink);
-}
-
-body[data-atmosphere="eternv"] .nav a:hover,
-body[data-atmosphere="eternv"] .nav a:focus-visible,
-body[data-atmosphere="eternv"] .nav a[aria-current="page"],
-body[data-atmosphere="eternv"] .nav a:nth-child(n):is(:hover, :focus-visible, [aria-current="page"]),
-body[data-atmosphere="eternv"] .footer-links a:hover,
-body[data-atmosphere="eternv"] .footer-links a:focus-visible {
-  color: var(--eternv-gold);
-}
-
-body[data-atmosphere="eternv"] .wordmark,
-body[data-atmosphere="eternv"] .footer-name {
+body[data-atmosphere="eternv"] .wordmark {
   color: var(--eternv-heading);
   letter-spacing: 0.18em;
   text-transform: uppercase;
   font-size: 1.05rem;
 }
 
-body[data-atmosphere="eternv"] .wordmark .mark circle,
-body[data-atmosphere="eternv"] .wordmark .mark circle:nth-child(1),
-body[data-atmosphere="eternv"] .wordmark .mark circle:nth-child(2),
-body[data-atmosphere="eternv"] .wordmark .mark circle:nth-child(3) {
-  stroke: var(--eternv-heading);
+body[data-atmosphere="eternv"] .eternv-header-bar {
+  justify-content: flex-start;
+}
+
+body[data-atmosphere="eternv"] .eternv-society {
+  margin: 0;
+}
+
+body[data-atmosphere="eternv"] .eternv-society a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--eternv-muted);
+  font-variant-caps: all-small-caps;
+  font-size: 0.98rem;
+  letter-spacing: 0.14em;
+  text-transform: none;
+  text-decoration: none;
+}
+
+body[data-atmosphere="eternv"] .eternv-society a:hover,
+body[data-atmosphere="eternv"] .eternv-society a:focus-visible {
+  color: var(--eternv-gold);
 }
 
 body[data-atmosphere="eternv"] h1,
@@ -102,6 +99,7 @@ body[data-atmosphere="eternv"] .site-header {
 
 body[data-atmosphere="eternv"] .site-footer {
   margin-top: 5rem;
+  padding-block: 1.15rem 1.4rem;
   border-top: 1px solid color-mix(in srgb, var(--eternv-gold) 42%, #000000);
   border-image: none;
 }
@@ -836,14 +834,8 @@ body:has(dialog.eternv-lightbox[open]) {
 
 @media (max-width: 720px) {
   body[data-atmosphere="eternv"] .wordmark {
-    letter-spacing: 0.06em;
-    font-size: 0.92rem;
-    max-width: calc(100% - 3.2rem);
-  }
-
-  body[data-atmosphere="eternv"] .wordmark span {
-    overflow: hidden;
-    text-overflow: ellipsis;
+    letter-spacing: 0.12em;
+    font-size: 0.98rem;
   }
 }
 
