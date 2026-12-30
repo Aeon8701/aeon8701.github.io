@@ -45,7 +45,7 @@ const exampleSummary = "Placeholder.";
 export const products = [
   {
     id: "aporia-performed-tee",
-    name: "ETERNV. Aporia Performed Tee",
+    name: "Aporia Performed Tee",
     example: false,
     hidden: false,
     category: "tops",
@@ -104,7 +104,7 @@ export const products = [
   },
   {
     id: "la-perpetuv-eternv-sweater",
-    name: "ETERNV. Women's La Perpetuv Eternv Sweater",
+    name: "Women's La Perpetuv Eternv Sweater",
     example: false,
     hidden: false,
     category: "tops",
