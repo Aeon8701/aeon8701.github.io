@@ -1698,7 +1698,57 @@ body[data-atmosphere="atlas"] .commentary { background: var(--surface); }
 .chip[data-corpus-affiliation="Perpetualism"] { --chip-accent: var(--rose); }
 .chip[aria-pressed="true"] { background: var(--chip-accent, var(--ink)); color: #121216; border-color: var(--chip-accent, var(--ink)); }
 .chip:hover:not([aria-pressed="true"]) { background: var(--surface); }
+.corpus-label[data-label="Ontology"],
+.corpus-row[data-primary-label="Ontology"] { --label-color: var(--champagne); --entry-accent: var(--champagne); }
+.corpus-label[data-label="Epistemology"],
+.corpus-row[data-primary-label="Epistemology"] { --label-color: var(--lavender); --entry-accent: var(--lavender); }
+.corpus-label[data-label="Physics"],
+.corpus-row[data-primary-label="Physics"] { --label-color: var(--mint); --entry-accent: var(--mint); }
+.corpus-label[data-label="Consciousness"],
+.corpus-row[data-primary-label="Consciousness"] { --label-color: var(--mauve); --entry-accent: var(--mauve); }
+.corpus-label[data-label="Ethics"],
+.corpus-label[data-label="Human Orientation"],
+.corpus-row[data-primary-label="Ethics"],
+.corpus-row[data-primary-label="Human Orientation"] { --label-color: var(--rose); --entry-accent: var(--rose); }
+.corpus-label[data-label="Language"],
+.corpus-row[data-primary-label="Language"] { --label-color: var(--lavender); --entry-accent: var(--lavender); }
+.corpus-label[data-label="Social Philosophy"],
+.corpus-label[data-label="Race"],
+.corpus-row[data-primary-label="Social Philosophy"],
+.corpus-row[data-primary-label="Race"] { --label-color: var(--rose); --entry-accent: var(--rose); }
+.corpus-label[data-label="Religion"],
+.corpus-row[data-primary-label="Religion"] { --label-color: var(--champagne); --entry-accent: var(--champagne); }
+.corpus-label[data-label="Political Economy"],
+.corpus-label[data-label="Methodology"],
+.corpus-row[data-primary-label="Political Economy"],
+.corpus-row[data-primary-label="Methodology"] { --label-color: var(--mint); --entry-accent: var(--mint); }
+.corpus-label[data-label="Phainology"],
+.corpus-row[data-primary-label="Phainology"] { --label-color: var(--lavender); --entry-accent: var(--lavender); }
+.corpus-label[data-label="Perpetualism"],
+.corpus-row[data-primary-label="Perpetualism"] { --label-color: var(--rose); --entry-accent: var(--rose); }
+.corpus-label[data-label="Foundational articulation"],
+.corpus-label[data-label="Research paper"],
+.corpus-label[data-label="Methodological paper"],
+.corpus-label[data-label="Critical interrogation"],
+.corpus-label[data-label="Applied investigation"],
+.corpus-label[data-label="Addendum"],
+.corpus-label[data-label="Essay"],
+.corpus-label[data-label="Literary work"],
+.corpus-row[data-primary-label="Foundational articulation"],
+.corpus-row[data-primary-label="Research paper"],
+.corpus-row[data-primary-label="Methodological paper"],
+.corpus-row[data-primary-label="Critical interrogation"],
+.corpus-row[data-primary-label="Applied investigation"],
+.corpus-row[data-primary-label="Addendum"],
+.corpus-row[data-primary-label="Essay"],
+.corpus-row[data-primary-label="Literary work"] { --label-color: var(--ink); --entry-accent: var(--ink); }
+.corpus-label { color: var(--label-color, var(--ink)); }
+.descriptor-sep { color: var(--muted); }
 .corpus-row .descriptor { color: var(--ink-soft); }
+.corpus-row {
+  border-inline-start: 2px solid color-mix(in srgb, var(--entry-accent, var(--line)) 72%, transparent);
+  padding-inline-start: 0.85rem;
+}
 .corpus-row .publication-type { color: var(--champagne); }
 .corpus-row summary:hover .index-title, .corpus-row summary:focus-visible .index-title { color: var(--accent-secondary); }
 .corpus-panel a { color: var(--accent-secondary); }

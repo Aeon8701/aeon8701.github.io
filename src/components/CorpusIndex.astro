@@ -17,6 +17,10 @@ const previewEntries = HOMEPAGE_CORPUS_TITLES.map((title) => {
   return entry;
 });
 const displayedEntries = preview ? previewEntries : entries;
+
+function entryLabels(entry) {
+  return [...(entry.domains.length ? entry.domains : [entry.type]), ...entry.affiliations];
+}
 ---
 
 <section
@@ -90,7 +94,9 @@ const displayedEntries = preview ? previewEntries : entries;
   <p class="corpus-count" data-corpus-count aria-live="polite">{preview ? `${displayedEntries.length} of ${entries.length} entries` : `${entries.length} entries`}</p>
   <div class="corpus-list">
     {
-      displayedEntries.map((entry) => (
+      displayedEntries.map((entry) => {
+        const labels = entryLabels(entry);
+        return (
         <details
           class="corpus-row"
           data-corpus-row
@@ -101,14 +107,19 @@ const displayedEntries = preview ? previewEntries : entries;
           data-domains={entry.domains.join("|")}
           data-type={entry.type}
           data-affiliations={entry.affiliations.join("|")}
+          data-primary-label={labels[0] || ""}
           data-search={`${entry.title} ${entry.subtitle} ${entry.domains.join(" ")} ${entry.affiliations.join(" ")} ${entry.type} ${entry.venue}`.toLowerCase()}
         >
           <summary>
             <span class="corpus-main">
               <span class="index-title" translate="no">{entry.title}</span>
               <span class="descriptor">
-                {entry.domains.length ? entry.domains.join(" · ") : entry.type}
-                {entry.affiliations.length ? ` · ${entry.affiliations.join(" · ")}` : ""}
+                {labels.map((label, index) => (
+                  <>
+                    {index > 0 ? <span class="descriptor-sep"> · </span> : null}
+                    <span class="corpus-label" data-label={label}>{label}</span>
+                  </>
+                ))}
               </span>
             </span>
             <span class="accordion-toggle" aria-hidden="true"></span>
@@ -119,12 +130,13 @@ const displayedEntries = preview ? previewEntries : entries;
               {entry.venue}
               {` · ${entry.date}`}
               {entry.dateNote ? ` · ${entry.dateNote}` : ""}
-              {entry.domains.length ? ` · ${entry.type}` : ""}
+              {entry.domains.length ? <> · <span class="corpus-label" data-label={entry.type}>{entry.type}</span></> : ""}
             </p>
             <p><a href={entry.url}>Read →</a></p>
           </div>
         </details>
-      ))
+        );
+      })
     }
   </div>
   <p class="corpus-empty" data-corpus-empty hidden>No entries match this search.</p>
