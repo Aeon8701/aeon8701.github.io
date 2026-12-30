@@ -184,6 +184,12 @@ export const products = [
         alt: "Black short-sleeve tee laid flat on white, front, with a collage print of a woman's face, butterflies, red triangles, and stacked letters reading THE OPEN GROUND SOCIETY.",
       },
       {
+        src: "/eternv/the-open-ground-society-tee-05-back-flat.jpg",
+        webp: "/eternv/the-open-ground-society-tee-05-back-flat.webp",
+        flat: true,
+        alt: "Black short-sleeve tee laid flat on white, plain back.",
+      },
+      {
         src: "/eternv/the-open-ground-society-tee-02-model-front.jpg",
         webp: "/eternv/the-open-ground-society-tee-02-model-front.webp",
         alt: "Model facing forward in the black Open-Ground Society tee with the collage print, wearing black leggings, against a white background.",
@@ -197,12 +203,6 @@ export const products = [
         src: "/eternv/the-open-ground-society-tee-04-model-back.jpg",
         webp: "/eternv/the-open-ground-society-tee-04-model-back.webp",
         alt: "Back view of the model wearing the plain black tee and black leggings.",
-      },
-      {
-        src: "/eternv/the-open-ground-society-tee-05-back-flat.jpg",
-        webp: "/eternv/the-open-ground-society-tee-05-back-flat.webp",
-        flat: true,
-        alt: "Black short-sleeve tee laid flat on white, plain back.",
       },
     ],
     views: [],
