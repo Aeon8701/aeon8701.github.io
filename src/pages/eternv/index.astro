@@ -19,8 +19,8 @@ const title = ETERNV_TITLE;
 const description = ETERNV_LINE;
 const catalogue = listedProducts();
 
-function flatFront(product) {
-  return product.images?.find((image) => image.flat) ?? product.images?.[0] ?? null;
+function stripImage(product) {
+  return product.strip ?? product.images?.find((image) => image.flat) ?? product.images?.[0] ?? null;
 }
 ---
 
@@ -46,7 +46,7 @@ function flatFront(product) {
   <section class="eternv-strip" id="pieces" aria-label="Current pieces">
     <ul class="eternv-strip-list">
       {catalogue.map((product) => {
-        const image = flatFront(product);
+        const image = stripImage(product);
         const price = product.price || product.priceNote;
         return (
           <li>
