@@ -162,7 +162,7 @@ export const products = [
     example: false,
     hidden: false,
     category: "tops",
-    collections: ["women", "tees"],
+    collections: ["tees"],
     diagram: "top",
     price: "$25",
     priceNote: "",

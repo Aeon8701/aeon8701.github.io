@@ -273,37 +273,57 @@ body[data-atmosphere="eternv"] main:not(:has(.society-home)) .page-intro h1:not(
   color: var(--eternv-gold);
 }
 
-.eternv-editorial {
-  display: grid;
-  grid-template-columns: 1fr;
+.eternv-strip {
+  background: #ffffff;
+  color: #111111;
 }
 
-.eternv-editorial-card {
-  position: relative;
+.eternv-strip-list {
+  display: flex;
+  gap: 1rem;
+  margin: 0;
+  padding: 1.4rem 1rem 1.6rem;
+  list-style: none;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+}
+
+.eternv-strip-list > li {
+  flex: 0 0 min(78vw, 22rem);
+  scroll-snap-align: start;
+}
+
+.eternv-strip-card {
   display: block;
-  color: inherit;
+  color: #111111;
   text-decoration: none;
-  background: #111;
 }
 
-.eternv-editorial-card img,
-.eternv-editorial-card picture {
+.eternv-strip-card picture,
+.eternv-strip-card img {
   display: block;
   width: 100%;
   height: auto;
+  background: #ffffff;
 }
 
-.eternv-editorial-copy {
+.eternv-strip-copy {
   display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 0.4rem 1rem;
-  padding: 0.9rem 1.1rem 1.1rem;
+  flex-direction: column;
+  gap: 0.15rem;
+  padding: 0.85rem 0.15rem 0;
 }
 
-.eternv-editorial-name {
-  color: var(--eternv-heading);
-  font-size: 1.25rem;
+.eternv-strip-name,
+.eternv-strip-price {
+  color: #111111;
+  font-size: 1.2rem;
+}
+
+.eternv-strip-card:hover .eternv-strip-name,
+.eternv-strip-card:focus-visible .eternv-strip-name {
+  color: #6f5424;
 }
 
 .eternv-collection-page {
@@ -1012,8 +1032,18 @@ body:has(dialog.eternv-lightbox[open]) {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .eternv-editorial {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+  .eternv-strip-list {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.4rem 1.6rem;
+    width: min(1320px, calc(100% - 96px));
+    margin: 0 auto;
+    padding: 2rem 0 2.2rem;
+    overflow: visible;
+  }
+
+  .eternv-strip-list > li {
+    flex: none;
   }
 
   .eternv-footer-grid {

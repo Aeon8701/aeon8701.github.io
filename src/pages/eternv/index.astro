@@ -1,6 +1,5 @@
 ---
 import Base from "../../layouts/Base.astro";
-import CollectionGrid from "../../components/eternv/CollectionGrid.astro";
 import {
   ETERNV_HOUSE,
   ETERNV_LINE,
@@ -19,6 +18,10 @@ import "../../styles/eternv.css";
 const title = ETERNV_TITLE;
 const description = ETERNV_LINE;
 const catalogue = listedProducts();
+
+function flatFront(product) {
+  return product.images?.find((image) => image.flat) ?? product.images?.[0] ?? null;
+}
 ---
 
 <Base
@@ -35,29 +38,33 @@ const catalogue = listedProducts();
       <h1 translate="no">{ETERNV_NAME}</h1>
       <p class="eternv-label">{ETERNV_LINE}</p>
       <p class="eternv-hero-actions">
-        <a class="eternv-hero-link" href="#collection">Shop all</a>
+        <a class="eternv-hero-link" href="#pieces">Shop all</a>
       </p>
     </div>
   </section>
 
-  <section class="eternv-editorial" aria-label="Current pieces">
-    {catalogue.map((product) => (
-      <a class="eternv-editorial-card" href={sitePath(productPath(product))}>
-        {product.images?.[0] && (
-          <picture>
-            {product.images[0].webp && <source srcset={sitePath(product.images[0].webp)} type="image/webp" />}
-            <img src={sitePath(product.images[0].src)} alt={product.images[0].alt} />
-          </picture>
-        )}
-        <span class="eternv-editorial-copy">
-          <span class="eternv-editorial-name">{product.name}</span>
-          <span class="eternv-card-price">{product.price || product.priceNote}</span>
-        </span>
-      </a>
-    ))}
+  <section class="eternv-strip" id="pieces" aria-label="Current pieces">
+    <ul class="eternv-strip-list">
+      {catalogue.map((product) => {
+        const image = flatFront(product);
+        const price = product.price || product.priceNote;
+        return (
+          <li>
+            <a class="eternv-strip-card" href={sitePath(productPath(product))}>
+              {image && (
+                <picture>
+                  {image.webp && <source srcset={sitePath(image.webp)} type="image/webp" />}
+                  <img src={sitePath(image.src)} alt={image.alt} />
+                </picture>
+              )}
+              <span class="eternv-strip-copy">
+                <span class="eternv-strip-name">{product.name}</span>
+                {price && <span class="eternv-strip-price">{price}</span>}
+              </span>
+            </a>
+          </li>
+        );
+      })}
+    </ul>
   </section>
-
-  <div class="eternv-wrap">
-    <CollectionGrid products={catalogue} heading="Shop All" collectionId="all" headingLevel="h2" />
-  </div>
 </Base>
