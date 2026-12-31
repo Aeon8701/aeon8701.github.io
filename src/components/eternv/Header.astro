@@ -20,40 +20,80 @@ function isCurrent(href) {
 </div>
 <header class="site-header eternv-header">
   <div class="eternv-header-bar">
-    <button class="eternv-menu-toggle" type="button" aria-expanded="false" aria-controls="eternv-nav">
+    <button
+      class="eternv-menu-toggle"
+      type="button"
+      aria-expanded="false"
+      aria-controls="eternv-drawer"
+      aria-haspopup="dialog"
+    >
       <span class="vh">Menu</span>
       <svg viewBox="0 0 24 16" aria-hidden="true">
         <path d="M1 1.5h22M1 8h22M1 14.5h22"></path>
       </svg>
     </button>
-    <nav class="eternv-nav" id="eternv-nav" aria-label="Shop">
-      {ETERNV_COLLECTIONS.map((collection) => (
-        <a href={sitePath(collection.path)} aria-current={isCurrent(collection.path) ? "page" : undefined}>
-          {collection.label}
-        </a>
-      ))}
-    </nav>
     <a class="wordmark eternv-wordmark" href={sitePath(ETERNV_PATH)} translate="no">
       <span>{ETERNV_NAME}</span>
     </a>
     <div class="eternv-header-end" aria-hidden="true"></div>
   </div>
 </header>
+<dialog class="eternv-drawer" id="eternv-drawer" aria-labelledby="eternv-drawer-title">
+  <div class="eternv-drawer-bar">
+    <p class="eternv-drawer-title" id="eternv-drawer-title">Shop</p>
+    <button class="eternv-drawer-close" type="button">
+      <span class="vh">Close</span>
+      <svg viewBox="0 0 16 16" aria-hidden="true">
+        <path d="M2 2l12 12M14 2L2 14"></path>
+      </svg>
+    </button>
+  </div>
+  <nav class="eternv-nav" id="eternv-nav" aria-label="Shop">
+    {ETERNV_COLLECTIONS.map((collection) => (
+      <a href={sitePath(collection.path)} aria-current={isCurrent(collection.path) ? "page" : undefined}>
+        {collection.label}
+      </a>
+    ))}
+  </nav>
+</dialog>
 <script>
   const button = document.querySelector(".eternv-menu-toggle");
-  const menu = document.getElementById("eternv-nav");
-  if (button && menu) {
+  const drawer = document.getElementById("eternv-drawer");
+  const closeButton = document.querySelector(".eternv-drawer-close");
+  if (button && drawer instanceof HTMLDialogElement) {
     function setOpen(open) {
       button.setAttribute("aria-expanded", open ? "true" : "false");
-      menu.classList.toggle("is-open", open);
+      if (open) {
+        if (!drawer.open) drawer.showModal();
+        closeButton?.focus();
+      } else if (drawer.open) {
+        drawer.close();
+      }
     }
+
     button.addEventListener("click", () => {
       setOpen(button.getAttribute("aria-expanded") !== "true");
     });
-    document.addEventListener("keydown", (event) => {
-      if (event.key === "Escape" && button.getAttribute("aria-expanded") === "true") {
-        setOpen(false);
-        button.focus();
+    closeButton?.addEventListener("click", () => setOpen(false));
+    drawer.addEventListener("close", () => {
+      button.setAttribute("aria-expanded", "false");
+      button.focus();
+    });
+    drawer.addEventListener("click", (event) => {
+      if (event.target === drawer) setOpen(false);
+    });
+    drawer.addEventListener("keydown", (event) => {
+      if (event.key !== "Tab") return;
+      const focusable = [...drawer.querySelectorAll("button, a[href]")];
+      if (focusable.length === 0) return;
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
       }
     });
   }
