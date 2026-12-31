@@ -63,7 +63,7 @@ body[data-atmosphere="eternv"] .eternv-header {
 
 .eternv-header-bar {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  grid-template-columns: auto minmax(0, 1fr) auto;
   align-items: center;
   gap: 0.8rem 1.2rem;
   width: min(1320px, calc(100% - 40px));
@@ -72,7 +72,7 @@ body[data-atmosphere="eternv"] .eternv-header {
 }
 
 .eternv-menu-toggle {
-  display: none;
+  display: inline-flex;
   align-items: center;
   justify-content: center;
   width: 2.75rem;
@@ -89,16 +89,72 @@ body[data-atmosphere="eternv"] .eternv-header {
   height: 0.95rem;
 }
 
-.eternv-menu-toggle path {
+.eternv-menu-toggle path,
+.eternv-drawer-close path {
   fill: none;
   stroke: currentColor;
   stroke-width: 1.6;
 }
 
+.eternv-drawer {
+  position: fixed;
+  inset: 0 auto 0 0;
+  width: min(22rem, 86vw);
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-right: 1px solid color-mix(in srgb, var(--eternv-gold) 42%, #000000);
+  background: #000000;
+  color: var(--eternv-ink);
+}
+
+.eternv-drawer::backdrop {
+  background: rgb(0 0 0 / 0.62);
+}
+
+.eternv-drawer-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.7rem 0.7rem 0.7rem 1.2rem;
+  border-bottom: 1px solid var(--eternv-line);
+}
+
+.eternv-drawer-title {
+  margin: 0;
+  color: var(--eternv-muted);
+  font-variant-caps: all-small-caps;
+  letter-spacing: 0.16em;
+  font-size: 1.05rem;
+}
+
+.eternv-drawer-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  color: var(--eternv-heading);
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+}
+
+.eternv-drawer-close svg {
+  width: 0.95rem;
+  height: 0.95rem;
+}
+
 .eternv-nav {
   display: flex;
-  flex-wrap: wrap;
-  gap: 0.45rem 1.15rem;
+  flex-direction: column;
+  gap: 0.15rem;
+  padding: 1rem 1.2rem 1.4rem;
 }
 
 .eternv-nav a,
@@ -114,8 +170,11 @@ body[data-atmosphere="eternv"] .eternv-header {
 }
 
 .eternv-nav a {
+  display: flex;
+  align-items: center;
+  min-height: 2.75rem;
   color: var(--eternv-ink);
-  font-size: 1.08rem;
+  font-size: 1.2rem;
 }
 
 .eternv-nav a:hover,
@@ -130,6 +189,7 @@ body[data-atmosphere="eternv"] .eternv-wordmark {
 
 .eternv-header-end {
   justify-self: end;
+  width: 2.75rem;
 }
 
 body[data-atmosphere="eternv"] .eternv-society {
@@ -908,7 +968,9 @@ body[data-atmosphere="eternv"] dialog.eternv-overlay h2 {
 html:has(dialog.eternv-overlay[open]),
 body:has(dialog.eternv-overlay[open]),
 html:has(dialog.eternv-lightbox[open]),
-body:has(dialog.eternv-lightbox[open]) {
+body:has(dialog.eternv-lightbox[open]),
+html:has(dialog.eternv-drawer[open]),
+body:has(dialog.eternv-drawer[open]) {
   overflow: hidden;
 }
 
@@ -1120,44 +1182,6 @@ body:has(dialog.eternv-lightbox[open]) {
 
   .eternv-overlay-close {
     grid-column: 1 / -1;
-  }
-}
-
-@media (max-width: 860px) {
-  .eternv-header-bar {
-    grid-template-columns: auto minmax(0, 1fr) auto;
-  }
-
-  .eternv-menu-toggle {
-    display: inline-flex;
-    grid-column: 1;
-    grid-row: 1;
-  }
-
-  .eternv-nav {
-    display: none;
-    grid-column: 1 / -1;
-    grid-row: 2;
-    flex-direction: column;
-    padding: 0.2rem 0 0.6rem;
-  }
-
-  body[data-atmosphere="eternv"] .eternv-wordmark {
-    grid-column: 2;
-    grid-row: 1;
-  }
-
-  .eternv-header-end {
-    grid-column: 3;
-    grid-row: 1;
-  }
-
-  .eternv-nav.is-open {
-    display: flex;
-  }
-
-  .eternv-header-end {
-    width: 2.75rem;
   }
 }
 
