@@ -765,10 +765,42 @@ body[data-atmosphere="eternv"] main:not(:has(.society-home)) .eternv-panel h1 {
   cursor: not-allowed;
 }
 
+.eternv-buy-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.35rem 1rem;
+  margin-top: 0.55rem;
+}
+
 .eternv-buy-note {
-  margin: 0.55rem 0 0;
+  margin: 0;
   color: var(--eternv-muted);
   font-size: 1.02rem;
+}
+
+.eternv-size-guide-open {
+  padding: 0;
+  color: var(--eternv-heading);
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--eternv-heading);
+  font: inherit;
+  font-size: 1.02rem;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+}
+
+.eternv-size-guide-open:hover,
+.eternv-size-guide-open:focus-visible {
+  color: var(--eternv-ink);
+  border-bottom-color: var(--eternv-ink);
+}
+
+.eternv-size-guide-open:focus-visible,
+.eternv-size-guide :focus-visible {
+  outline-color: #ffffff;
 }
 
 .eternv-accordions {
@@ -827,8 +859,7 @@ body[data-atmosphere="eternv"] main:not(:has(.society-home)) .eternv-panel h1 {
 }
 
 .eternv-look,
-.eternv-related,
-.eternv-size-guide {
+.eternv-related {
   margin-top: clamp(2.8rem, 6vw, 4.5rem);
   padding-top: 1.6rem;
   border-top: 1px solid color-mix(in srgb, var(--eternv-gold) 38%, #000000);
@@ -836,7 +867,6 @@ body[data-atmosphere="eternv"] main:not(:has(.society-home)) .eternv-panel h1 {
 
 body[data-atmosphere="eternv"] main:not(:has(.society-home)) .eternv-look h2,
 body[data-atmosphere="eternv"] main:not(:has(.society-home)) .eternv-related h2,
-body[data-atmosphere="eternv"] main:not(:has(.society-home)) .eternv-size-guide h2,
 body[data-atmosphere="eternv"] main:not(:has(.society-home)) dialog.eternv-overlay h2,
 body[data-atmosphere="eternv"] dialog.eternv-overlay h2 {
   margin: 0;
@@ -849,8 +879,7 @@ body[data-atmosphere="eternv"] dialog.eternv-overlay h2 {
   letter-spacing: 0.06em;
 }
 
-.eternv-look-lead,
-.eternv-size-lead {
+.eternv-look-lead {
   margin: 0.7rem 0 1.3rem;
   max-width: 58ch;
   color: var(--eternv-muted);
@@ -897,27 +926,104 @@ body[data-atmosphere="eternv"] dialog.eternv-overlay h2 {
   color: var(--eternv-gold);
 }
 
-.eternv-size-layout {
-  display: grid;
-  gap: 1.4rem;
+.eternv-size-guide {
+  width: min(36rem, calc(100% - 1.5rem));
+  max-height: calc(100% - 1.5rem);
+  margin: auto;
+  padding: 0;
+  border: 1px solid var(--eternv-line-strong);
+  background: #000000;
+  color: var(--eternv-ink);
 }
 
-.eternv-diagram {
+.eternv-size-guide::backdrop {
+  background: rgb(0 0 0 / 0.72);
+}
+
+.eternv-size-guide-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.85rem 0.7rem 0.85rem 1.15rem;
+  border-bottom: 1px solid var(--eternv-line);
+}
+
+body[data-atmosphere="eternv"] dialog.eternv-size-guide h2 {
   margin: 0;
+  color: var(--eternv-heading);
+  font-family: var(--eternv-serif, "Cormorant Garamond", Garamond, "Times New Roman", serif);
+  font-weight: 300;
+  font-style: normal;
+  font-size: 1.7rem;
+  letter-spacing: 0.06em;
+  line-height: 1.1;
 }
 
-.eternv-diagram svg {
-  display: block;
-  width: 100%;
-  max-width: 420px;
-  height: auto;
-  border: 1px solid var(--eternv-line);
+.eternv-size-guide-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  color: var(--eternv-heading);
+  background: transparent;
+  border: 0;
+  cursor: pointer;
 }
 
-.eternv-diagram figcaption {
-  margin-top: 0.6rem;
+.eternv-size-guide-close svg {
+  width: 0.95rem;
+  height: 0.95rem;
+}
+
+.eternv-size-guide-close path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+}
+
+.eternv-size-guide-fabric,
+.eternv-size-guide-note {
+  margin: 0;
+  padding: 0.95rem 1.15rem 0;
   color: var(--eternv-muted);
-  font-size: 1.02rem;
+  font-size: 1.05rem;
+  line-height: 1.45;
+}
+
+.eternv-size-guide-note {
+  padding-bottom: 1.15rem;
+}
+
+.eternv-size-guide-units {
+  display: flex;
+  gap: 0.45rem;
+  padding: 0.95rem 1.15rem 0;
+}
+
+.eternv-size-guide-units button {
+  min-width: 2.75rem;
+  min-height: 2.4rem;
+  padding: 0.2rem 0.7rem;
+  color: var(--eternv-heading);
+  background: transparent;
+  border: 1px solid var(--eternv-line-strong);
+  font: inherit;
+  font-variant-caps: all-small-caps;
+  letter-spacing: 0.12em;
+  cursor: pointer;
+}
+
+.eternv-size-guide-units button[aria-pressed="true"] {
+  color: #000000;
+  background: var(--eternv-heading);
+  border-color: var(--eternv-heading);
+}
+
+.eternv-size-guide .eternv-measure-wrap {
+  padding: 0.85rem 1.15rem 0;
 }
 
 .eternv-measure-wrap {
@@ -953,6 +1059,51 @@ body[data-atmosphere="eternv"] dialog.eternv-overlay h2 {
     padding: 0.55rem 0.35rem;
     font-size: 1.02rem;
   }
+
+  .eternv-size-guide {
+    width: calc(100% - 0.5rem);
+    max-width: calc(100% - 0.5rem);
+    max-height: calc(100% - 0.5rem);
+  }
+
+  .eternv-size-guide-bar {
+    padding: 0.7rem 0.35rem 0.7rem 0.7rem;
+  }
+
+  .eternv-size-guide-fabric,
+  .eternv-size-guide-note,
+  .eternv-size-guide-units,
+  .eternv-size-guide .eternv-measure-wrap {
+    padding-left: 0.7rem;
+    padding-right: 0.7rem;
+  }
+
+  .eternv-size-guide .eternv-measure-wrap {
+    overflow-x: hidden;
+  }
+
+  .eternv-size-guide .eternv-measure {
+    width: 100%;
+    table-layout: fixed;
+    font-size: 0.875rem;
+  }
+
+  .eternv-size-guide .eternv-measure th,
+  .eternv-size-guide .eternv-measure td {
+    padding: 0.42rem 0.12rem;
+    font-size: 0.875rem;
+  }
+
+  .eternv-size-guide .eternv-measure thead th {
+    font-size: 0.8125rem;
+    letter-spacing: 0.03em;
+  }
+
+  .eternv-size-guide .eternv-measure caption,
+  .eternv-size-guide-fabric,
+  .eternv-size-guide-note {
+    font-size: 0.875rem;
+  }
 }
 
 .eternv-measure thead th {
@@ -970,7 +1121,9 @@ body:has(dialog.eternv-overlay[open]),
 html:has(dialog.eternv-lightbox[open]),
 body:has(dialog.eternv-lightbox[open]),
 html:has(dialog.eternv-drawer[open]),
-body:has(dialog.eternv-drawer[open]) {
+body:has(dialog.eternv-drawer[open]),
+html:has(dialog.eternv-size-guide[open]),
+body:has(dialog.eternv-size-guide[open]) {
   overflow: hidden;
 }
 
@@ -1115,15 +1268,6 @@ body:has(dialog.eternv-drawer[open]) {
 
   .eternv-look-list {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .eternv-size-layout {
-    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
-    align-items: start;
-  }
-
-  .eternv-size-layout:not(:has(.eternv-measure-wrap)) {
-    grid-template-columns: minmax(0, 420px);
   }
 }
 
