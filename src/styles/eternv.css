@@ -1059,6 +1059,51 @@ body[data-atmosphere="eternv"] dialog.eternv-size-guide h2 {
     padding: 0.55rem 0.35rem;
     font-size: 1.02rem;
   }
+
+  .eternv-size-guide {
+    width: calc(100% - 0.5rem);
+    max-width: calc(100% - 0.5rem);
+    max-height: calc(100% - 0.5rem);
+  }
+
+  .eternv-size-guide-bar {
+    padding: 0.7rem 0.35rem 0.7rem 0.7rem;
+  }
+
+  .eternv-size-guide-fabric,
+  .eternv-size-guide-note,
+  .eternv-size-guide-units,
+  .eternv-size-guide .eternv-measure-wrap {
+    padding-left: 0.7rem;
+    padding-right: 0.7rem;
+  }
+
+  .eternv-size-guide .eternv-measure-wrap {
+    overflow-x: hidden;
+  }
+
+  .eternv-size-guide .eternv-measure {
+    width: 100%;
+    table-layout: fixed;
+    font-size: 0.875rem;
+  }
+
+  .eternv-size-guide .eternv-measure th,
+  .eternv-size-guide .eternv-measure td {
+    padding: 0.42rem 0.12rem;
+    font-size: 0.875rem;
+  }
+
+  .eternv-size-guide .eternv-measure thead th {
+    font-size: 0.8125rem;
+    letter-spacing: 0.03em;
+  }
+
+  .eternv-size-guide .eternv-measure caption,
+  .eternv-size-guide-fabric,
+  .eternv-size-guide-note {
+    font-size: 0.875rem;
+  }
 }
 
 .eternv-measure thead th {
