@@ -106,6 +106,22 @@ export const products = [
     look: [],
     showMeasurements: false,
     measurements: null,
+    fabric: "81.4% cotton, 18.6% polyester · 230 gsm · Regular fit.",
+    sizeGuide: {
+      columns: ["Size", "Length", "Chest", "Shoulder", "Sleeve"],
+      inches: [
+        ["S", "25.59", "18.90", "16.14", "7.28"],
+        ["M", "26.38", "19.68", "16.93", "7.48"],
+        ["L", "27.17", "20.47", "17.72", "7.68"],
+        ["XL", "27.95", "21.26", "18.50", "7.87"],
+      ],
+      cm: [
+        ["S", "65", "48", "41", "18.5"],
+        ["M", "67", "50", "43", "19"],
+        ["L", "69", "52", "45", "19.5"],
+        ["XL", "71", "54", "47", "20"],
+      ],
+    },
   },
   {
     id: "la-perpetuv-eternv-sweater",
@@ -165,6 +181,22 @@ export const products = [
     look: [],
     showMeasurements: false,
     measurements: null,
+    fabric: "Cotton-poly blend with spandex · 400 gsm heavyweight · Loose, drop-shoulder fit.",
+    sizeGuide: {
+      columns: ["Size", "Length", "Chest", "Shoulder", "Sleeve"],
+      inches: [
+        ["S", "27.17", "21.26", "20.83", "21.81"],
+        ["M", "27.95", "22.05", "21.54", "22.13"],
+        ["L", "28.74", "22.83", "22.24", "22.44"],
+        ["XL", "29.53", "23.62", "22.95", "22.76"],
+      ],
+      cm: [
+        ["S", "69", "54", "52.9", "55.4"],
+        ["M", "71", "56", "54.7", "56.2"],
+        ["L", "73", "58", "56.5", "57"],
+        ["XL", "75", "60", "58.3", "57.8"],
+      ],
+    },
   },
   {
     id: "the-open-ground-society-tee",
@@ -224,6 +256,22 @@ export const products = [
     look: [],
     showMeasurements: false,
     measurements: null,
+    fabric: "95% cotton, 5% spandex · 180 gsm · Regular fit.",
+    sizeGuide: {
+      columns: ["Size", "Length", "Chest", "Shoulder", "Sleeve"],
+      inches: [
+        ["S", "26.77", "18.90", "17.72", "8.07"],
+        ["M", "27.17", "19.88", "18.11", "8.27"],
+        ["L", "27.95", "21.06", "18.70", "8.50"],
+        ["XL", "28.74", "22.24", "19.29", "8.74"],
+      ],
+      cm: [
+        ["S", "68", "48", "45", "20.5"],
+        ["M", "69", "50.5", "46", "21"],
+        ["L", "71", "53.5", "47.5", "21.6"],
+        ["XL", "73", "56.5", "49", "22.2"],
+      ],
+    },
   },
   {
     id: "example-overshirt",

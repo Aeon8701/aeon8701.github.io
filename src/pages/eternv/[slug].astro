@@ -160,9 +160,22 @@ const accordions = [
           <button class="eternv-buy" type="button" disabled>Coming soon</button>
         )}
         {checkoutReady && (
-          <p class="eternv-buy-note">
-            Size chosen at checkout. Flat-rate US shipping.
-          </p>
+          <div class="eternv-buy-meta">
+            <p class="eternv-buy-note">
+              Size chosen at checkout. Flat-rate US shipping.
+            </p>
+            {product.sizeGuide && (
+              <button
+                class="eternv-size-guide-open"
+                type="button"
+                data-size-guide-open
+                aria-haspopup="dialog"
+                aria-controls="eternv-size-guide"
+              >
+                Size Guide
+              </button>
+            )}
+          </div>
         )}
 
         {accordions.length > 0 && (
@@ -203,8 +216,6 @@ const accordions = [
       </section>
     )}
 
-    <SizeGuide product={product} />
-
     {related.length > 0 && (
       <section class="eternv-related" aria-labelledby="related-heading">
         <h2 id="related-heading">You may also like</h2>
@@ -218,6 +229,8 @@ const accordions = [
       </section>
     )}
   </div>
+
+  <SizeGuide product={product} />
 
   {product.images?.length > 0 && (
     <dialog class="eternv-lightbox" id="eternv-lightbox" aria-label="Product image">
